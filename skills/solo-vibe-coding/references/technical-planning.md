@@ -8,11 +8,12 @@ Before developing any technical plan, apply first-principles thinking as advocat
 
 ## Required workflow
 
-Execute all three stages in order. Scale depth to the task and reuse still-valid findings, checking their current applicability.
+The main agent generates and revises the technical plan. Execute all four stages in order. Scale depth to the task and reuse still-valid findings, checking their current applicability.
 
 1. **Research with [search-first](https://github.com/affaan-m/ecc/blob/main/skills/search-first/SKILL.md).** Inspect similar implementations, conventions, and reusable capabilities in the project, then investigate mature industry solutions, open-source implementations, components, or templates. Apply the [shared reuse criteria](../SKILL.md#apply-guidance-to-project-conditions); identify sources, coverage, gaps, and opportunities for direct reuse, extension, or reference. If nothing fits, state the search scope and reasons.
 2. **Evaluate with [architecture](https://github.com/anthropics/knowledge-work-plugins/blob/main/engineering/skills/architecture/SKILL.md).** Use those findings to compare suitability, complexity, cost, scalability, familiarity, delivery time, and maintenance. Choose what to adopt, adapt, reference, or build, explaining reasons, consequences, and remaining work. An evident choice still needs a brief assessment; alternatives need not be manufactured.
 3. **Design with [system-design](https://github.com/anthropics/knowledge-work-plugins/blob/main/engineering/skills/system-design/SKILL.md).** Develop the chosen direction into an implementable plan using the domain and layer structure below. Explain changes and reuse in the existing system, with the necessary interfaces, data flows, failure handling, capacity, reliability, assumptions, and validation. Findings that invalidate a choice feed back into research and evaluation before finalizing the design.
+4. **Verify with independent subagents.** The completed technical plan must undergo independent subagent verification. Determine the number of reviewers and division of work based on review scope, complexity, risk, and cost. Review against confirmed requirements, project constraints, the plan, and original evidence, without inheriting the full plan-generation conversation. The main agent corrects confirmed issues and arranges rechecking of affected parts.
 
 Keep necessary sources and decisions in the same plan. Planning delivers design and recommendations; installation and implementation follow task authorization. Independent research or review requests use the relevant [architecture entry](architecture.md).
 
