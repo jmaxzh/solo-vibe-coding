@@ -17,7 +17,7 @@ For existing open-source products, Gin examples, and local Compose setups, see [
 | Errors, unexpected behavior, performance issues, intermittent faults | debugging-strategies |
 | Corroborate a suspected cause or compare multiple plausible causes | parallel-debugging |
 | Default-stack implementation, performance, security, data access, operations | [Technology-specific guidance](technology-stack.md) |
-| High-impact properties that tests struggle to cover, or maintaining existing formal checks | [Formal verification](formal-verification.md) |
+| Explicit user request to establish, run, or maintain formal verification | [Formal verification](formal-verification.md) |
 | Properties over generated inputs for serialization, normalization, algorithms, or data structures | property-based-testing |
 | Compare behavior against a trusted reference when refactoring, optimizing, replacing, or migrating an implementation | property-based-testing for differential tests |
 | JS/TS async, mock, component, and API tests | javascript-testing-patterns |

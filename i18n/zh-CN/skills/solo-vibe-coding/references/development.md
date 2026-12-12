@@ -17,7 +17,7 @@
 | 错误、异常行为、性能或偶发故障 | debugging-strategies |
 | 交叉验证怀疑的原因，或比较多个可能原因 | parallel-debugging |
 | 默认技术栈的实现、性能、安全、数据访问与运行 | [技术栈专项](technology-stack.md) |
-| 常规测试难覆盖的高影响性质，或维护已有形式化检查 | [形式化验证](formal-verification.md) |
+| 用户明确要求建立、运行或维护形式化验证 | [形式化验证](formal-verification.md) |
 | 编解码、规范化、算法或数据结构在生成输入上的性质 | property-based-testing |
 | 重构、优化、替换实现或迁移时，与可信参考实现比较行为 | property-based-testing 的差分测试指导 |
 | JS/TS 的异步、Mock、组件与接口测试 | javascript-testing-patterns |

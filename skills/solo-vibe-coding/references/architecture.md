@@ -16,7 +16,7 @@ For hard-to-change code, coupling, or refactoring priorities, use improve-codeba
 
 Retain confirmed requirements and acceptance criteria; address material requirement or scope gaps through [requirements and communication](requirements.md#required-guidance). Documents follow [project knowledge conventions](project-knowledge.md).
 
-For high-impact concurrency, retry, or recovery properties that are hard to test, consider [formal verification](formal-verification.md). State atomic steps, failure assumptions, and consistency guarantees; distinguish model results from evidence of implementation conformance.
+For high-impact concurrency, retries, or recovery, state atomic steps, failure assumptions, and consistency guarantees. Use the [formal verification guide](formal-verification.md) only on explicit user request.
 
 ## Default technology stack
 
@@ -34,6 +34,8 @@ Retain user/project choices. Otherwise match business needs to the table: adopt 
 Explain the scenario, choice, and reasons; add authentication, deployment, background tasks, or other components as needed. For implementation, framework usage, data access, performance, and operations, use [technology-specific guidance](technology-stack.md). Specialists retain these choices; system boundaries and selection tradeoffs remain here.
 
 ## Code-structure diagnosis
+
+When assessing whether the current architecture supports the product's next step, consider using a concrete change scenario to trace its impact through module responsibilities and actual dependencies. Explain which boundaries contain the change and which coupling is worth addressing.
 
 - **improve-codebase-architecture**: [Source](https://github.com/mattpocock/skills/blob/main/skills/engineering/improve-codebase-architecture/SKILL.md). Inspect specified scope or recent hotspots for shallow modules, coupling, and testing difficulties. Propose smaller interfaces hiding more complexity; show problems, benefits, and before/after structure before choosing a direction. Diagnosis does not authorize implementation.
 
