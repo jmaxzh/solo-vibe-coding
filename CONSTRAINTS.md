@@ -47,7 +47,7 @@
 | `python scripts/check_skill.py` | 两包 `SKILL.md` 的名称为 `solo-vibe-coding`；名称与描述须为单行值（普通或带引号），描述不超过规范上限 1024 字符；`SKILL.md` 不超过 12 KiB；包内链接与锚点有效、大小写与实际文件一致且不指向包外；每个 `skill` 与 `resource` 来源标记带有对应链接；skills.sh 链接须写成 Markdown 行内链接，其中的技能页只能出现在 `skill` 标记块内，并与该标记的仓库和名称一致；两包文件清单、来源标记与外链一致。任一错误以非零状态退出；单个参考文件超过 25 KiB 只提示。体积按 LF 换行计算，Windows 与 CI 结果一致。 |
 | `lychee --config lychee.toml skills i18n/zh-CN/skills README.md README.zh-CN.md` | 只检查 http/https 外链，返回 2xx 才算可访问，限流返回的 429 也算失败；本机地址视为示例，不检查。使用与 CI 相同的 lychee v0.24.2。 |
 
-12 KiB 为当前英文 `SKILL.md`（约 10.3 KiB）留出增长余量，结构精简后收紧。lychee 无法检查的 Pexels、Webflow、shadcnblocks、Unsplash 与 Lapa Ninja（返回 403、HTTP/2 错误、持续 429，或从 GitHub 运行环境访问时返回反机器人页面）不在自动检查内。
+12 KiB 为当前英文 `SKILL.md`（约 10.3 KiB）留出增长余量，结构精简后收紧。lychee 无法检查的 Pexels、Webflow、shadcnblocks、Unsplash、Lapa Ninja 与 recent.design（返回 403、HTTP/2 错误、持续 429、从 GitHub 运行环境访问时返回反机器人页面，或对 lychee 间歇返回 500 而普通请求正常）不在自动检查内。
 
 skills.sh 对不存在的技能页也返回 200，lychee 无法发现其失效；上述规则只保证技能页与标记一致。标记对应的 GitHub 链接按仓库归属检查：技能文件被移走时 GitHub 链接失效，lychee 会发现，此时须同时更新标记与技能页；技能只改名而文件路径不变，或仓库改名后旧地址重定向，检查都会通过，需要在上游更新时核对。
 

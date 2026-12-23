@@ -15,11 +15,12 @@ exclude_loopback = true
 
 exclude = [
   # lychee cannot check these hosts: they answer its requests with 403, an HTTP/2
-  # protocol error, a standing 429, or (from GitHub's runners) an anti-bot page,
-  # whether or not the page exists.
+  # protocol error, a standing 429, (from GitHub's runners) an anti-bot page, or
+  # intermittent 500s that plain requests do not get, whether or not the page exists.
   '^https://www\.pexels\.com/',
   '^https://webflow\.com/',
   '^https://www\.shadcnblocks\.com/',
   '^https://unsplash\.com/',
   '^https://www\.lapa\.ninja/',
+  '^https://recent\.design/',
 ]
