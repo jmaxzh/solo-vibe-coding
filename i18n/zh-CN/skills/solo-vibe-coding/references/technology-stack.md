@@ -55,7 +55,7 @@
 
 现成 Gin 实现示例见 [Gin Examples](resources/development.md#gin-examples)。
 
-以下专项来自 [samber/cc-skills-golang](https://github.com/samber/cc-skills-golang)。按问题读取单项；关联引用只为当前缺口追加。Gin 的路由、中间件、绑定与响应 API 结合项目版本和[官方文档](https://gin-gonic.com/docs/)使用，Go 专项负责其语言与运行基础。
+以下专项来自 [samber/cc-skills-golang](https://github.com/samber/cc-skills-golang)。按问题读取单项；关联引用只为当前缺口追加。Gin 的路由、中间件、绑定与响应 API 结合项目版本和[官方文档](https://gin-gonic.com/en/docs/)使用，Go 专项负责其语言与运行基础。
 
 <!-- skill: samber/cc-skills-golang@golang-code-style -->
 - **golang-code-style**：[原文](https://github.com/samber/cc-skills-golang/blob/main/skills/golang-code-style/SKILL.md)。Go 声明、控制流、可读性与注释；服从现有格式和 lint 配置，工程纪律沿用 UB Mode 与 Ponytail。

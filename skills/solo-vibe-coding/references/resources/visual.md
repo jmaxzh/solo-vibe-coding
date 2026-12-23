@@ -78,8 +78,8 @@ Use for complete sites, page sections, and modifiable source; check assets, font
 - AI: select a concrete item and provide prompts, source, or registry information to the current model; prioritize explaining adaptation to the existing theme.
 - Access: assess free access and paid or member capabilities per item.
 
-<!-- skill: 21st-dev/skill@21st-cli-use -->
-- Optional catalog guidance: [21st-cli-use](https://github.com/21st-dev/skill/blob/main/skills/21st-cli-use/SKILL.md), [Skill page](https://skills.sh/21st-dev/skill/21st-cli-use). For existing components, themes, or templates, use its search and retrieval guidance with an available CLI or equivalent connected catalog tools. CLI access requires login or an API key, and code retrieval is subject to quotas. The skill also covers generation; reference discovery uses existing catalog items.
+<!-- skill: 21st-dev/skill@21st -->
+- Optional catalog guidance: [21st](https://github.com/21st-dev/skill/blob/main/skills/21st/SKILL.md), [Skill page](https://skills.sh/21st-dev/skill/21st); formerly `21st-cli-use`. For existing components, themes, or templates, use its `find` search and retrieval guidance with an available CLI or equivalent connected catalog tools. CLI access requires login or an API key, and code retrieval is subject to quotas. The skill also covers generation; reference discovery uses existing catalog items.
 
 <!-- resource: https://www.shadcnblocks.com/ -->
 ### Shadcnblocks

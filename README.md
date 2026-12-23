@@ -73,7 +73,7 @@ The [bilingual website](https://jmaxzh.github.io/solo-vibe-coding/) introduces t
 
 ## Maintaining this repository
 
-The website source lives in `website/`, independently of the installable skill package. See its [README](website/README.md) for development, checks, GitHub Pages publishing, and rollback. The [maintainer knowledge index](docs/README.md) links to architecture, specifications, decisions, and testing.
+The website source lives in `website/`, independently of the installable skill package. See its [README](website/README.md) for development, checks, GitHub Pages publishing, and rollback. After editing either skill package, run `python scripts/check_skill.py`; link checks and thresholds are in [CONSTRAINTS.md](CONSTRAINTS.md). The [maintainer knowledge index](docs/README.md) links to architecture, specifications, decisions, and testing.
 
 ## Languages and layout
 
@@ -82,9 +82,13 @@ AGENTS.md                              Repository instructions
 README.md                              English project overview
 README.zh-CN.md                        Chinese project overview
 LICENSE                                MIT license
-CONSTRAINTS.md                         Website quality standards
+CONSTRAINTS.md                         Website and skill quality standards
 website/                               Bilingual static website and checks
 .github/workflows/website.yml          Website checks and Pages publishing
+.github/workflows/skill-checks.yml     Skill structure and link checks
+.github/workflows/skill-links-monthly.yml Monthly full link check
+scripts/check_skill.py                 Skill structure and bilingual checks
+lychee.toml                            External link check settings
 docs/README.md                         Project knowledge index
 docs/decisions.md                      Decision index and links to ADRs
 skills/solo-vibe-coding/                Default English skill package

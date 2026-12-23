@@ -1,0 +1,100 @@
+name: Skill checks
+
+# Runs on every PR without path filters so the checks always report.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer commit cancels the PR's earlier run; every other run gets its own group, so none is dropped.
+concurrency:
+  group: skill-checks-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  structure:
+    name: Skill structure
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Check both skill packages
+        run: python3 scripts/check_skill.py
+
+  links:
+    name: Skill links
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Same lychee release that the pinned lychee-action in skill-links-monthly.yml uses.
+      LYCHEE_URL: https://github.com/lycheeverse/lychee/releases/download/lychee-v0.24.2/lychee-x86_64-unknown-linux-gnu.tar.gz
+      LYCHEE_SHA256: 1f4e0ef7f6554a6ed33dd7ac144fb2e1bbed98598e7af973042fc5cd43951c9a
+    steps:
+      - name: Check out the source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+      - name: Install lychee
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/lychee.tar.gz" "$LYCHEE_URL"
+          echo "$LYCHEE_SHA256  $RUNNER_TEMP/lychee.tar.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/bin"
+          tar -xzf "$RUNNER_TEMP/lychee.tar.gz" -C "$RUNNER_TEMP/bin" --strip-components=1 lychee-x86_64-unknown-linux-gnu/lychee
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - name: Choose the links to check
+        id: scope
+        shell: bash # runs with -o pipefail, so a failing lychee is not hidden by sort
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          # Manual runs, unknown bases, and changes to the link checks themselves cover every link.
+          if [ "$EVENT" = workflow_dispatch ] \
+            || ! git cat-file -e "${BASE}^{commit}" 2>/dev/null \
+            || ! git diff --quiet "$BASE" HEAD -- lychee.toml .github/workflows/skill-checks.yml .github/workflows/skill-links-monthly.yml; then
+            echo "inputs=skills i18n/zh-CN/skills README.md README.zh-CN.md" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # Otherwise check only links that are new. Each changed Markdown file is parsed in full,
+          # before and after the change, exactly as a complete run parses it; the difference is kept.
+          old="$RUNNER_TEMP/old" new="$RUNNER_TEMP/new"
+          mkdir -p "$old" "$new"
+          git -c core.quotePath=false diff --name-only --diff-filter=d -z "$BASE" HEAD -- \
+              ':(glob)skills/**/*.md' ':(glob)i18n/zh-CN/skills/**/*.md' README.md README.zh-CN.md \
+            | while IFS= read -r -d '' file; do
+                mkdir -p "$new/$(dirname "$file")" "$old/$(dirname "$file")"
+                cp "$file" "$new/$file"
+                if git cat-file -e "$BASE:$file" 2>/dev/null; then
+                  git show "$BASE:$file" > "$old/$file"
+                fi
+              done
+          lychee --config lychee.toml --dump "$new" 2> "$RUNNER_TEMP/new-warnings" | sort -u > "$RUNNER_TEMP/new-links"
+          lychee --config lychee.toml --dump "$old" 2> "$RUNNER_TEMP/old-warnings" | sort -u > "$RUNNER_TEMP/old-links"
+          # A full run fails on a link lychee cannot even parse; --dump only warns, so compare those too.
+          for side in old new; do
+            { grep -h 'Error building URL' "$RUNNER_TEMP/$side-warnings" || true; } | sort -u > "$RUNNER_TEMP/$side-unparsable"
+          done
+          if comm -13 "$RUNNER_TEMP/old-unparsable" "$RUNNER_TEMP/new-unparsable" | grep .; then
+            echo "::error::The change adds links that lychee cannot parse (listed above)."
+            exit 1
+          fi
+          # Inline links keep trailing punctuation that plain-text extraction would cut off.
+          comm -13 "$RUNNER_TEMP/old-links" "$RUNNER_TEMP/new-links" | sed 's/.*/[link](<&>)/' > new-links.md
+          if [ -s new-links.md ]; then
+            echo "inputs=new-links.md" >> "$GITHUB_OUTPUT"
+          else
+            echo "inputs=" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Check links
+        if: steps.scope.outputs.inputs != ''
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          INPUTS: ${{ steps.scope.outputs.inputs }}
+        run: |
+          read -ra inputs <<< "$INPUTS"
+          lychee --config lychee.toml "${inputs[@]}"

@@ -87,14 +87,14 @@ Select a lead guide according to product purpose, audience, specific page refere
 <!-- skill: anthropics/skills@web-artifacts-builder -->
 - **web-artifacts-builder**: [Source](https://github.com/anthropics/skills/blob/main/skills/web-artifacts-builder/SKILL.md), [Skill page](https://skills.sh/anthropics/skills/web-artifacts-builder). For complex, multi-component Claude HTML artifacts with state or routing; use its packaging method only after adapting it to the host. Ordinary repository pages do not require migration to an artifact environment merely to apply this skill.
 
-<!-- skill: ibelick/ui-skills@baseline-ui -->
-- **baseline-ui**: [Source](https://github.com/ibelick/ui-skills/blob/main/skills/baseline-ui/SKILL.md). Baseline conventions for interface implementation.
+<!-- skill: ibelick/skills@baseline-ui -->
+- **baseline-ui**: [Source](https://github.com/ibelick/skills/blob/main/skills/baseline-ui/SKILL.md). Baseline conventions for interface implementation.
 
 <!-- skill: addyosmani/web-quality-skills@accessibility -->
 - **accessibility**: [Source](https://github.com/addyosmani/web-quality-skills/blob/main/skills/accessibility/SKILL.md), [Skill page](https://skills.sh/addyosmani/web-quality-skills/accessibility). Specific accessibility issues and specialist reviews: keyboard, focus, semantics, accessible names, screen readers, and contrast. Start general interface guideline reviews with web-design-guidelines, reading this entry when issues emerge or deeper verification is needed. Verify through actual pages, automated checks, and manual interaction; tool scores do not replace a complete accessibility conclusion. For browser test integration, see [testing and verification](development.md#testing-and-verification).
 
-<!-- skill: ibelick/ui-skills@fixing-metadata -->
-- **fixing-metadata**: [Source](https://github.com/ibelick/ui-skills/blob/main/skills/fixing-metadata/SKILL.md). Page metadata issues.
+<!-- skill: ibelick/skills@fixing-metadata -->
+- **fixing-metadata**: [Source](https://github.com/ibelick/skills/blob/main/skills/fixing-metadata/SKILL.md). Page metadata issues.
 
 <!-- skill: anthropics/skills@brand-guidelines -->
 - **brand-guidelines**: [Source](https://github.com/anthropics/skills/blob/main/skills/brand-guidelines/SKILL.md). Apply Anthropic's brand colors and typography only for that brand's expression; use theme-factory or interface design guidance for general project themes.
@@ -205,8 +205,8 @@ Official GSAP skills come from [greensock/gsap-skills](https://github.com/greens
 <!-- skill: mengto/skills@gsap -->
 - **gsap (MengTo)**: [Source](https://github.com/mengto/skills/blob/main/agent-skills/web-design/gsap/SKILL.md), [Skill page](https://skills.sh/mengto/skills/gsap). Broad Web animation guidance; prioritize the corresponding official module for concrete GSAP API and framework-integration questions.
 
-<!-- skill: ibelick/ui-skills@fixing-motion-performance -->
-- **fixing-motion-performance**: [Source](https://github.com/ibelick/ui-skills/blob/main/skills/fixing-motion-performance/SKILL.md), [Skill page](https://skills.sh/ibelick/ui-skills/fixing-motion-performance). Diagnose and repair animation performance issues.
+<!-- skill: ibelick/skills@fixing-motion-performance -->
+- **fixing-motion-performance**: [Source](https://github.com/ibelick/skills/blob/main/skills/fixing-motion-performance/SKILL.md), [Skill page](https://skills.sh/ibelick/skills/fixing-motion-performance). Diagnose and repair animation performance issues.
 
 <!-- skill: kylezantos/design-motion-principles@design-motion-principles -->
 - **design-motion-principles**: [Source](https://github.com/kylezantos/design-motion-principles/blob/main/skills/design-motion-principles/SKILL.md), [Skill page](https://skills.sh/kylezantos/design-motion-principles/design-motion-principles). For building or reviewing motion, drawing on public practices by Emil, Jakub Krehel, and Jhey Tompkins. This is a third-party synthesis, distinct from the creators' own skills.

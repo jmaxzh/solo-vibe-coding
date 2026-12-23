@@ -55,7 +55,7 @@ For visual direction, component motion, and accessibility, see [visual design an
 
 For existing Gin implementation samples, see [Gin Examples](resources/development.md#gin-examples).
 
-The following specialists come from [samber/cc-skills-golang](https://github.com/samber/cc-skills-golang). Read individual skills according to the problem, adding related references only for the current gap. Apply Gin routing, middleware, binding, and response APIs using the project version and [official documentation](https://gin-gonic.com/docs/); Go specialists own language and runtime foundations.
+The following specialists come from [samber/cc-skills-golang](https://github.com/samber/cc-skills-golang). Read individual skills according to the problem, adding related references only for the current gap. Apply Gin routing, middleware, binding, and response APIs using the project version and [official documentation](https://gin-gonic.com/en/docs/); Go specialists own language and runtime foundations.
 
 <!-- skill: samber/cc-skills-golang@golang-code-style -->
 - **golang-code-style**: [Source](https://github.com/samber/cc-skills-golang/blob/main/skills/golang-code-style/SKILL.md). Go declarations, control flow, readability, and comments; follow existing formatting and lint configuration, retaining UB Mode and Ponytail for engineering discipline.
