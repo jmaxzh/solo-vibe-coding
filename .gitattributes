@@ -1,0 +1,2 @@
+# Eval fixtures run under bash and must keep LF line endings on every platform.
+evals/** text=auto eol=lf

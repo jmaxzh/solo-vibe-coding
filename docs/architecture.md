@@ -19,6 +19,7 @@
 | 发布流水线 | `.github/workflows/website.yml` | PR 检查、主分支检查与 GitHub Pages 发布 |
 | Skill 检查流水线 | `.github/workflows/skill-checks.yml` | 每个 PR、主分支推送与手动运行时检查 Skill 包结构和外链 |
 | 月度链接检查 | `.github/workflows/skill-links-monthly.yml` | 每月与手动运行时检查全部外链，定时运行未成功时开 issue |
+| Skill 评测 | `evals/`、`.gitattributes` | Codex 评测运行器、触发与任务用例，以及让用例保持 LF 换行的设置；结果目录不入库 |
 | 知识库 | `docs/`、`CONSTRAINTS.md` | 当前需求、架构、设计、测试和独立决策记录 |
 
 ## 构建与运行
@@ -38,6 +39,7 @@
 - Manrope 与 IBM Plex Mono 自托管，中文使用系统字体，许可证随站分发。
 - GitHub 保存源码与 Actions 记录，GitHub Pages 仅发布 `website/dist/`。
 - Skill 检查只用 Python 标准库；外链由 lychee v0.24.2 检查：PR 与推送检查从官方发布包安装并核对 SHA-256，月度检查通过以完整 SHA 固定的 lychee-action 运行。
+- Skill 效果用 `evals/codex_eval.py` 在装有 Codex CLI 的机器上评测，调用模型并计入该机器 Codex 账号的额度，不在 CI 中运行。
 - 用户在自己的编程助手中安装和执行 Skill，该环境与官网独立；官网没有账号、分析 SDK、数据库或表单后端。
 
 站点源为 `https://jmaxzh.github.io`，项目路径为 `/solo-vibe-coding/`。资源、内链、canonical 和 sitemap 同时遵守这两个值。
