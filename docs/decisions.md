@@ -56,5 +56,6 @@
 | D48 | 恢复首次认可的金属深空光环版，官网代码以f2b27f3为准 | 用户明确要求停止风格试验并回退；用新提交恢复整套官网，保留后续历史与无关Skill修改 | [ADR 0014](adr/0014-restore-first-approved-homepage.md) |
 | D49 | 官网聚焦六类能力、交付方法和安装使用 | 完整移除示意、社区痛点、执行记录、功能工具与探索模块及依赖；旧地址返回 404，降低公开内容和维护成本 | [ADR 0015](adr/0015-focused-website-content.md) |
 | D50 | Skill 包用标准库脚本检查结构与双语对应，用 lychee 检查外链；PR 只查新增外链，每月全量检查并开 issue | 失效引用在合并前或月度检查中暴露，而不是在用户任务中途；PR 不因无关站点波动失败；lychee 无法检查的站点按所有者决定不做人工核对，失效时不会被发现 | [质量标准](../CONSTRAINTS.md#skill-包检查) |
+| D51 | Skill 效果在装有 Codex 的测试机上用自写的 `evals/codex_eval.py` 评测：20 个触发用例与 5 个带“不加载”对照的任务用例，结果不入库 | 按所有者决定使用测试机上的 Codex，不为 Claude Code 评测配置令牌。promptfoo 有 Codex 提供方 [`openai:codex-sdk`](https://www.promptfoo.dev/docs/providers/openai-codex-sdk/)，但默认运行 Codex SDK（支持 >=0.156.1 <0.175.0）自带的 CLI，与测试机的 0.180 不同；可用 `codex_path_override` 指向本机 CLI，但 promptfoo 要求其版本与 SDK 锁定的版本一致，否则须关闭版本检查，该组合未经验证；它不能在读到 `SKILL.md` 时停止，触发用例会跑完整任务。所有者因此选择自写运行器（只用 Python 标准库），代价是自行维护；Claude Code 未覆盖，样本只作观察 | [测试说明](testing.md#skill-效果评测) |
 
 细粒度视觉参数与交互状态以 [global.css](../website/src/styles/global.css) 和组件为准，依赖以锁文件为准。历史评审与执行证据从 [研究档案](https://github.com/jmaxzh/solo-vibe-coding/tree/2267e32ca261929a644547406a8bcf49ef939252/docs/research) 查阅。

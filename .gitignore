@@ -14,3 +14,4 @@ website/test-results/
 /worktrees/
 /website/.cache/
 /website/coverage/
+evals/results/

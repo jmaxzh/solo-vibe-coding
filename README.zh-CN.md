@@ -87,6 +87,7 @@ website/                               双语静态官网与检查
 .github/workflows/skill-links-monthly.yml 每月全量外链检查
 scripts/check_skill.py                 技能结构与双语对应检查
 lychee.toml                            外链检查设置
+evals/                                 用 Codex 运行的技能触发与任务评测
 docs/README.md                         项目知识库入口
 docs/decisions.md                      决策索引与 ADR 入口
 skills/solo-vibe-coding/                默认英文技能包

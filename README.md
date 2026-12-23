@@ -89,6 +89,7 @@ website/                               Bilingual static website and checks
 .github/workflows/skill-links-monthly.yml Monthly full link check
 scripts/check_skill.py                 Skill structure and bilingual checks
 lychee.toml                            External link check settings
+evals/                                 Skill trigger and task evals run with Codex
 docs/README.md                         Project knowledge index
 docs/decisions.md                      Decision index and links to ADRs
 skills/solo-vibe-coding/                Default English skill package
