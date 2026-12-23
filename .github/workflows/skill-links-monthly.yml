@@ -1,0 +1,57 @@
+name: Skill links (monthly)
+
+# Kept apart from Skill checks: GitHub disables a scheduled workflow after 60 days without
+# repository activity, and that must not switch off the PR and push checks.
+on:
+  schedule:
+    - cron: '17 3 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: skill-links-monthly
+  cancel-in-progress: false
+
+jobs:
+  links:
+    name: All skill links
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out the source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Check every link in both skill packages and the READMEs
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: --config lychee.toml skills i18n/zh-CN/skills README.md README.zh-CN.md
+          fail: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+  report:
+    name: Report link failures
+    needs: links
+    # Also covers a cancelled or timed-out check, which is not a "failure".
+    if: always() && github.event_name == 'schedule' && needs.links.result != 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Open or update the tracking issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RESULT: ${{ needs.links.result }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Monthly skill link check failed"
+          body="The scheduled link check ended with result: $RESULT. Details: $RUN_URL"
+          number=$(gh issue list -R "$REPO" --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue comment "$number" -R "$REPO" --body "$body"
+          else
+            gh issue create -R "$REPO" --title "$title" --body "$body"
+          fi

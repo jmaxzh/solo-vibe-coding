@@ -1,6 +1,6 @@
-# 官网测试与验证
+# 测试与验证
 
-官网验证确切页面范围、双语内容、安装与任务路径、复制、响应式及动画行为。质量门槛见 [CONSTRAINTS.md](../CONSTRAINTS.md)。
+官网验证确切页面范围、双语内容、安装与任务路径、复制、响应式及动画行为；Skill 包检查见[最后一节](#skill-包检查)。质量门槛见 [CONSTRAINTS.md](../CONSTRAINTS.md)。
 
 ## 本地检查
 
@@ -49,3 +49,26 @@ npm run test:e2e
 发布后核对同一提交的 GitHub Actions 检查与部署、双语页面、资源和 sitemap 响应。移除页面与下载资源应返回 404。部署和回退操作见[官网 README](../website/README.md)。
 
 搜索引擎收录、AI 引用、真实用户性能和实际安装量需要上线证据。
+
+## Skill 包检查
+
+修改任一语言包后，在仓库根目录执行：
+
+```sh
+python scripts/check_skill.py
+lychee --config lychee.toml skills i18n/zh-CN/skills README.md README.zh-CN.md
+```
+
+lychee 使用与 CI 相同的 v0.24.2，从[官方发布页](https://github.com/lycheeverse/lychee/releases/tag/lychee-v0.24.2)获取，核对附带的 SHA-256 后使用。也可以在 Actions 页面手动运行 Skill checks 或 Skill links (monthly)，检查全部链接。
+
+| 风险 | 检查方法 |
+| --- | --- |
+| 链接或锚点失效、大小写不符、链接指向包外 | 解析两包全部 Markdown 链接，按包内实际文件的精确路径判断，按 GitHub 规则计算标题锚点 |
+| 中英文包不对应 | 比较两包文件清单，以及每个文件的来源标记与外链集合 |
+| 来源标记与链接脱节 | 每个 `skill` 标记后须有指向同一仓库的链接；skills.sh 链接须为行内链接，技能页须在 `skill` 标记块内并与标记一致；每个 `resource` 标记后须有同一网址的链接 |
+| 元数据或入口膨胀 | `SKILL.md` 名称与描述须为单行值，描述长度和按 LF 计算的体积上限 |
+| 上游移走或站点下线 | lychee 检查 GitHub 与其他外链；PR 只查改动后新出现的链接，每月全量检查。skills.sh 技能页不能直接验证；技能只改名、或仓库改名后重定向时，检查仍会通过 |
+
+修改 `check_skill.py` 后，复制两个语言包到临时目录，用 `--root` 指向该目录，逐项注入已知错误（失效锚点、缺失文件、大小写不符、包外链接、单语文件、标记缺少链接、技能页与标记不符、技能页在标记块外、非行内写法的 skills.sh 链接、单语外链、名称错误、描述过长、多行描述、`SKILL.md` 超出体积），确认每项都以非零状态退出；再确认未修改的副本和合法写法（带查询参数的技能页、指向包根目录的链接、百分号编码的锚点）通过。
+
+结构与链接检查只证明引用完整，不证明 Skill 的指导效果；效果另行评测。

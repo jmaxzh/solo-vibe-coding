@@ -87,14 +87,14 @@
 <!-- skill: anthropics/skills@web-artifacts-builder -->
 - **web-artifacts-builder**：[原文](https://github.com/anthropics/skills/blob/main/skills/web-artifacts-builder/SKILL.md)，[技能页](https://skills.sh/anthropics/skills/web-artifacts-builder)。针对复杂、多组件、带状态或路由的 Claude HTML artifacts；适配宿主后才使用其打包方法。普通仓库页面不需要为了套用它迁移到 artifact 环境。
 
-<!-- skill: ibelick/ui-skills@baseline-ui -->
-- **baseline-ui**：[原文](https://github.com/ibelick/ui-skills/blob/main/skills/baseline-ui/SKILL.md)。界面实现的基础规范。
+<!-- skill: ibelick/skills@baseline-ui -->
+- **baseline-ui**：[原文](https://github.com/ibelick/skills/blob/main/skills/baseline-ui/SKILL.md)。界面实现的基础规范。
 
 <!-- skill: addyosmani/web-quality-skills@accessibility -->
 - **accessibility**：[原文](https://github.com/addyosmani/web-quality-skills/blob/main/skills/accessibility/SKILL.md)，[技能页](https://skills.sh/addyosmani/web-quality-skills/accessibility)。具体无障碍问题与专项审查：键盘、焦点、语义、可访问名称、读屏及对比度。一般界面规范评审先用 web-design-guidelines，发现问题或需要深入验证时读取本项；用实际页面、自动检查和人工交互验证，工具分数不能代替完整无障碍结论。浏览器测试接入见[测试与验证](development.md#测试与验证)。
 
-<!-- skill: ibelick/ui-skills@fixing-metadata -->
-- **fixing-metadata**：[原文](https://github.com/ibelick/ui-skills/blob/main/skills/fixing-metadata/SKILL.md)。页面元数据问题。
+<!-- skill: ibelick/skills@fixing-metadata -->
+- **fixing-metadata**：[原文](https://github.com/ibelick/skills/blob/main/skills/fixing-metadata/SKILL.md)。页面元数据问题。
 
 <!-- skill: anthropics/skills@brand-guidelines -->
 - **brand-guidelines**：[原文](https://github.com/anthropics/skills/blob/main/skills/brand-guidelines/SKILL.md)。应用 Anthropic 的品牌色与字体，仅适用于该品牌表达；通用项目主题使用 theme-factory 或界面设计指导。
@@ -205,8 +205,8 @@ GSAP 官方技能来自 [greensock/gsap-skills](https://github.com/greensock/gsa
 <!-- skill: mengto/skills@gsap -->
 - **gsap（MengTo）**：[原文](https://github.com/mengto/skills/blob/main/agent-skills/web-design/gsap/SKILL.md)，[技能页](https://skills.sh/mengto/skills/gsap)。综合网页动画指导；具体 GSAP API 与框架接入问题优先查对应官方模块。
 
-<!-- skill: ibelick/ui-skills@fixing-motion-performance -->
-- **fixing-motion-performance**：[原文](https://github.com/ibelick/ui-skills/blob/main/skills/fixing-motion-performance/SKILL.md)，[技能页](https://skills.sh/ibelick/ui-skills/fixing-motion-performance)。用于动画性能问题的诊断与修正。
+<!-- skill: ibelick/skills@fixing-motion-performance -->
+- **fixing-motion-performance**：[原文](https://github.com/ibelick/skills/blob/main/skills/fixing-motion-performance/SKILL.md)，[技能页](https://skills.sh/ibelick/skills/fixing-motion-performance)。用于动画性能问题的诊断与修正。
 
 <!-- skill: kylezantos/design-motion-principles@design-motion-principles -->
 - **design-motion-principles**：[原文](https://github.com/kylezantos/design-motion-principles/blob/main/skills/design-motion-principles/SKILL.md)，[技能页](https://skills.sh/kylezantos/design-motion-principles/design-motion-principles)。可用于构建或评审，参考 Emil、Jakub Krehel、Jhey Tompkins 的公开实践；它是第三方归纳，区别于创作者自己的技能。

@@ -1,0 +1,25 @@
+# External link checks for the skill packages and READMEs (see CONSTRAINTS.md).
+# In-package links are checked by scripts/check_skill.py, so only web links are tested here.
+scheme = ["http", "https"]
+max_concurrency = 16
+max_retries = 2
+retry_wait_time = 2
+timeout = 20
+no_progress = true
+
+# Only 2xx counts as reachable; a rate-limited link must be retried, not accepted.
+accept = ["200..=299"]
+
+# Placeholder addresses such as http://localhost:3000 are examples, not links.
+exclude_loopback = true
+
+exclude = [
+  # lychee cannot check these hosts: they answer its requests with 403, an HTTP/2
+  # protocol error, a standing 429, or (from GitHub's runners) an anti-bot page,
+  # whether or not the page exists.
+  '^https://www\.pexels\.com/',
+  '^https://webflow\.com/',
+  '^https://www\.shadcnblocks\.com/',
+  '^https://unsplash\.com/',
+  '^https://www\.lapa\.ninja/',
+]

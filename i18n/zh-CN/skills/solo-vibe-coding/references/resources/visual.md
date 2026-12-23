@@ -78,8 +78,8 @@
 - AI：选具体条目，把提示词、源码或 registry 信息交给当前模型；优先解释如何适配已有主题。
 - 获取：免费入口与付费或会员能力按具体条目判断。
 
-<!-- skill: 21st-dev/skill@21st-cli-use -->
-- 可选目录指导：[21st-cli-use](https://github.com/21st-dev/skill/blob/main/skills/21st-cli-use/SKILL.md)，[技能页](https://skills.sh/21st-dev/skill/21st-cli-use)。查找现成组件、主题或模板时，结合已有 CLI 或等效的已连接目录工具使用其搜索与获取指导。CLI 访问需要登录或 API Key，源码获取受额度限制。该 Skill 也覆盖生成，参考检索使用已有目录条目。
+<!-- skill: 21st-dev/skill@21st -->
+- 可选目录指导：[21st](https://github.com/21st-dev/skill/blob/main/skills/21st/SKILL.md)，[技能页](https://skills.sh/21st-dev/skill/21st)；原名 `21st-cli-use`。查找现成组件、主题或模板时，结合已有 CLI 或等效的已连接目录工具使用其 `find` 搜索与获取指导。CLI 访问需要登录或 API Key，源码获取受额度限制。该 Skill 也覆盖生成，参考检索使用已有目录条目。
 
 <!-- resource: https://www.shadcnblocks.com/ -->
 ### Shadcnblocks

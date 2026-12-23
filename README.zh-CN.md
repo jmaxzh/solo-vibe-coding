@@ -71,7 +71,7 @@ npx skills add /path/to/solo-vibe-coding --skill solo-vibe-coding
 
 ## 维护这个仓库
 
-官网源码位于 `website/`，与可安装的技能包独立维护。本地开发、检查、GitHub Pages 发布与回退方法见其 [README](website/README.md)。[维护知识库入口](docs/README.md) 汇集架构、需求、决策与测试说明。
+官网源码位于 `website/`，与可安装的技能包独立维护。本地开发、检查、GitHub Pages 发布与回退方法见其 [README](website/README.md)。修改任一语言的技能包后执行 `python scripts/check_skill.py`；外链检查与阈值见 [CONSTRAINTS.md](CONSTRAINTS.md)。[维护知识库入口](docs/README.md) 汇集架构、需求、决策与测试说明。
 
 ## 语言与目录
 
@@ -80,9 +80,13 @@ AGENTS.md                              仓库指令
 README.md                              英文项目介绍
 README.zh-CN.md                        中文项目介绍
 LICENSE                                MIT 许可证
-CONSTRAINTS.md                         官网质量标准
+CONSTRAINTS.md                         官网与技能质量标准
 website/                               双语静态官网与检查
 .github/workflows/website.yml          官网检查与 Pages 发布
+.github/workflows/skill-checks.yml     技能结构与链接检查
+.github/workflows/skill-links-monthly.yml 每月全量外链检查
+scripts/check_skill.py                 技能结构与双语对应检查
+lychee.toml                            外链检查设置
 docs/README.md                         项目知识库入口
 docs/decisions.md                      决策索引与 ADR 入口
 skills/solo-vibe-coding/                默认英文技能包
