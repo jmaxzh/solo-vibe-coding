@@ -41,7 +41,7 @@
 ## 上游指导
 
 <!-- skill: addyosmani/agent-skills@constraint-driven-development -->
-- **constraint-driven-development**：[原文](https://github.com/addyosmani/agent-skills/blob/main/skills/constraint-driven-development/SKILL.md)。识别项目工具，建立可执行质量标准、测量基线与逐步收紧机制，防止为通过检查而弱化标准。原版的访谈方式和 `CONSTRAINTS.md` 模板按实际信息缺口及项目约定使用；引用的 `interview-me` 仅在确需其访谈方法时按同仓库定位。需要复制判定脚本时读取同版本源码与依赖并验证，不仅复制入口中的命令示例。
+- **constraint-driven-development**：[本地副本](../.upstream/addyosmani-agent-skills/skills/constraint-driven-development/SKILL.md)，[原文](https://github.com/addyosmani/agent-skills/blob/main/skills/constraint-driven-development/SKILL.md)。识别项目工具，建立可执行质量标准、测量基线与逐步收紧机制，防止为通过检查而弱化标准。原版的访谈方式和 `CONSTRAINTS.md` 模板按实际信息缺口及项目约定使用；引用的 `interview-me` 未打包，仅在确需其访谈方法时作为[参考指导](guidance-access.md#参考指导)从同一上游仓库读取。其 `references/floor-guard.md` 和 `scripts/quality-gate.mjs` 已打包在本地副本旁。需要复制判定脚本时核对打包的源码及其依赖并验证，不仅复制入口中的命令示例；仅经用户授权后运行。
 
 <!-- skill: addyosmani/agent-skills@ci-cd-and-automation -->
 - **ci-cd-and-automation**：[原文](https://github.com/addyosmani/agent-skills/blob/main/skills/ci-cd-and-automation/SKILL.md)。将项目检查接入流水线，配置触发、缓存、并行、报告与失败反馈。原文示例偏 Node/TypeScript 和 GitHub Actions，按实际语言、平台及版本适配；生产部署、发布验证和回滚结合[生产部署与发布](deployment.md)，只在相应任务范围内使用。

@@ -50,10 +50,10 @@
 ### 纠正触发的反思
 
 <!-- skill: backnotprop/pstack@reflect -->
-- **Reflect**：[原文](https://github.com/backnotprop/pstack/blob/main/skills/reflect/SKILL.md)，[技能页](https://skills.sh/backnotprop/pstack/reflect)。
+- **Reflect**：[本地副本](../.upstream/backnotprop-pstack/skills/reflect/SKILL.md)，[原文](https://github.com/backnotprop/pstack/blob/main/skills/reflect/SKILL.md)，[技能页](https://skills.sh/backnotprop/pstack/reflect)。
 
-纠正触发反思或用户明确要求反思时，读取并执行 Reflect 原文。Reflect 负责可复用 Skill 行为的持久改进。项目专属设计原则与规范继续遵循本文的文档归属和维护规则，保存在对应项目主文档中，避免推广为跨项目 Skill 规则。
+用户纠正设计判断或规范，或问题暴露了持久指导的缺失或错误时，主动提出应修改的持久规则及其归属位置（项目文档或 Skill）：先读取该文档或 Skill，只提出其中尚未写清的持久规则，修改任何内容前先询问用户。Reflect 负责可复用 Skill 行为的持久改进。项目专属设计原则与规范继续遵循本文的文档归属和维护规则，保存在对应项目主文档中，避免推广为跨项目 Skill 规则。
 
-保留 Reflect 的筛选与修改前确认要求。自动开始反思不等于获准修改 Skill；已有明确授权仅用于其确认范围，需要额外授权时先展示拟议改动和目标位置。有维护源文件时修改源文件，不修改安装缓存或另建覆盖副本；仅对没有维护源文件的 Skill 使用上游的安装副本流程。
+仅在用户要求反思时，从本地副本执行 Reflect 的完整流程，并保留其筛选与修改前确认要求。主动提议不等于获准修改；已有明确授权仅用于其确认范围，需要额外授权时先展示拟议改动和目标位置。有维护源文件时修改源文件，不修改安装缓存或另建覆盖副本；仅对没有维护源文件的 Skill 使用上游的安装副本流程。
 
 知识库规范约束的是文档存放与协作方式。当前任务采用哪些分析方法、需要哪些参考以及如何验证，由用户要求、项目条件与实际证据决定。

@@ -12,7 +12,7 @@ Engineering projects prioritize quality criteria and automated checks and share 
 
 ## Install
 
-Use a coding agent that supports [Agent Skills](https://agentskills.io/specification). The skill reads upstream instructions remotely, so the agent needs access to local files and remote text. Browsers, renderers, CLIs, accounts, and API credentials depend on the selected task.
+Use a coding agent that supports [Agent Skills](https://agentskills.io/specification). Must-read upstream guidance ships with the skill package; other upstream instructions are read remotely when selected, so the agent needs access to local files and remote text. Browsers, renderers, CLIs, accounts, and API credentials depend on the selected task.
 
 With Node.js 22.20+ and npm, run from your product project:
 
@@ -28,7 +28,7 @@ To install from a local checkout:
 npx skills add /path/to/solo-vibe-coding --skill solo-vibe-coding
 ```
 
-For manual installation, download or clone the repository and copy the entire `skills/solo-vibe-coding/` directory into your agent's documented skill location, keeping its references, metadata, and license together. Follow your host's instructions for reloading skills.
+For manual installation, download or clone the repository and copy the entire `skills/solo-vibe-coding/` directory into your agent's documented skill location, keeping its references, bundled upstream guidance in the hidden `.upstream/` folder, metadata, and licenses together. Follow your host's instructions for reloading skills.
 
 ## Use
 
@@ -65,7 +65,7 @@ a Xiaohongshu carousel, and a vertical short video. Keep a consistent visual sty
 adapt composition and pacing to each platform, and deliver assets and editable source.
 ```
 
-The [skill entry point](skills/solo-vibe-coding/SKILL.md) offers six task entry points, backed by specialist guidance, six catalogs of existing references and assets, and two technology and quality references, with shared references for remote reading and project knowledge conventions. The agent reads selected upstream skills and necessary references on demand; those external skills do not need installation or registration. Actual execution depends on available tools and user authorization. When a source or tool is unavailable, the guide calls for reporting that gap and the work actually completed.
+The [skill entry point](skills/solo-vibe-coding/SKILL.md) offers six task entry points, backed by specialist guidance, six catalogs of existing references and assets, and two technology and quality references, with shared references for reading guidance and project knowledge conventions. The upstream skills the workflow requires ship as unmodified copies in the package's hidden `.upstream/` folder; the agent reads other selected upstream skills and necessary references from their sources on demand. Neither needs a separate installation. The copies sit in a dot folder, so hosts that skip dot folders or do not scan nested skill folders do not register them as separate skills: tested with Codex 0.180 and Claude Code 2.1.312, and confirmed in the source of Gemini CLI, VS Code Copilot 1.151.1, and OpenCode 2.1 and later. According to their source, Grok Build and OpenCode 2.0 and earlier still register them as separate skills; Cursor is unverified. Actual execution depends on available tools and user authorization. When a source or tool is unavailable, the guide calls for reporting that gap and the work actually completed.
 
 ## Website
 
@@ -87,8 +87,12 @@ website/                               Bilingual static website and checks
 .github/workflows/website.yml          Website checks and Pages publishing
 .github/workflows/skill-checks.yml     Skill structure and link checks
 .github/workflows/skill-links-monthly.yml Monthly full link check
+.github/workflows/upstream-update.yml  Weekly upstream update pull request
 scripts/check_skill.py                 Skill structure and bilingual checks
+scripts/upstream_report.py             Upstream update review report
 lychee.toml                            External link check settings
+vendir.yml                             Bundled upstream sources
+vendir.lock.yml                        Locked upstream commits
 evals/                                 Skill trigger and task evals run with Codex
 docs/README.md                         Project knowledge index
 docs/decisions.md                      Decision index and links to ADRs
@@ -97,6 +101,7 @@ skills/solo-vibe-coding/                Default English skill package
   agents/openai.yaml                   Host interface metadata
   references/                          Task, supplementary, and shared references
     resources/                         Existing examples, templates, source, and assets
+  .upstream/                           Bundled must-read upstream guidance
   LICENSE.txt                          License carried with the package
 i18n/zh-CN/AGENTS.md                    Chinese repository instructions
 i18n/zh-CN/skills/solo-vibe-coding/      Chinese skill with matching structure
@@ -106,4 +111,4 @@ English is the default distributed version. The [Chinese skill](i18n/zh-CN/skill
 
 ## License and sources
 
-Original repository content is available under the [MIT License](LICENSE). The skill's topic references link to upstream skills and resources. Linked instructions, software, templates, fonts, media, trademarks, and services retain their respective licenses and terms; this repository does not relicense them or imply affiliation with their authors. Check the selected source's license, dependencies, access, and costs before use.
+Original repository content is available under the [MIT License](LICENSE). The skill package also bundles unmodified copies of some upstream skills, each under its own MIT or Apache-2.0 license, with the license file beside the copy. The skill's topic references link to other upstream skills and resources. Bundled and linked instructions, software, templates, fonts, media, trademarks, and services retain their respective licenses and terms; this repository does not relicense them or imply affiliation with their authors. Check the selected source's license, dependencies, access, and costs before use.

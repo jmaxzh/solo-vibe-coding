@@ -6,8 +6,13 @@
 
 ## 必选指导
 
-<!-- skill: mattpocock/skills@grill-with-docs -->
-- **grill-with-docs**：[原文](https://github.com/mattpocock/skills/blob/main/skills/engineering/grill-with-docs/SKILL.md)，[技能页](https://skills.sh/mattpocock/skills/grill-with-docs)。需求确认必须执行。读取并执行原文及其必需依赖，均取同一上游仓库和版本，复用已读原文。
+<!-- skill: mattpocock/skills@grilling -->
+- **grilling**：[本地副本](../.upstream/mattpocock-skills/skills/productivity/grilling/SKILL.md)，[原文](https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md)。
+
+<!-- skill: mattpocock/skills@domain-modeling -->
+- **domain-modeling**：[本地副本](../.upstream/mattpocock-skills/skills/engineering/domain-modeling/SKILL.md)，[原文](https://github.com/mattpocock/skills/blob/main/skills/engineering/domain-modeling/SKILL.md)。
+
+需求确认必须执行这两项。它们取代原先的 grill-with-docs 条目，上游的 grill-with-docs 现在只是调用这两个 Skill。从本地副本读取并执行二者，包括与 domain-modeling 一同打包的术语表格式和 ADR 格式，复用已读内容。
 
 执行时复用已有上下文与已确认结论，澄清本次范围内尚未明确的决策，经用户确认达成共识后再推进实现。范围变化时复核受影响的决策。需求、术语与决策按 [项目知识库规范](project-knowledge.md) 维护；涉及技术可行性与系统约束时引用 [架构与技术设计](architecture.md)。
 

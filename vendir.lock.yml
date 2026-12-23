@@ -1,0 +1,41 @@
+apiVersion: vendir.k14s.io/v1alpha1
+directories:
+- contents:
+  - git:
+      commitTitle: 'Merge pull request #4457 from affaan-m/maintainer/python-origin-console...'
+      sha: 40de59afeb0e345d880c9847ee7e4abaf77a918e
+      tags:
+      - v2.2.3-2922-g40de59af
+    path: affaan-m-ecc
+  - git:
+      commitTitle: Bump security-guidance pin to 2.0.27 (#1506)...
+      sha: cda82fc853026cda5cfac488ea6d931cf5c89859
+    path: anthropics-knowledge-work-plugins
+  - git:
+      commitTitle: Add MIT license
+      sha: 3da62bf3fcfd2034de41f30d920d2739e566171f
+    path: unclebob-ub-mode
+  - git:
+      commitTitle: Show recorded subagent usage when older chat totals disagree (#1663)...
+      sha: c01848810e995f356b91dfcf5d1d24fa8c5dda67
+      tags:
+      - v5.4.0-4-gc018488
+    path: dietrichgebert-ponytail
+  - git:
+      commitTitle: 'GitLab template: glab mr note create (#1629)...'
+      sha: 6634aff3416b6cd9cc6ac825ab68349096ff35eb
+      tags:
+      - v1.3.2-70-g6634aff
+    path: mattpocock-skills
+  - git:
+      commitTitle: 'chore(release): bump plugin manifests to 0.6.21'
+      sha: 702dac3bb2282d8c88c003acb15070e21331cd08
+      tags:
+      - 0.6.21
+    path: addyosmani-agent-skills
+  - git:
+      commitTitle: 'Sync log: 2026-12-21, no upstream change'
+      sha: 8dc8b6a4d148e04599f0f09ea5043e7a8f87a343
+    path: backnotprop-pstack
+  path: skills/solo-vibe-coding/.upstream
+kind: LockConfig
