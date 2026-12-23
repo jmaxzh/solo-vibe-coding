@@ -91,6 +91,7 @@ scripts/upstream_report.py             上游更新审查报告
 lychee.toml                            外链检查设置
 vendir.yml                             打包的上游来源
 vendir.lock.yml                        锁定的上游提交
+evals/                                 用 Codex 运行的技能触发与任务评测
 docs/README.md                         项目知识库入口
 docs/decisions.md                      决策索引与 ADR 入口
 skills/solo-vibe-coding/                默认英文技能包

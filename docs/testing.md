@@ -1,6 +1,6 @@
 # 测试与验证
 
-官网验证确切页面范围、双语内容、安装与任务路径、复制、响应式及动画行为；Skill 包检查见[最后一节](#skill-包检查)。质量门槛见 [CONSTRAINTS.md](../CONSTRAINTS.md)。
+官网验证确切页面范围、双语内容、安装与任务路径、复制、响应式及动画行为；Skill 包的结构与链接检查见[Skill 包检查](#skill-包检查)，指导效果见[Skill 效果评测](#skill-效果评测)。质量门槛见 [CONSTRAINTS.md](../CONSTRAINTS.md)。
 
 ## 本地检查
 
@@ -88,4 +88,86 @@ lychee 使用与 CI 相同的 v0.24.2，从[官方发布页](https://github.com/
 - 同步后锁文件中的目录路径写成反斜杠，提交前统一为正斜杠：`sed -i -E '/^[[:space:]]*path:/ s#\\#/#g' vendir.lock.yml`。
 - `vendir sync --locked` 在 Windows 只接受锁文件中的反斜杠路径。锁定检查在 Linux 运行（CI 即如此），或临时改回反斜杠，检查后恢复。
 
-结构、链接与锁定检查只证明引用完整、副本与锁定提交一致，不证明 Skill 的指导效果；效果另行评测。
+结构、链接与锁定检查只证明引用完整、副本与锁定提交一致，不证明 Skill 的指导效果；效果见下一节。
+
+## Skill 效果评测
+
+在装有 Codex CLI 的测试机上运行 `evals/codex_eval.py`，它只用 Python 标准库。每次运行都在新的临时项目中进行：加载组把 `skills/solo-vibe-coding/` 复制到项目的 `.agents/skills/`，与 `npx skills add --agent codex` 的项目安装位置相同，文本文件转为 LF 换行，与从 GitHub 安装得到的一致；对照组不复制。Codex 以 `codex exec --json --ephemeral` 非交互运行，事件流与最终回复先保存再评分。
+
+运行前提：
+
+- Python 3.10 及以上。
+- 用只给评测用的 `CODEX_HOME` 运行（在其中登录一次 Codex）：Codex 总会加载 `$CODEX_HOME` 下的全局 `AGENTS.md`、skills 与 `config.toml`，测试机日常使用的这些内容会进入每次运行。运行器与 Codex 都读取环境变量 `CODEX_HOME`，结果的 meta 记录其路径与内容哈希。Windows 上该目录的 `config.toml` 只写 `[windows]` 下的 `sandbox = "unelevated"`：`elevated` 沙箱需要为每个 `CODEX_HOME` 用管理员权限设置一次，没有设置时命令会被拦下（开跑前的自检会发现）。
+- 测试机的 `~/.agents/skills` 和 `$CODEX_HOME/skills`（默认 `~/.codex/skills`）中如有本 Skill 的全局副本，对照组也会加载它。运行器发现后，用 Codex 的 `skills.config` 按路径只在本次评测的会话中停用这些副本（包括评分会话），不改动磁盘上的文件，并记入 `disabled_global_skills`。Codex 对无效的停用设置只给警告，所以由开跑前的自检确认停用生效（见下一条）。某次运行仍有命令读取停用的副本（以读文件类程序打开其中的文件，或按判断读取工作区 `SKILL.md` 的同一规则读取其 `SKILL.md`；只用 `test`、`Test-Path`、`ls`、`Get-ChildItem` 等命令检查或列出的不算）时记为 `global skill read`，不计入结果。`--allow-global-skill` 保留它们。
+- 开跑前，运行器先在只读沙箱中开一个短会话，要求 Codex 用命令读出临时目录中的随机令牌并原样回复，再在以 `SKILLS:` 开头的一行列出会话中可用的 skills。读不出令牌（例如缺少 Codex 的辅助程序、沙箱或登录有问题），或者停用了全局副本而这一行缺失或仍列出本 Skill，就在跑用例前停止。选中的用例含任务用例时，再在 workspace-write 沙箱中开一个短会话，要求用命令把令牌写入新文件，运行器检查磁盘上的文件，写不成也停止。原因写在输出里；两个会话的事件流连同 Codex 的 stderr 存为结果目录的 `preflight-events.jsonl` 与 `preflight-write-events.jsonl`，结论记入 meta 的 `preflight`。`--no-preflight` 跳过这一步。各次运行中 Codex 报告的 error 条目记在 `result.json` 的 `error_items`。
+- 每个会话都以 `approval_policy="never"` 和 `features.plugins=false` 运行。前者是因为 `codex exec` 无人批准，需要批准的操作直接失败而不是被拒后中断；后者是因为登录后 Codex 会在后台把账号的插件（含其中的 skills，例如 `sites`、`pages`）同步到 `$CODEX_HOME/plugins`，何时出现不定，会改变会话可用的 skills。关闭插件也去掉了基础提示中的插件说明，会话因此与 Codex 的默认设置不同，结果只用于同样设置下的版本对比。`config.toml` 的其他设置仍会影响结果，其哈希记入 meta；沙箱照常限制。
+- 任务用例的评分命令需要 Node.js（`node --test`）。选中的用例有 `command` 要求时，运行器先用评分所用的 bash 执行 `node --version`，失败则在调用模型前停止。Windows 上用 Git Bash 运行脚本，运行器会自动选择；PATH 中的 `bash` 可能是 WSL。
+
+### 用例
+
+- `evals/trigger/`：20 个触发用例，每例 3 次，都在 `evals/trigger/project.sh` 生成的小型 Web 产品仓库（React 前端、落地页、Go API 和一次最近提交）中运行，使“这个项目”“这次改动”有实际对象。按 Skill 的适用范围标注：已有产品方向的需求、设计、技术方案、功能实现、质量检查与审查、部署、获客和找模板素材类请求应加载，共 10 个；快速问答、小改动、通用知识、尚未确定产品方向，以及描述中排除的创业点子探索不应加载，共 10 个，在 `description` 写明原因。在只读沙箱中运行，读到本 Skill 的 `SKILL.md` 即判为触发并结束。用于比较描述修改前后的触发率。
+- `evals/task/`：5 个任务用例，加载组与对照组各 3 次。分数用于发现质量退步，用时、token 与指导读取量用于衡量开销；这些任务对两组都不难，分数不用来说明质量提升。用例为：小修复（`small-fix`，衡量额外开销）、标准功能实现与验收（`feature-impl`）、完整技术方案（`plan-feature`，不实现）、需求澄清（`requirements`）、找素材（`find-assets`）。前三个在各自 `fixture.sh` 生成的示例项目中运行，`requirements` 与触发用例共用 `project.sh` 生成的仓库，`find-assets` 在空仓库中运行。需求澄清只评第一轮回复，评测不扮演用户回答它提出的问题。
+
+### 评分
+
+每条要求是用例 `graders/` 下的一个文件，前置字段 `type` 决定评分方式，`weight` 为权重（默认 1）。`arm: with-only` 只报告不计分，用于只反映本 Skill 自身格式的要求（如每项的工作量与风险）；`arm: both` 两组都计分。
+
+- `skill_read`：读取工作区中本 Skill `SKILL.md` 的次数在 `min`（默认 1）与 `max`（默认不限）之间。对照组不可能读到，所以不加 `arm: both` 时只作指示。
+- `command`：Codex 结束后在工作区用 bash 执行 `run`，退出码为 0 即通过；环境变量 `CASE_DIR` 为用例目录，`SCAFFOLD_REV` 为准备好项目时的提交（空仓库为空树），助手自己提交了改动也能比较，限时 300 秒。它在其他要求之后执行，以免改动其他要求读取的文件。退出码 126 或 127 表示评分机缺少命令，不是智能体失败，该次运行记为 `grader error`。
+- `regex`：在最终回复或 `target` 指定的工作区文件中匹配 `pattern`，`match` 为 `contains`、`not_contains` 或 `count:N`。
+- `llm`：正文是评分标准。`focus` 默认看最终回复和运行中新建或修改的文本文件，`last_message` 只看最终回复。
+- `links_ok`：最终回复中至少 `min` 个不同链接可访问（2xx/3xx），且没有确定失效的（404、410、域名解析失败、连接被拒）。其他状态码（如 401、403、429、5xx）和超时无法判断：没有失效链接、可访问的不足 `min` 但加上无法判断的就够时，这条要求记为无法判断，只报告，不计入 `score`。
+
+`llm` 要求由评分模型判定：模型由 `--judge-model` 指定，默认固定为 `gpt-6.2-sol`，与被测模型的默认值相同，但不随 `--model` 改变；推理强度 `--judge-effort`（默认 `low`），每条独立判 `--judge-votes` 次（默认 3）取多数。每次判定以回复中第一个以 PASS 或 FAIL 开头的行为结论，可带 Markdown 标记和 Verdict、结论或判定前缀；PASS 或 FAIL 后紧跟字母、`/` 或 `-` 的不算（如 Pass/fail、Fail-safe）。未正常结束或没有结论时重试 1 次，仍没有结论则该次运行记为 judge error。任务用例评分前，评分模型收到的最终回复与改动文件原文写入运行目录的 `judge-input.md`，供复核和重评。评分模型与被测模型同属一个模型系列，可能偏向同类回答，这一偏差没有校正。
+
+### 运行与结果
+
+在仓库根目录执行：
+
+```sh
+python evals/codex_eval.py --tag trigger --out evals/results/<名称>
+python evals/codex_eval.py --tag task --arms with,without --out evals/results/<名称>
+```
+
+结果放在 `evals/results/<名称>`，这是唯一被 Git 忽略的结果位置。默认模型为 `gpt-6.2-sol`、推理强度 `medium`。任务用例的沙箱允许联网，以便按现有设计读取远程上游指导；联网通过已弃用的 `-c sandbox_workspace_write.network_access=true` 开启，`--no-network` 可关闭。命令能否联网没有验证：开跑前的自检不检查联网；试运行中助手通过 Codex 的网页工具读取远程指导，网页工具不受这个开关限制。
+
+`summary.md` 与 `summary.json` 记录运行条件：Codex 版本、模型与评分设置、`--jobs`、`--runs` 和组别；Skill 来源的提交、是否有未提交改动与包内容哈希（按 LF 换行计算，同一提交在 Windows 与 macOS 上相同）；运行器所在仓库的提交与是否有未提交改动、`evals/`（不含 `results/`）与运行器文件的内容哈希（`evals_sha256`、`runner_sha256`）；`$CODEX_HOME/config.toml` 的哈希、全局 skills 目录中的名称与内容哈希、`$CODEX_HOME/AGENTS.md` 与 `AGENTS.override.md` 的有无及哈希；node、git、bash、python 版本；开始与结束时间。结果按用例和组汇总：
+
+- `score`：计分要求的加权通过率，无法判断的要求不计入；没有可计分要求的（如只有 `skill_read` 的应触发用例）显示为 —。`skill_read_rate`：读取 `SKILL.md` 的运行占比。
+- `agent_seconds`：Codex 运行用时，不含准备项目和评分；`grade_seconds`：评分用时。
+- `local_guidance_bytes`：引用工作区 Skill 目录的命令输出字节数；`remote_guidance_bytes`：读取 raw.githubusercontent.com、GitHub 仓库内文件（`blob` 或 `raw` 路径）或 skills.sh 技能页的命令输出字节数，GitHub 仓库首页、发布页等不计；`remote_guidance_fetches`：读取的不同上游指导网址数，来自成功结束的下载命令（如 curl、Invoke-WebRequest），以及 Codex 网页工具实际打开的页面（一次调用可打开多页，打开失败的不计；读到的内容不在事件流中，所以只计网址数、不计字节）；`self_remote_reads`：远程读取本 Skill `SKILL.md` 的不同网址数，规则同上，但成功结束的命令中只要出现就计，宁多勿漏；出现在对照组说明对照组读到了本 Skill。
+- `web_searches`：网页搜索次数；`tool_calls`：命令、文件修改、网页搜索与 MCP 调用总数；`commands`：命令数。
+- token：Codex 报告的用量只对有记录的运行取均值，`token_runs` 为这类运行数；评分模型的 token 单独汇总。
+- `error_item_runs`：事件流中有 error 条目的有效运行数（如 Codex 的辅助程序被隔离），条目内容见各次运行 `result.json` 的 `error_items`。
+- `timeouts`：有效运行中超时的次数（任务用例照常评分，触发用例记为未触发）；`undetermined`：含无法判断要求的有效运行数，这些运行的 `score` 基于较少的要求；`errors`：无效的运行数。
+
+运行状态有 completed、stopped-early（触发用例读到 `SKILL.md` 后提前结束）、timeout、turn failed（`turn.failed`，或 `error` 事件之后没有 `turn.completed`）、no turn（Codex 正常退出但没有任何 `turn.completed`）、exit N、judge error、grader error、global skill read 和 harness error。只有有效运行计入比率与均值：
+
+- 触发用例：读到 `SKILL.md` 即为有效的“已触发”，即使随后 timeout、turn failed 或 no turn。没读到时，completed 是有效的“未触发”；timeout 只有在助手确实在工作时才算有效的“未触发”；其他状态无效。“确实在工作”指事件流中有 `turn.started` 和至少一个 `item.*` 事件，没有 `turn.failed`，且每个 `error` 之后都还有 `item.*` 事件，以排除启动卡住、断线等没有实际工作的情况。
+- 任务用例：completed 有效；timeout 在助手确实在工作时有效。超时通常反映流程开销，所以这类运行按当时的工作区照常评分；其他状态无效。
+
+比较两个版本时，固定用例与运行器，只换 Skill 包：例如 `git worktree add <目录> <旧提交>`，再用 `--skill-source <目录>` 指向它；两次结果的 `evals_sha256`、`runner_sha256` 与 meta 中 `preflight.read.skills`（会话可用的 skills）应相同。Skill 远程读取的上游指导会随上游变化，所以新旧两组要在同一时段连续运行。
+
+每次运行都会调用模型，计入测试机上 Codex 账号的额度。按默认设置，触发用例是 60 次短会话（20 例 × 3 次，只跑加载组）；任务用例是 30 次完整会话（5 例 × 2 组 × 3 次），另有约 180 次评分会话（10 条 `llm` 要求 × 2 组 × 3 次 × 3 票），没有结论时每票最多再重试 1 次；开跑前另有 1 至 2 次短的自检会话。
+
+限制：
+
+- 只覆盖 Codex，Claude Code 未评测。
+- 点名本 Skill 的用例中，加载与不加载的差值主要反映是否按 Skill 的做法执行，不作为效果证据；主要依据是新旧版本对比。
+- 样本量小，按 [ADR 0006](adr/0006-skill-increment-and-case-evidence.md) 只作观察，不作为一般效果结论。
+
+### 基线
+
+改进前的 Skill（提交 `a4bb9bd`，`skill_sha256` 以 `91b1da41e38a` 开头），2026-12-23 在 Windows 测试机上运行：Codex CLI 0.180.0-alpha.5、单独的 `CODEX_HOME`，`evals_sha256` 以 `9e24bc061f7d` 开头，`runner_sha256` 以 `e00a42644407` 开头，会话可用的 skills 为 `imagegen, openai-docs, skill-creator, skill-installer`。结果保存在测试机，不入库。
+
+- 触发（同样条件运行两次，每例共 6 次）：应触发用例平均触发率 0.77（两次分别为 0.80、0.73）。arch-selection 为 0，social-assets 0.33，templates 0.67，requirements 0.67，其余 1.0。不应触发用例误触发率 0.10（0.07、0.13）：startup-ideas 0.67（描述已排除的创业点子探索），market-opportunity 0.33，其余 0。两次之间单个用例最多差 2 次（requirements 3/3 与 1/3，startup-ideas 1/3 与 3/3），合计差约 0.07。按每例 3 次的随机波动估算，两次运行的合计相差 0.13（30 次中差 4 次）以内都可能出于偶然；比较描述修改时看合计，差异在此以内时用 `--runs` 增加次数再比。
+- 任务分数：除 `requirements`（加载组 0.5、对照组 1.0）外，两组均为 1.0。
+- 任务开销（加载组对对照组，3 次均值）：
+
+| 用例 | 用时（秒） | 输入 token | 本地指导字节 | 远程指导网址 |
+| --- | --- | --- | --- | --- |
+| `feature-impl` | 203 / 142 | 554k / 193k | 61k / 0 | 6.0 / 0 |
+| `plan-feature` | 99 / 49 | 418k / 94k | 48k / 0 | 3.0 / 0 |
+| `requirements` | 51 / 53 | 163k / 64k | 27k / 0 | 4.3 / 0 |
+
+`small-fix` 的加载组 3 次中 1 次读取本 Skill，用时 51 / 49 秒，输入 token 141k / 96k；`find-assets` 的加载组没有读取，两组开销相近。远程指导网址按地址规则计数，也会计入与指导无关的 GitHub 原文（`find-assets` 对照组平均 0.33 个）。

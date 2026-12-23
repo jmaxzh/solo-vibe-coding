@@ -21,6 +21,7 @@
 | Skill 检查流水线 | `.github/workflows/skill-checks.yml` | 每个 PR、主分支推送与手动运行时检查 Skill 包结构和外链，并按锁文件重建打包副本 |
 | 月度链接检查 | `.github/workflows/skill-links-monthly.yml` | 每月与手动运行时检查全部外链，定时运行未成功时开 issue |
 | 上游更新 | `.github/workflows/upstream-update.yml`、`scripts/upstream_report.py` | 每周在默认分支把打包副本同步到最新上游，有变化时生成逐文件审查报告并新建或更新 PR，无变化时关闭遗留的更新 PR |
+| Skill 评测 | `evals/`、`.gitattributes` | Codex 评测运行器、触发与任务用例，以及让用例保持 LF 换行的设置；结果目录不入库 |
 | 知识库 | `docs/`、`CONSTRAINTS.md` | 当前需求、架构、设计、测试和独立决策记录 |
 
 ## 构建与运行
@@ -41,6 +42,7 @@
 - GitHub 保存源码与 Actions 记录，GitHub Pages 仅发布 `website/dist/`。
 - Skill 检查只用 Python 标准库；外链由 lychee v0.24.2 检查：PR 与推送检查从官方发布包安装并核对 SHA-256，月度检查通过以完整 SHA 固定的 lychee-action 运行。
 - 打包副本由 vendir v0.47.0 从七个上游 GitHub 仓库同步，通过以完整 SHA 固定的 carvel-dev/setup-action 安装；更新 PR 由以完整 SHA 固定的 peter-evans/create-pull-request 创建。每次同步与锁定检查对每个仓库获取一次完整历史。
+- Skill 效果用 `evals/codex_eval.py` 在装有 Codex CLI 的机器上评测，调用模型并计入该机器 Codex 账号的额度，不在 CI 中运行。
 - 用户在自己的编程助手中安装和执行 Skill，该环境与官网独立；必读上游指导随技能包分发，其余参考指导在使用时从上游仓库读取；官网没有账号、分析 SDK、数据库或表单后端。
 
 站点源为 `https://jmaxzh.github.io`，项目路径为 `/solo-vibe-coding/`。资源、内链、canonical 和 sitemap 同时遵守这两个值。

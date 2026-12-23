@@ -3,3 +3,6 @@
 vendir.lock.yml text eol=lf
 skills/solo-vibe-coding/.upstream/** text eol=lf
 i18n/zh-CN/skills/solo-vibe-coding/.upstream/** text eol=lf
+
+# Eval fixtures run under bash and must keep LF line endings on every platform.
+evals/** text=auto eol=lf

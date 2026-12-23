@@ -93,6 +93,7 @@ scripts/upstream_report.py             Upstream update review report
 lychee.toml                            External link check settings
 vendir.yml                             Bundled upstream sources
 vendir.lock.yml                        Locked upstream commits
+evals/                                 Skill trigger and task evals run with Codex
 docs/README.md                         Project knowledge index
 docs/decisions.md                      Decision index and links to ADRs
 skills/solo-vibe-coding/                Default English skill package
