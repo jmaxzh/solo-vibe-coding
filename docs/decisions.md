@@ -56,5 +56,6 @@
 | D48 | 恢复首次认可的金属深空光环版，官网代码以f2b27f3为准 | 用户明确要求停止风格试验并回退；用新提交恢复整套官网，保留后续历史与无关Skill修改 | [ADR 0014](adr/0014-restore-first-approved-homepage.md) |
 | D49 | 官网聚焦六类能力、交付方法和安装使用 | 完整移除示意、社区痛点、执行记录、功能工具与探索模块及依赖；旧地址返回 404，降低公开内容和维护成本 | [ADR 0015](adr/0015-focused-website-content.md) |
 | D50 | Skill 包用标准库脚本检查结构与双语对应，用 lychee 检查外链；PR 只查新增外链，每月全量检查并开 issue | 失效引用在合并前或月度检查中暴露，而不是在用户任务中途；PR 不因无关站点波动失败；lychee 无法检查的站点按所有者决定不做人工核对，失效时不会被发现 | [质量标准](../CONSTRAINTS.md#skill-包检查) |
+| D52 | 工作流要求遵循的必读上游 Skill 以原文副本放在两个技能包的隐藏目录 `.upstream/` 中分发，由 vendir 为英文包锁定提交、中文包复制，每周开 PR 经审查更新；其余上游 Skill 仍按最新版读取原文，仅作参考 | 实际调用集中在少数必读文件，上游持续改动，远程读取约四成得到摘要而非原文；点目录让跳过点目录或不扫描嵌套目录的宿主不把副本注册为独立技能，Grok Build 与 OpenCode 2.0 及更早版本仍会注册，Cursor 未验证；必读指导最多滞后上游一周加审查时间，每包增加约 92 KB，每次同步与锁定检查都要获取上游完整历史 | [ADR 0016](adr/0016-bundle-must-read-upstream-guidance.md) |
 
 细粒度视觉参数与交互状态以 [global.css](../website/src/styles/global.css) 和组件为准，依赖以锁文件为准。历史评审与执行证据从 [研究档案](https://github.com/jmaxzh/solo-vibe-coding/tree/2267e32ca261929a644547406a8bcf49ef939252/docs/research) 查阅。

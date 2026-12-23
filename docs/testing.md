@@ -59,7 +59,7 @@ python scripts/check_skill.py
 lychee --config lychee.toml skills i18n/zh-CN/skills README.md README.zh-CN.md
 ```
 
-lychee 使用与 CI 相同的 v0.24.2，从[官方发布页](https://github.com/lycheeverse/lychee/releases/tag/lychee-v0.24.2)获取，核对附带的 SHA-256 后使用。也可以在 Actions 页面手动运行 Skill checks 或 Skill links (monthly)，检查全部链接。
+lychee 使用与 CI 相同的 v0.24.2，从[官方发布页](https://github.com/lycheeverse/lychee/releases/tag/lychee-v0.24.2)获取，核对附带的 SHA-256 后使用。也可以在 Actions 页面手动运行 Skill checks（`links` 取默认的 `all`）或 Skill links (monthly)，检查全部链接；手动运行 Skill checks 还会执行打包副本的锁定检查。
 
 | 风险 | 检查方法 |
 | --- | --- |
@@ -67,8 +67,25 @@ lychee 使用与 CI 相同的 v0.24.2，从[官方发布页](https://github.com/
 | 中英文包不对应 | 比较两包文件清单，以及每个文件的来源标记与外链集合 |
 | 来源标记与链接脱节 | 每个 `skill` 标记后须有指向同一仓库的链接；skills.sh 链接须为行内链接，技能页须在 `skill` 标记块内并与标记一致；每个 `resource` 标记后须有同一网址的链接 |
 | 元数据或入口膨胀 | `SKILL.md` 名称与描述须为单行值，描述长度和按 LF 计算的体积上限 |
-| 上游移走或站点下线 | lychee 检查 GitHub 与其他外链；PR 只查改动后新出现的链接，每月全量检查。skills.sh 技能页不能直接验证；技能只改名、或仓库改名后重定向时，检查仍会通过 |
+| 上游移走或站点下线 | lychee 检查 GitHub 与其他外链；PR 只查改动后新出现的链接，每月全量检查。skills.sh 技能页不能直接验证；参考指导的技能只改名、或仓库改名后重定向时，检查仍会通过 |
+| 打包副本缺失、两包不同、缺少许可证或与锁定提交不符 | `check_skill.py` 确切读取 `vendir.yml` 为英文包列出的来源（读不出时报错），核对列出的文件在两包都存在、每个来源目录带许可证文件、两包副本逐字节相同；CI 的锁定检查按 `vendir.lock.yml` 重建英文包副本，复制到中文包后比较 |
+| 打包技能被上游改名 | `skill` 标记条目中本地副本 `SKILL.md` 的名称须与标记一致 |
+| 上游更新带入不当内容 | 每周更新 PR 的报告逐文件列出变化和启发式标记，审查者逐行阅读改动后才合并 |
 
-修改 `check_skill.py` 后，复制两个语言包到临时目录，用 `--root` 指向该目录，逐项注入已知错误（失效锚点、缺失文件、大小写不符、包外链接、单语文件、标记缺少链接、技能页与标记不符、技能页在标记块外、非行内写法的 skills.sh 链接、单语外链、名称错误、描述过长、多行描述、`SKILL.md` 超出体积），确认每项都以非零状态退出；再确认未修改的副本和合法写法（带查询参数的技能页、指向包根目录的链接、百分号编码的锚点）通过。
+每周上游更新 PR（“Update bundled upstream guidance”）按以下步骤审查，并在下次每周运行前合并或关闭：下次运行时副本仍有变化，就以主分支加最新上游副本重建该分支并强制推送，分支上的手动提交会被覆盖；副本已无变化，就删除该分支，PR 随之关闭。
 
-结构与链接检查只证明引用完整，不证明 Skill 的指导效果；效果另行评测。
+1. 读 PR 正文的报告：Items to review 列出两包副本差异和全部标记，Upstream commits 给出各来源新旧提交及比较链接，Changed files 列出逐文件的行数与体积变化，末尾附 `check_skill.py` 结果。
+2. 标记是启发式的，会漏报：在 PR 的 Files changed 中逐行阅读全部改动，再逐项核对标记。`name` 改变时，同步修改两种语言中对应的来源标记与条目；`disable-model-invocation` 改变时，核对技能对该 Skill 的使用方式；运行脚本或提到脚本路径的新写法，确认脚本是否已打包、用途与必要性，需要随包分发的文件只能加入 `vendir.yml` 的 `includePaths`；新增依赖、下载并执行、读取凭据或要求忽略、隐瞒用户等写法，确认用途与必要性；体积变化超过 30% 时通读改动，确认工作流仍适合要求遵循。
+3. 确认该分支上 Skill checks 的三个任务通过。它由更新工作流以手动方式启动并指定 `links=changed`，与 PR 一样只检查新出现的外链；更新只改动打包副本与锁文件，副本的外链不检查，其他外链的失效由月度检查发现。
+4. 不能接受某个来源的改动时关闭 PR，并另开 PR 把 `vendir.yml` 中该来源的 `ref` 固定为上次接受的提交（`vendir.lock.yml` 中该来源的 `sha`），在 PR 说明中写明恢复跟踪分支的条件，例如上游撤回或修正该改动；否则下次每周运行会再次开出包含同一改动的 PR。恢复时把 `ref` 改回分支。
+
+修改 `check_skill.py` 后，按仓库中的相对路径复制两个语言包和 `vendir.yml` 到临时目录，用 `--root` 指向该目录，逐项注入已知错误（失效锚点、缺失文件、大小写不符、包外链接、单语文件、标记缺少链接、技能页与标记不符、技能页在标记块外、非行内写法的 skills.sh 链接、单语外链、名称错误、描述过长、多行描述、`SKILL.md` 超出体积、`vendir.yml` 列出但缺失的打包文件、两包打包副本不同、打包技能改名、打包文件内的行内链接、引用式定义或 `href` 指向不存在的文件（包括紧跟列表标记的围栏之后的链接，以及以 `/` 开头的链接）、非 UTF-8 的打包文件、`includePaths` 写成流式列表、含通配符或无法识别的行、来源目录缺少许可证文件、空的 `vendir.yml`），确认每项都以非零状态退出；再确认未修改的副本和合法写法（带查询参数的技能页、指向包根目录的链接、百分号编码的锚点、打包文件内不存在的锚点，打包文件中行内代码、HTML 注释、任意缩进或紧跟列表标记的围栏、缩进代码块里的示例链接，打包文件中以 `/` 开头、指向同一来源内文件的链接，带行尾注释或 BOM 的 frontmatter 名称，标记条目后的说明段落链接另一个打包技能，`vendir.yml` 中的行尾注释与带引号的值）通过。
+
+打包副本优先由每周工作流和 CI 同步与核对。需要在 Windows 本地运行 vendir v0.47.0 时（以下在 Git Bash 中执行）：
+
+- `vendir.yml` 只同步英文包。每次 `vendir sync` 或 `vendir sync --locked` 之后，把副本复制到中文包：`rm -rf i18n/zh-CN/skills/solo-vibe-coding/.upstream && cp -R skills/solo-vibe-coding/.upstream i18n/zh-CN/skills/solo-vibe-coding/.upstream`。
+- Git 设置了 `core.autocrlf=true` 时，vendir 检出的副本会变成 CRLF，与上游不再逐字节相同。运行时临时关闭：`GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.autocrlf GIT_CONFIG_VALUE_0=false vendir sync`。
+- 同步后锁文件中的目录路径写成反斜杠，提交前统一为正斜杠：`sed -i -E '/^[[:space:]]*path:/ s#\\#/#g' vendir.lock.yml`。
+- `vendir sync --locked` 在 Windows 只接受锁文件中的反斜杠路径。锁定检查在 Linux 运行（CI 即如此），或临时改回反斜杠，检查后恢复。
+
+结构、链接与锁定检查只证明引用完整、副本与锁定提交一致，不证明 Skill 的指导效果；效果另行评测。

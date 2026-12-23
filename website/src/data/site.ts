@@ -26,7 +26,7 @@ const en = {
   copy: 'Copy', copied: 'Copied', copyFailed: 'Select and copy the text',
   terminal: 'Terminal', installationCommand: 'Installation command',
   footer: 'Specialist guidance for the product you are already building.',
-  footerLicense: 'The skill is open source under MIT. Your coding assistant and other services have their own terms.',
+  footerLicense: 'Original skill content is under MIT; bundled upstream guidance keeps its own MIT or Apache-2.0 license. Your coding assistant and other services have their own terms.',
   footerSource: 'GitHub', footerTop: 'Back to top',
   hero: {
     context: 'An open-source skill for your coding assistant',
@@ -44,7 +44,7 @@ const en = {
       { question: 'How is this different from a long prompt or several skills?', answer: 'A detailed prompt can express similar requirements. Solo Vibe Coding organizes task entry points, original guidance and resources in one install, with shared rules for quality and project context. You can use one task independently; you do not have to run every topic each time.' },
       { question: 'Will it always be faster or produce better code?', answer: 'We do not promise that. A capable agent may already do these things, and reading guidance takes time and tokens. Judge the result and the extra work for the task you actually need.' },
       { question: 'Where do I use the skill?', answer: 'In an AI coding assistant that supports Agent Skills and can work with your project files and the web. The getting-started guide includes Codex and Claude Code instructions.' },
-      { question: 'Is it free?', answer: 'The skill itself is free and open source under MIT. Your coding assistant, hosting, APIs, or other services may have their own charges. Ask the assistant to explain any costs before choosing a service.' },
+      { question: 'Is it free?', answer: 'The skill itself is free and open source: original content under MIT, bundled upstream guidance under its own MIT or Apache-2.0 license. Your coding assistant, hosting, APIs, or other services may have their own charges. Ask the assistant to explain any costs before choosing a service.' },
       { question: 'Will it build anything without my involvement?', answer: 'You describe the goal, try the result, and confirm important choices. Some tasks also need accounts, tools, or access that you provide. Start with a small version you can actually use and expand from there.' },
       { question: 'I already installed it. How do I update and check the version?', answer: 'Update the existing installation in its original project or global scope. The setup guide includes commands for this skill and a request that asks your assistant to check the actual files and source revision. A name in the skill list alone does not confirm which copy was read.', help: { section: 'updating', label: 'Update and verify your installation' } },
       { question: 'Can I ask for advice or a plan without implementation?', answer: 'Yes. Ask for requirements, research, a technical plan or a read-only review, and state where the task should stop. The assistant should deliver within that scope. The task guides include requests you can copy.' },
@@ -73,7 +73,7 @@ const en = {
     updatePrompt: `Please update only Solo Vibe Coding, keeping my existing installation scope and agent setup.
 Locate the installed copies, resolve symlinks, and check the source, pinned revision, original agent targets, project or global scope, copy or symlink method, and local edits. Explain any conflict before overwriting changes.
 For a CLI installation, repeat npx skills@latest add with the original source, --skill solo-vibe-coding and an explicit --agent list for the intended original agents. Retain -g for a global installation and --copy if the original used copies. Keep an intentionally pinned source unless I ask to change it. Do not substitute the assistant running this request for the original targets.
-For manual copies, refresh the complete folders at their actual existing paths. Keep references, metadata and the license together.
+For manual copies, refresh the complete folders at their actual existing paths. Keep references, bundled upstream guidance in the hidden .upstream/ folder, metadata and licenses together.
 Check every intended copy afterwards and report its path, what changed, what was already current and any failures. Then help me verify the copy my assistant will actually use.`,
     updateCommandsTitle: 'I prefer to update in the terminal',
     projectUpdateLabel: 'Only this skill in the current project',
@@ -121,7 +121,7 @@ const zh: typeof en = {
   skip: '跳到正文', switchLanguage: 'Switch to English', language: 'EN',
   copy: '复制', copied: '已复制', copyFailed: '请选中文字后复制', terminal: '终端', installationCommand: '安装命令',
   footer: '让专业的设计、开发与推广做法，用到你的项目里。',
-  footerLicense: 'Skill 采用 MIT 开源许可。编程助手与其他服务按各自条款提供。', footerSource: 'GitHub', footerTop: '回到顶部',
+  footerLicense: 'Skill 原创内容采用 MIT 许可，打包的上游指导沿用各自的 MIT 或 Apache-2.0 许可。编程助手与其他服务按各自条款提供。', footerSource: 'GitHub', footerTop: '回到顶部',
   hero: {
     context: '给编程助手的专业指导包 · 开源 Skill',
     title: '给你的编程助手，', accent: '一套做产品的专业方法。',
@@ -137,7 +137,7 @@ const zh: typeof en = {
       { question: '和自己写提示词、装多个 Skill 有什么区别？', answer: '你也可以自己整理这些要求。Solo Vibe Coding 把任务分类、专业指导和参考资源放在一起，让助手按需查找；同时要求复用已有工作、检查结果，并留下后续修改需要的信息。' },
       { question: '装了就一定更快、代码一定更好吗？', answer: '不作这样的保证。能力强的 Agent 也可能已经做到这些，读取指导也需要时间与用量。应结合自己的任务，同时评估实际结果和增加的工作。' },
       { question: '这个 Skill 在哪里使用？', answer: '在支持 Agent Skills、能操作项目文件和访问网络的 AI 编程助手中使用。上手指南提供 Codex 和 Claude Code 的安装方式。' },
-      { question: '免费吗？', answer: 'Skill 本身免费、开源，采用 MIT 许可。你使用的编程助手、托管平台、API 或其他服务可能单独收费。可以先让助手说明费用，再选择要使用的服务。' },
+      { question: '免费吗？', answer: 'Skill 本身免费、开源：原创内容采用 MIT 许可，打包的上游指导沿用各自的 MIT 或 Apache-2.0 许可。你使用的编程助手、托管平台、API 或其他服务可能单独收费。可以先让助手说明费用，再选择要使用的服务。' },
       { question: '装上以后，就完全不用我参与了吗？', answer: '你负责描述目标、试用成果，并确认重要选择。有些任务还需要你提供账号、工具或访问条件。适合从一版能实际使用的小成果开始，再逐步扩展。' },
       { question: '已经装过，怎样更新并确认用了新版？', answer: '沿用原来的项目级或全局安装范围更新。上手指南提供只更新本 Skill 的命令，以及让助手核对实际文件和来源版本的请求。技能列表里出现同名条目，还不能确认助手实际读了哪一份。', help: { section: 'updating', label: '更新并核对现有安装' } },
       { question: '可以只讨论需求或方案，不进行实现吗？', answer: '可以。明确要求这次只做需求澄清、调研、技术方案或只读评审，并说明交付到哪里结束。助手应在这个范围内完成任务；使用指南已有可复制的需求示例。' },
@@ -166,7 +166,7 @@ const zh: typeof en = {
     updatePrompt: `请只更新 Solo Vibe Coding，保留已有安装范围和编程助手配置。
 先定位各安装目录并解析符号链接，检查来源、固定版本、原目标助手、项目级或全局范围、复制或链接方式，以及本地改动。覆盖已有改动前，先说明冲突。
 CLI 安装按原来源重新执行 npx skills@latest add，指定 --skill solo-vibe-coding，并用 --agent 显式列出原本要使用的助手。全局安装保留 -g，原来使用复制方式时保留 --copy。来源固定了版本时，除非我要求改变，否则保持固定。不要把当前执行请求的助手当成原安装目标。
-手动复制的版本，在实际原路径更新完整技能目录，保留 references、元数据和许可证。
+手动复制的版本，在实际原路径更新完整技能目录，保留 references、隐藏目录 .upstream/ 中打包的上游指导、元数据与许可证。
 完成后逐份核对预期使用的副本，报告路径、实际改动、已经是最新的部分与失败情况，再协助确认助手实际会使用的那一份。`,
     updateCommandsTitle: '我希望自己在终端更新',
     projectUpdateLabel: '只更新当前项目中的这个 Skill',

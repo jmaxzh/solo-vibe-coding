@@ -75,10 +75,10 @@
 ## 实现与重构
 
 <!-- skill: unclebob/ub-mode@ub-mode -->
-- **UB Mode**：[原文](https://github.com/unclebob/ub-mode/blob/master/SKILL.md)。主要工程纪律：先使行为正确，再改善结构；以失败测试驱动最小实现，测试公开行为，重构前固定行为并在修改后验证。结合领域数据结构、入口校验、类型约束、幂等与共享状态管理组织代码。测试不可行时说明原因并使用有效的替代验证，不写自证测试。
+- **UB Mode**：[本地副本](../.upstream/unclebob-ub-mode/SKILL.md)，[原文](https://github.com/unclebob/ub-mode/blob/master/SKILL.md)。主要工程纪律：先使行为正确，再改善结构；以失败测试驱动最小实现，测试公开行为，重构前固定行为并在修改后验证。结合领域数据结构、入口校验、类型约束、幂等与共享状态管理组织代码。测试不可行时说明原因并使用有效的替代验证，不写自证测试。
 
 <!-- skill: DietrichGebert/ponytail@ponytail -->
-- **Ponytail**：[原文](https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail/SKILL.md)。在完整满足需求和项目质量标准的前提下，选择最小完整实现和最短有效 diff。优先采用现有项目能力，其次标准库或平台能力，再考虑已安装依赖，最后编写新代码。检查受影响的调用方、测试、配置与导出，保留错误处理、安全和项目约定。
+- **Ponytail**：[本地副本](../.upstream/dietrichgebert-ponytail/skills/ponytail/SKILL.md)，[原文](https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail/SKILL.md)。在完整满足需求和项目质量标准的前提下，选择最小完整实现和最短有效 diff。优先采用现有项目能力，其次标准库或平台能力，再考虑已安装依赖，最后编写新代码。检查受影响的调用方、测试、配置与导出，保留错误处理、安全和项目约定。
 
 UB Mode 主导验证与工程纪律，Ponytail 专注复用和简化，不以短 diff 或小自测降低项目质量标准。明确的架构重构按已选方案调整结构，范围和行为由需求及验收条件界定。上游模式的作用范围服从当前任务与用户选择。
 
@@ -89,7 +89,7 @@ UB Mode 的 `crapper`、`dryer`、`mutator` 工具先核对是否真实可用；
 实施交付时，[首次真实验收](#真实验收)通过后再进行非 bug 代码评审，遵循其中的审查重构循环。对照需求、已确认方案、验收条件及适用的项目规则与代码风格，审查当前 diff 和关联代码。使用 ponytail-review 审查精简空间，覆盖需求外改动、增删行数与实现必要性。深度与任务规模匹配。只复用需求、代码和上下文未变部分的结论，补查新增或受影响部分。独立评审与排障请求直接使用对应指导。
 
 <!-- skill: DietrichGebert/ponytail@ponytail-review -->
-- **ponytail-review**：[原文](https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail-review/SKILL.md)。先读 diff 与关联代码，再按原文核实 Lean 精简发现。有经核实的精简机会时，定位问题、报告更小完整方案及有依据的预计可减少行数；无发现时简短报告。保留所需行为、正确性、安全与必要验证。审查只读，修复按任务授权执行；功能验收仍单独完成。
+- **ponytail-review**：[本地副本](../.upstream/dietrichgebert-ponytail/skills/ponytail-review/SKILL.md)，[原文](https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail-review/SKILL.md)。先读 diff 与关联代码，再按原文核实 Lean 精简发现。有经核实的精简机会时，定位问题、报告更小完整方案及有依据的预计可减少行数；无发现时简短报告。保留所需行为、正确性、安全与必要验证。审查只读，修复按任务授权执行；功能验收仍单独完成。
 
 - **项目规则与代码风格**：读取适用的 `AGENTS.md`、项目文档、格式化/lint 配置与周边代码，检查明确要求和既有约定的遵守情况，复用适用的项目检查。对查实的偏离定位代码并给出规则或约定依据，区分项目要求与个人偏好；说明审查范围和未执行的检查。默认终端报告，GitHub 评论需用户授权。
 

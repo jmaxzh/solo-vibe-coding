@@ -1,0 +1,5 @@
+# Bundled upstream copies and their lock keep LF on every platform, so both packages and
+# `vendir sync --locked` stay byte-identical with upstream.
+vendir.lock.yml text eol=lf
+skills/solo-vibe-coding/.upstream/** text eol=lf
+i18n/zh-CN/skills/solo-vibe-coding/.upstream/** text eol=lf

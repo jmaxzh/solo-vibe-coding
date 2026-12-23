@@ -10,6 +10,10 @@ no_progress = true
 # Only 2xx counts as reachable; a rate-limited link must be retried, not accepted.
 accept = ["200..=299"]
 
+# Bundled upstream copies in each package's .upstream/ are third-party text that
+# upstream_report.py reviews instead. lychee skips hidden directories unless `hidden` is set,
+# so they need no exclude_path; do not set `hidden`.
+
 # Placeholder addresses such as http://localhost:3000 are examples, not links.
 exclude_loopback = true
 

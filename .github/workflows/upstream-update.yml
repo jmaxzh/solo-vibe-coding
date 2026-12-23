@@ -1,0 +1,93 @@
+name: Upstream update
+
+# Syncs the bundled must-read upstream guidance to the latest upstream commits. When a bundled file
+# changed, it opens or updates a pull request with a per-file report for the owner to review. When
+# none changed, it discards the lock change, so new upstream commits alone never open a pull
+# request, and closes an update pull request left open by an earlier run.
+on:
+  schedule:
+    - cron: '30 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: upstream-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Update bundled upstream guidance
+    # create-pull-request bases its shared branch on the checked-out branch, so only the default
+    # branch may run this. Scheduled runs always use it and carry no event payload to compare with.
+    if: github.event_name == 'schedule' || github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pull-requests: write
+      # Starts Skill checks on the PR branch: pull requests opened with GITHUB_TOKEN trigger no pull_request runs.
+      actions: write
+    env:
+      EN_COPIES: skills/solo-vibe-coding/.upstream
+      ZH_COPIES: i18n/zh-CN/skills/solo-vibe-coding/.upstream
+    steps:
+      - name: Check out the source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Install vendir
+        uses: carvel-dev/setup-action@efbf2625e8469080d87175c02690634d4b0ad476 # v2.2.0
+        with:
+          only: vendir
+          vendir: v0.47.0
+          # The action looks up releases through the GitHub API; the token avoids its rate limit.
+          token: ${{ github.token }}
+      - name: Sync the latest upstream
+        run: |
+          vendir sync
+          # Syncs on Windows write backslashes; keep the committed lock in one form.
+          sed -i -E '/^[[:space:]]*path:/ s#\\#/#g' vendir.lock.yml
+          # vendir fetches each source once, for the English package; the Chinese package gets a copy.
+          rm -rf "$ZH_COPIES"
+          cp -R "$EN_COPIES" "$ZH_COPIES"
+      - name: Check for bundled changes
+        id: changes
+        run: |
+          if [ -n "$(git status --porcelain -- "$EN_COPIES" "$ZH_COPIES")" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            git restore -- vendir.lock.yml
+            echo "No bundled file changed; an open update pull request, if any, is closed." | tee "$RUNNER_TEMP/upstream-report.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Write the review report
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          # The blocking checks run again on the PR; their result here only informs the reviewer.
+          status=0
+          python3 scripts/check_skill.py > "$RUNNER_TEMP/check-skill.txt" 2>&1 || status=$?
+          python3 scripts/upstream_report.py --check-output "$RUNNER_TEMP/check-skill.txt" --check-status "$status" \
+            > "$RUNNER_TEMP/upstream-report.md"
+          cat "$RUNNER_TEMP/upstream-report.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Open, update, or close the pull request
+        id: pr
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
+        with:
+          branch: upstream/auto-update
+          # Without a bundled change the branch no longer differs from the base; deleting it closes the pull request.
+          delete-branch: true
+          add-paths: |
+            skills/solo-vibe-coding/.upstream
+            i18n/zh-CN/skills/solo-vibe-coding/.upstream
+            vendir.lock.yml
+          commit-message: Update bundled upstream guidance
+          title: Update bundled upstream guidance
+          body-path: ${{ runner.temp }}/upstream-report.md
+      - name: Run Skill checks on the PR branch
+        if: steps.pr.outputs.pull-request-operation == 'created' || steps.pr.outputs.pull-request-operation == 'updated'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ steps.pr.outputs.pull-request-branch }}
+        # links=changed checks only links new on the branch, so an unrelated dead link does not fail the PR.
+        run: gh workflow run skill-checks.yml -R "$REPO" --ref "$BRANCH" -f links=changed

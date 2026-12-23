@@ -6,8 +6,13 @@ For existing PRD and user-story-map templates, see [requirements references](res
 
 ## Required guidance
 
-<!-- skill: mattpocock/skills@grill-with-docs -->
-- **grill-with-docs**: [Source](https://github.com/mattpocock/skills/blob/main/skills/engineering/grill-with-docs/SKILL.md), [Skill page](https://skills.sh/mattpocock/skills/grill-with-docs). Required for requirements confirmation. Read and execute the original instructions and their required dependencies from the same upstream repository and version, reusing original instructions already read.
+<!-- skill: mattpocock/skills@grilling -->
+- **grilling**: [Local copy](../.upstream/mattpocock-skills/skills/productivity/grilling/SKILL.md), [Source](https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md).
+
+<!-- skill: mattpocock/skills@domain-modeling -->
+- **domain-modeling**: [Local copy](../.upstream/mattpocock-skills/skills/engineering/domain-modeling/SKILL.md), [Source](https://github.com/mattpocock/skills/blob/main/skills/engineering/domain-modeling/SKILL.md).
+
+Both are required for requirements confirmation. They replace the former grill-with-docs entry; upstream grill-with-docs now only calls these two skills. Read and execute both from the local copies, including the glossary and ADR formats bundled beside domain-modeling, reusing instructions already read.
 
 Reuse existing context and confirmed conclusions, clarifying unresolved decisions within the current scope until the user confirms shared understanding before implementation. Revisit affected decisions when the scope changes. Maintain requirements, terminology, and decisions according to the [project knowledge conventions](project-knowledge.md). Reference [architecture and technical design](architecture.md) for technical feasibility and system constraints.
 

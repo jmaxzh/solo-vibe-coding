@@ -18,7 +18,7 @@ Version models, harnesses, and properties with the project. Maintain specificati
 
 ## Upstream guidance
 
-Read the original instructions and necessary dependencies under [remote reading and discovery](guidance-access.md). Generate a project-local verify skill when a reusable skill entry is needed, retaining existing commands and document ownership.
+Read the original instructions and necessary dependencies under [reference guidance](guidance-access.md#reference-guidance). Generate a project-local verify skill when a reusable skill entry is needed, retaining existing commands and document ownership.
 
 <!-- skill: mattzcarey/everystate@formal-verification -->
 - **Everystate formal-verification** for TLA+ model checking and counterexample traces. Check tool availability when needed. [Source](https://github.com/mattzcarey/everystate/blob/main/skills/formal-verification/SKILL.md) · [Skill page](https://skills.sh/mattzcarey/everystate/formal-verification)

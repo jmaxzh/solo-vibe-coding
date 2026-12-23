@@ -1,0 +1,68 @@
+# Must-read upstream guidance, bundled as identical copies in both skill packages. vendir syncs only
+# the English package's .upstream/, so each source is fetched once; the Chinese package's .upstream/
+# is then replaced with a copy of it. .github/workflows/upstream-update.yml syncs weekly and
+# skill-checks.yml runs `vendir sync --locked`, both copying the same way (see docs/testing.md).
+# No `depth`: vendir fetches only branch tips at that depth, so a locked commit that is no longer
+# a tip could not be checked out.
+apiVersion: vendir.k14s.io/v1alpha1
+kind: Config
+directories:
+- path: skills/solo-vibe-coding/.upstream
+  contents:
+  - path: affaan-m-ecc
+    git:
+      url: https://github.com/affaan-m/ecc
+      ref: origin/main
+    includePaths:
+    - skills/search-first/SKILL.md
+    - LICENSE
+  - path: anthropics-knowledge-work-plugins
+    git:
+      url: https://github.com/anthropics/knowledge-work-plugins
+      ref: origin/main
+    includePaths:
+    - engineering/skills/architecture/SKILL.md
+    - engineering/skills/system-design/SKILL.md
+    - engineering/CONNECTORS.md
+    - LICENSE
+  - path: unclebob-ub-mode
+    git:
+      url: https://github.com/unclebob/ub-mode
+      ref: origin/master
+    includePaths:
+    - SKILL.md
+    - LICENSE
+  - path: dietrichgebert-ponytail
+    git:
+      url: https://github.com/DietrichGebert/ponytail
+      ref: origin/main
+    includePaths:
+    - skills/ponytail/SKILL.md
+    - skills/ponytail-review/SKILL.md
+    - LICENSE
+  - path: mattpocock-skills
+    git:
+      url: https://github.com/mattpocock/skills
+      ref: origin/main
+    includePaths:
+    - skills/productivity/grilling/SKILL.md
+    - skills/engineering/domain-modeling/SKILL.md
+    - skills/engineering/domain-modeling/ADR-FORMAT.md
+    - skills/engineering/domain-modeling/GLOSSARY-FORMAT.md
+    - LICENSE
+  - path: addyosmani-agent-skills
+    git:
+      url: https://github.com/addyosmani/agent-skills
+      ref: origin/main
+    includePaths:
+    - skills/constraint-driven-development/SKILL.md
+    - skills/constraint-driven-development/references/floor-guard.md
+    - skills/constraint-driven-development/scripts/quality-gate.mjs
+    - LICENSE
+  - path: backnotprop-pstack
+    git:
+      url: https://github.com/backnotprop/pstack
+      ref: origin/main
+    includePaths:
+    - skills/reflect/SKILL.md
+    - LICENSE

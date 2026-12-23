@@ -18,7 +18,7 @@
 
 ## 上游指导
 
-按[远程读取与发现](guidance-access.md)读取原文与必要依赖。需要可复用技能入口时再生成项目本地验证 Skill，沿用已有命令和文档归属。
+按[参考指导](guidance-access.md#参考指导)读取原文与必要依赖。需要可复用技能入口时再生成项目本地验证 Skill，沿用已有命令和文档归属。
 
 <!-- skill: mattzcarey/everystate@formal-verification -->
 - **Everystate formal-verification** 用于 TLA+ 模型检查和反例追踪。按需核对工具是否可用。 [原文](https://github.com/mattzcarey/everystate/blob/main/skills/formal-verification/SKILL.md) · [技能页](https://skills.sh/mattzcarey/everystate/formal-verification)

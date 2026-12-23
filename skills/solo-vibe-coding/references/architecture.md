@@ -6,13 +6,16 @@ Generate plans with the required [workflow and structure](technical-planning.md)
 
 ## Select guidance
 
-- **search-first**: [Source](https://github.com/affaan-m/ecc/blob/main/skills/search-first/SKILL.md). Survey project implementations and mature external solutions. Apply [shared reuse criteria](../SKILL.md#apply-guidance-to-project-conditions); explain coverage and remaining work, recommending adoption, extension, composition, or custom implementation. Plans deliver evidence and recommendations; installation and implementation follow task authorization.
+<!-- skill: affaan-m/ecc@search-first -->
+- **search-first**: [Local copy](../.upstream/affaan-m-ecc/skills/search-first/SKILL.md), [Source](https://github.com/affaan-m/ecc/blob/main/skills/search-first/SKILL.md). Survey project implementations and mature external solutions. Apply [shared reuse criteria](../SKILL.md#apply-guidance-to-project-conditions); explain coverage and remaining work, recommending adoption, extension, composition, or custom implementation. Plans deliver evidence and recommendations; installation and implementation follow task authorization.
 
-- **architecture**: [Source](https://github.com/anthropics/knowledge-work-plugins/blob/main/engineering/skills/architecture/SKILL.md). Select technologies and review proposals. Compare complexity, cost, scalability, experience, delivery time, and maintenance; explain alternatives, recommendations, reasons, and consequences. Follow project conventions for ADRs and use available connectors.
+<!-- skill: anthropics/knowledge-work-plugins@architecture -->
+- **architecture**: [Local copy](../.upstream/anthropics-knowledge-work-plugins/engineering/skills/architecture/SKILL.md), [Source](https://github.com/anthropics/knowledge-work-plugins/blob/main/engineering/skills/architecture/SKILL.md). Select technologies and review proposals. Compare complexity, cost, scalability, experience, delivery time, and maintenance; explain alternatives, recommendations, reasons, and consequences. Follow project conventions for ADRs and use available connectors.
 
-- **system-design**: [Source](https://github.com/anthropics/knowledge-work-plugins/blob/main/engineering/skills/system-design/SKILL.md). Develop the selected direction into a technical plan. Explain changes to existing implementation; cover components, flows, APIs/data models, caching, queues, errors/retries, capacity, reliability, and monitoring as needed. Use helpful diagrams; state assumptions, tradeoffs, and growth conditions to revisit. Scale detail to the project.
+<!-- skill: anthropics/knowledge-work-plugins@system-design -->
+- **system-design**: [Local copy](../.upstream/anthropics-knowledge-work-plugins/engineering/skills/system-design/SKILL.md), [Source](https://github.com/anthropics/knowledge-work-plugins/blob/main/engineering/skills/system-design/SKILL.md). Develop the selected direction into a technical plan. Explain changes to existing implementation; cover components, flows, APIs/data models, caching, queues, errors/retries, capacity, reliability, and monitoring as needed. Use helpful diagrams; state assumptions, tradeoffs, and growth conditions to revisit. Scale detail to the project.
 
-For hard-to-change code, coupling, or refactoring priorities, use improve-codebase-architecture below. During implementation/refactoring, use [UB Mode](development.md#implementation-and-refactoring) for discipline and verification.
+For hard-to-change code, coupling, or refactoring priorities, use [code-structure diagnosis](#code-structure-diagnosis) below. During implementation/refactoring, use [UB Mode](development.md#implementation-and-refactoring) for discipline and verification.
 
 Retain confirmed requirements and acceptance criteria; address material requirement or scope gaps through [requirements and communication](requirements.md#required-guidance). Documents follow [project knowledge conventions](project-knowledge.md).
 
@@ -43,7 +46,7 @@ Read related guidance by stage, from the same repository/version:
 
 - Before diagnosis, read [codebase-design](https://github.com/mattpocock/skills/blob/main/skills/engineering/codebase-design/SKILL.md) for deep modules, interfaces, and replaceable seams; retain project business terms.
 - For reports, read the diagnosis directory's `HTML-REPORT.md` as needed. Originals use the system temporary directory; CDN/browser support depends on the environment.
-- After the user selects a candidate, refine from confirmed requirements with [grill-with-docs](requirements.md#required-guidance). For interface comparisons, read relevant codebase-design references.
+- After the user selects a candidate, refine from confirmed requirements with [grilling and domain-modeling](requirements.md#required-guidance). For interface comparisons, read relevant codebase-design references.
 
 Run upstream subagent exploration/parallel design according to host capabilities and authorization. If delegation is unavailable, analyze locally and report scope; reading guidance is not running subagents.
 

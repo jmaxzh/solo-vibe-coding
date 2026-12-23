@@ -6,13 +6,16 @@
 
 ## 选择指导
 
-- **search-first**：[原文](https://github.com/affaan-m/ecc/blob/main/skills/search-first/SKILL.md)。调查项目内实现与业界成熟方案；按[通用复用要求](../SKILL.md#结合项目条件应用指导)评估，说明覆盖与剩余工作，建议采用、扩展、组合或自建。方案产出依据和建议；安装、实现依任务授权。
+<!-- skill: affaan-m/ecc@search-first -->
+- **search-first**：[本地副本](../.upstream/affaan-m-ecc/skills/search-first/SKILL.md)，[原文](https://github.com/affaan-m/ecc/blob/main/skills/search-first/SKILL.md)。调查项目内实现与业界成熟方案；按[通用复用要求](../SKILL.md#结合项目条件应用指导)评估，说明覆盖与剩余工作，建议采用、扩展、组合或自建。方案产出依据和建议；安装、实现依任务授权。
 
-- **architecture**：[原文](https://github.com/anthropics/knowledge-work-plugins/blob/main/engineering/skills/architecture/SKILL.md)。选型与提案评估入口。比较复杂度、成本、扩展性、经验、交付与维护负担，说明备选、推荐、理由及后果。ADR 遵循项目约定，连接器按实际可用能力使用。
+<!-- skill: anthropics/knowledge-work-plugins@architecture -->
+- **architecture**：[本地副本](../.upstream/anthropics-knowledge-work-plugins/engineering/skills/architecture/SKILL.md)，[原文](https://github.com/anthropics/knowledge-work-plugins/blob/main/engineering/skills/architecture/SKILL.md)。选型与提案评估入口。比较复杂度、成本、扩展性、经验、交付与维护负担，说明备选、推荐、理由及后果。ADR 遵循项目约定，连接器按实际可用能力使用。
 
-- **system-design**：[原文](https://github.com/anthropics/knowledge-work-plugins/blob/main/engineering/skills/system-design/SKILL.md)。将选定方向展开为技术方案。结合现有实现说明变更，按需覆盖组件、数据流、API／数据模型、缓存、队列、错误／重试、容量、可靠性及监控；用适用图示说明假设、取舍与增长后复查条件，详略随规模调整。
+<!-- skill: anthropics/knowledge-work-plugins@system-design -->
+- **system-design**：[本地副本](../.upstream/anthropics-knowledge-work-plugins/engineering/skills/system-design/SKILL.md)，[原文](https://github.com/anthropics/knowledge-work-plugins/blob/main/engineering/skills/system-design/SKILL.md)。将选定方向展开为技术方案。结合现有实现说明变更，按需覆盖组件、数据流、API／数据模型、缓存、队列、错误／重试、容量、可靠性及监控；用适用图示说明假设、取舍与增长后复查条件，详略随规模调整。
 
-代码难改、模块耦合或需确定重构优先级时，用下方 improve-codebase-architecture。实现／重构纪律与验证用 [UB Mode](development.md#实现与重构)。
+代码难改、模块耦合或需确定重构优先级时，用下方[代码结构诊断](#代码结构诊断)。实现／重构纪律与验证用 [UB Mode](development.md#实现与重构)。
 
 沿用已确认需求与验收；关键需求或范围缺口按[需求与沟通](requirements.md#必选指导)补足。文档遵循[项目知识库规范](project-knowledge.md)。
 
@@ -43,7 +46,7 @@
 
 - 诊断前读 [codebase-design](https://github.com/mattpocock/skills/blob/main/skills/engineering/codebase-design/SKILL.md)，统一深模块、接口、可替换接缝的分析含义，保留项目业务术语。
 - 报告按需读诊断目录的 `HTML-REPORT.md`。原版写入系统临时目录；CDN／浏览器支持以实际环境为准。
-- 用户选定候选后，承接需求共识，用 [grill-with-docs](requirements.md#必选指导)细化；比较接口时读取 codebase-design 的相关引用。
+- 用户选定候选后，承接需求共识，用 [grilling 与 domain-modeling](requirements.md#必选指导)细化；比较接口时读取 codebase-design 的相关引用。
 
 原版子代理探索与并行设计依宿主能力和授权执行；无法委派时在当前上下文分析并说明范围，读取指导不等于运行子代理。
 

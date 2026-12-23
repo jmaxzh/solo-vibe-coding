@@ -2,7 +2,9 @@
 """Structural checks for the English and Chinese skill packages.
 
 Blocking errors exit with status 1; warnings are printed but never fail the run.
-External URLs are checked separately by lychee (see lychee.toml).
+External URLs are checked separately by lychee (see lychee.toml). Bundled upstream copies under
+<package>/.upstream/ are third-party text: they are only checked for links that resolve inside the
+package, for identical copies in both packages, and against vendir.yml.
 
 Usage: python scripts/check_skill.py [--root PATH]
 """
@@ -19,8 +21,12 @@ PACKAGES = {
     "zh-CN": Path("i18n/zh-CN/skills/solo-vibe-coding"),
 }
 DESCRIPTION_MAX_CHARS = 1024  # Agent Skills specification limit
-SKILL_MD_MAX_BYTES = 12 * 1024  # headroom over the current ~10.3 KiB; tightened after restructuring
+SKILL_MD_MAX_BYTES = 12 * 1024  # headroom over the current ~10.6 KiB (LF); tightened after restructuring
 REFERENCE_WARN_BYTES = 25 * 1024  # warning only; two reference files exceed it until they are split
+UPSTREAM = ".upstream/"  # bundled third-party copies inside each package
+VENDIR_DIRECTORY = f"{PACKAGES['en'].as_posix()}/{UPSTREAM.rstrip('/')}"  # the Chinese copy is made from it
+LICENSE_FILE_RE = re.compile(r"^(LICENSE|LICENCE|COPYING|NOTICE)", re.I)
+GLOB_CHARS = set("*?[]{}")
 
 LINK_RE = re.compile(r"\[([^\]]*)\]\(<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\)")
 SKILL_MARK_RE = re.compile(r"<!--\s*skill:\s*([\w.-]+/[\w.-]+)@(\S+?)\s*-->")
@@ -34,6 +40,14 @@ SKILL_PAGE_RE = re.compile(
     r"^https?://(?:www\.)?skills\.sh(?::\d+)?/(?!docs(?:/|$))([^/?#]+/[^/?#]+/[^/?#]+?)/?(?:[?#].*)?$", re.I)
 HEADING_RE = re.compile(r"^(#{1,6})\s+(.+?)\s*#*\s*$")
 FENCE_RE = re.compile(r"^(```|~~~).*?^\1", re.S | re.M)
+# Bundled third-party text follows CommonMark more closely: fences at any indentation, indented
+# code blocks, comments, inline code of any backtick length, reference definitions and HTML links.
+FENCE_OPEN_RE = re.compile(r"^[ \t]*(`{3,}|~{3,})(.*)$")
+LIST_ITEM_RE = re.compile(r"^([ \t]*)([-+*]|\d{1,9}[.)])([ \t]+|$)")
+SPAN_RE = re.compile(r"<!--.*?-->|(?<!`)(`+)(?!`)(?:(?!\n[ \t]*\n).)*?(?<!`)\1(?!`)", re.S)
+REF_DEF_RE = re.compile(  # [label]: target, optionally with a quoted title; [^1]: is a footnote
+    r"^[ \t]*\[(?!\^)[^\]\n]+\]:[ \t]*<?([^\s>]+)>?(?:[ \t]+(?:\"[^\"\n]*\"|'[^'\n]*'|\([^)\n]*\)))?[ \t]*$", re.M)
+HREF_RE = re.compile(r"""\bhref\s*=\s*(?:"([^"]*)"|'([^']*)')""", re.I)
 
 errors: list[str] = []
 warnings: list[str] = []
@@ -42,6 +56,100 @@ warnings: list[str] = []
 def strip_code(text: str) -> str:
     """Blank out fenced code blocks, keeping their line breaks so line numbers stay true."""
     return FENCE_RE.sub(lambda m: "\n" * m.group(0).count("\n"), text)
+
+
+def indent_width(line: str) -> int:
+    width = 0
+    for char in line:
+        if char == " ":
+            width += 1
+        elif char == "\t":
+            width += 4 - width % 4
+        else:
+            break
+    return width
+
+
+def fence_of(text: str) -> tuple[str, int] | None:
+    """(character, length) of the code fence that this text opens, if any."""
+    opening = FENCE_OPEN_RE.match(text)
+    if opening and not (opening.group(1)[0] == "`" and "`" in opening.group(2)):
+        return opening.group(1)[0], len(opening.group(1))
+    return None
+
+
+def strip_bundled(text: str) -> str:
+    """Blank what does not render as a link in bundled text: fenced code blocks at any indentation
+    or right after a list marker, indented code blocks (relative to the enclosing list item), HTML
+    comments and inline code.
+
+    Line breaks are kept. This approximates CommonMark closely enough for link extraction."""
+    out = []
+    fence = None  # (character, length) of the open fence
+    comment = False
+    lists: list[int] = []  # content columns of the open list items
+    prev_text = False  # the previous line belongs to a paragraph, which code cannot interrupt
+    in_indented = False
+    for line in text.replace("\r\n", "\n").split("\n"):
+        stripped = line.strip()
+        if fence:
+            if stripped and set(stripped) == {fence[0]} and len(stripped) >= fence[1]:
+                fence = None
+            out.append("")
+            continue
+        if comment:
+            comment = "-->" not in line
+            out.append("")
+            continue
+        width = indent_width(line)
+        if not stripped:
+            out.append(line)
+            prev_text = False
+            continue
+        if prev_text is False and lists and width < lists[-1]:
+            while lists and width < lists[-1]:
+                lists.pop()  # a line after a blank line, left of the item's content, ends the item
+        base = lists[-1] if lists else 0
+        if in_indented and width >= base + 4:
+            out.append("")
+            continue
+        in_indented = False
+        fence = fence_of(line)
+        if fence:
+            out.append("")
+            prev_text = False
+            continue
+        if not prev_text and width >= base + 4:
+            in_indented = True
+            out.append("")
+            continue
+        if stripped.startswith("<!--") and "-->" not in stripped:
+            comment = True
+            out.append("")
+            continue
+        item = LIST_ITEM_RE.match(line)
+        if item:
+            while lists and lists[-1] > indent_width(item.group(1)):
+                lists.pop()
+            spaces = len(item.group(3))
+            lists.append(indent_width(item.group(1)) + len(item.group(2)) + (spaces if 1 <= spaces <= 4 else 1))
+            # A fence can open right after the marker, as in "- ```md"; it closes at any indentation.
+            fence = fence_of(line[item.end():]) if 1 <= spaces <= 4 else None
+            if fence:
+                out.append("")
+                prev_text = False
+                continue
+        out.append(line)
+        prev_text = not HEADING_RE.match(line.lstrip())
+    return SPAN_RE.sub(lambda m: "\n" * m.group(0).count("\n"), "\n".join(out))
+
+
+def bundled_targets(body: str) -> list[tuple[int, str]]:
+    """Inline links, reference definitions and href attributes in stripped bundled text."""
+    found = [(m.start(), m.group(2)) for m in LINK_RE.finditer(body)]
+    found += [(m.start(), m.group(1)) for m in REF_DEF_RE.finditer(body)]
+    found += [(m.start(), m.group(1) if m.group(1) is not None else m.group(2)) for m in HREF_RE.finditer(body)]
+    return sorted(found)
 
 
 def slugify(heading: str) -> str:
@@ -71,11 +179,34 @@ def lf_size(path: Path) -> int:
     return len(path.read_bytes().replace(b"\r\n", b"\n"))
 
 
-def frontmatter(text: str) -> tuple[dict[str, str], set[str]]:
+def strip_comment(value: str) -> str:
+    """A one-line YAML value without its trailing comment: text after a closing quote, or from a
+    " #" outside quotes. An unclosed quote is returned unchanged."""
+    value = value.strip()
+    if value[:1] in ("'", '"'):
+        quote, i = value[0], 1
+        while i < len(value):
+            if value[i] == "\\" and quote == '"':
+                i += 2
+                continue
+            if value[i] == quote:
+                if quote == "'" and value[i + 1:i + 2] == "'":
+                    i += 2
+                    continue
+                rest = value[i + 1:].strip()
+                return value[:i + 1] if not rest or rest.startswith("#") else value
+            i += 1
+        return value
+    match = re.search(r"(?:^|\s)#", value)
+    return value[:match.start()].strip() if match else value
+
+
+def frontmatter(text: str, comments: bool = False) -> tuple[dict[str, str], set[str]]:
     """Top-level fields with single-line values, plus the keys written over several lines.
 
     Multi-line YAML forms (block scalars, continuation lines) are reported rather than emulated,
-    so the length check is exact for every value it accepts."""
+    so the length check is exact for every value it accepts. With comments, a trailing YAML
+    comment is removed first (used for third-party files)."""
     text = text.replace("\r\n", "\n")
     if not text.startswith("---\n"):
         return {}, set()
@@ -93,6 +224,8 @@ def frontmatter(text: str) -> tuple[dict[str, str], set[str]]:
             key = None
             continue
         key, value = key.strip(), value.strip()
+        if comments:
+            value = strip_comment(value)
         if value[:1] in (">", "|") or not value:
             multiline.add(key)
         if value[:1] in ("'", '"') and (len(value) < 2 or value[-1] != value[0]):
@@ -124,8 +257,16 @@ def blocks_after(text: str, pattern: re.Pattern) -> list[tuple[re.Match, str]]:
 def check_package(lang: str, root: Path) -> dict[str, dict[str, set[str]]]:
     """Check one package; return per-file markers and URLs for parity checks."""
     summary: dict[str, dict[str, set[str]]] = {}
-    files = sorted(p for p in root.rglob("*.md"))
-    texts = {p: p.read_text(encoding="utf-8") for p in files}
+    texts = {}
+    for path in sorted(root.rglob("*.md")):
+        rel = path.relative_to(root).as_posix()
+        if not rel.startswith(UPSTREAM):
+            texts[path] = path.read_text(encoding="utf-8")
+            continue
+        try:  # third-party text: tolerate a byte order mark, report other encodings
+            texts[path] = path.read_bytes().decode("utf-8-sig")
+        except UnicodeDecodeError:
+            errors.append(f"[{lang}] {rel}: not UTF-8")
     # Exact-case relative paths, so a link that only resolves on a case-insensitive disk fails here too.
     present = {"."} | {p.relative_to(root).as_posix() for p in root.rglob("*")}
     anchor_index = {p.relative_to(root).as_posix(): anchors_of(t) for p, t in texts.items()}
@@ -150,25 +291,38 @@ def check_package(lang: str, root: Path) -> dict[str, dict[str, set[str]]]:
 
     for path, text in texts.items():
         rel = path.relative_to(root).as_posix()
-        body = strip_code(text)
-        if path != skill_md and lf_size(path) > REFERENCE_WARN_BYTES:
+        bundled = rel.startswith(UPSTREAM)
+        body = strip_bundled(text) if bundled else strip_code(text)
+        if not bundled and path != skill_md and lf_size(path) > REFERENCE_WARN_BYTES:
             warnings.append(f"[{lang}] {rel} is {lf_size(path)} bytes (warn above {REFERENCE_WARN_BYTES})")
 
         urls = set()
-        for _, target in LINK_RE.findall(body):
+        bundled_links: list[tuple[int, str]] = []
+        links = bundled_targets(body) if bundled else [(m.start(), m.group(2)) for m in LINK_RE.finditer(body)]
+        for position, target in links:
+            if not target:
+                continue
             if re.match(r"^[a-z][a-z0-9+.-]*:", target, re.I):
                 if target.startswith(("http://", "https://")):
                     urls.add(target)
                 continue
             file_part, _, anchor = target.partition("#")
-            dest = os.path.normpath(os.path.join(os.path.dirname(rel), unquote(file_part))).replace("\\", "/") \
-                if file_part else rel
+            base, path = os.path.dirname(rel), file_part
+            if bundled and file_part.startswith("/"):  # root-relative: from the bundled source's root
+                base, path = "/".join(rel.split("/")[:2]), file_part.lstrip("/")
+            dest = os.path.normpath(os.path.join(base, unquote(path))).replace("\\", "/") if file_part else rel
             if dest == ".." or dest.startswith("../"):
                 errors.append(f"[{lang}] {rel}: link leaves the package: {target}")
             elif dest not in present:
                 errors.append(f"[{lang}] {rel}: missing file: {target}")
+            elif bundled:
+                continue  # anchors and the rules below are this repository's conventions
             elif anchor and dest in anchor_index and unquote(anchor) not in anchor_index[dest]:
                 errors.append(f"[{lang}] {rel}: missing anchor: {target}")
+            elif dest.startswith(UPSTREAM) and dest.endswith("/SKILL.md"):
+                bundled_links.append((position, dest))
+        if bundled:
+            continue
 
         # skills.sh answers 200 even for pages that do not exist, so each skill page must sit in a
         # skill-marker block and name that marker's skill.
@@ -181,6 +335,16 @@ def check_package(lang: str, root: Path) -> dict[str, dict[str, set[str]]]:
             pattern = rf"https://(?:github\.com|raw\.githubusercontent\.com)/{re.escape(repo)}/"
             if not re.search(pattern, block, re.I):
                 errors.append(f"[{lang}] {rel}: marker {repo}@{name} has no link into {repo}")
+            # The entry's own local copy (its line's first link to a bundled SKILL.md) must be the
+            # skill the marker names; later text in the block may link other bundled skills.
+            entry = re.search(r"\S[^\n]*", block)
+            if entry:
+                start, end = mark.end() + entry.start(), mark.end() + entry.end()
+                own = [dest for pos, dest in bundled_links if start <= pos < end]
+                if own and (root / own[0]) in texts:
+                    found = frontmatter(texts[root / own[0]], comments=True)[0].get("name")
+                    if found != name:
+                        errors.append(f"[{lang}] {rel}: bundled {own[0]} is named {found!r}, marker says {name!r}")
         targets = []
         for link in TARGET_RE.finditer(body):
             targets.append((link.start(1), link.end(1)))
@@ -208,6 +372,89 @@ def check_package(lang: str, root: Path) -> dict[str, dict[str, set[str]]]:
     return summary
 
 
+def yaml_scalar(value: str) -> str | None:
+    """A one-line YAML scalar without comment or matching quotes; None for an unclosed quote."""
+    value = strip_comment(value)
+    if value[:1] not in ("'", '"'):
+        return value
+    if len(value) < 2 or value[-1] != value[0]:
+        return None
+    inner = value[1:-1]
+    return inner.replace("''", "'") if value[0] == "'" else inner.replace('\\"', '"').replace("\\\\", "\\")
+
+
+def vendir_sources(text: str) -> tuple[list[tuple[str, list[str] | None]], list[str]]:
+    """Sources of the English package's directory in vendir.yml as (path, include paths), and
+    problems. Reads the block style this repository uses; a source whose includePaths cannot be
+    read exactly (flow style, a glob, unrecognised lines, no entries) gets None and a problem."""
+    lines = []  # (line number, indentation, content) of lines that are not blank or comments
+    for number, raw in enumerate(text.replace("\r\n", "\n").split("\n"), 1):
+        content = raw.strip()
+        if content and not content.startswith("#"):
+            lines.append((number, len(raw) - len(raw.lstrip(" ")), content))
+
+    def items(start: int, end: int, column: int) -> list[tuple[int, int]]:
+        """Line ranges of the consecutive block-sequence items at this column."""
+        result, i = [], start
+        while i < end and lines[i][1] == column and lines[i][2].startswith("- "):
+            j = i + 1
+            while j < end and lines[j][1] > column:
+                j += 1
+            result.append((i, j))
+            i = j
+        return result
+
+    def keys(first: int, stop: int, column: int) -> dict[str, tuple[int, str | None]]:
+        """{key: (line index, value)} of the mapping that forms one sequence item."""
+        found: dict[str, tuple[int, str | None]] = {}
+        for i in range(first, stop):
+            content = lines[i][2][2:].strip() if i == first else lines[i][2]
+            if i == first or lines[i][1] == column + 2:
+                match = re.match(r"^([\w.-]+):(?:\s+(.*))?$", content)
+                if match:
+                    found.setdefault(match.group(1), (i, yaml_scalar(match.group(2) or "")))
+        return found
+
+    top = next((i for i, line in enumerate(lines) if line[1] == 0 and line[2] == "directories:"), None)
+    directories = items(top + 1, len(lines), lines[top + 1][1]) if top is not None and top + 1 < len(lines) else []
+    english = None
+    for first, stop in directories:
+        found = keys(first, stop, lines[first][1])
+        if found.get("path", (0, None))[1] == VENDIR_DIRECTORY:
+            english = (stop, found, lines[first][1])
+    if english is None or "contents" not in english[1]:
+        return [], [f"[vendir] vendir.yml has no directory {VENDIR_DIRECTORY} with contents"]
+    stop, found, column = english
+    start = found["contents"][0] + 1
+    sources: list[tuple[str, list[str] | None]] = []
+    problems = []
+    for first, end in items(start, stop, lines[start][1]) if start < stop else []:
+        column = lines[first][1]
+        found = keys(first, end, column)
+        name = found.get("path", (0, None))[1] or f"the source at line {lines[first][0]}"
+        includes: list[str] | None = []
+        if "includePaths" not in found or found["includePaths"][1]:
+            includes = None  # missing, or flow style such as [a, b]
+        else:
+            i, item_column = found["includePaths"][0] + 1, None
+            while i < end and includes is not None:
+                indent, content = lines[i][1], lines[i][2]
+                if indent < column + 2 or (indent == column + 2 and not content.startswith("- ")):
+                    break  # the source's next key
+                value = yaml_scalar(content[2:]) if content.startswith("- ") else None
+                if item_column not in (None, indent) or not value or ": " in value or GLOB_CHARS & set(value):
+                    includes = None
+                else:
+                    item_column = indent
+                    includes.append(value)
+                i += 1
+        if not includes or name.startswith("the source at line"):
+            problems.append(f"[vendir] cannot read includePaths of {name}")
+            includes = None
+        sources.append((name, includes))
+    return sources, problems
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
@@ -223,8 +470,34 @@ def main() -> int:
         file_lists[lang] = {p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()}
         summaries[lang] = check_package(lang, root)
 
+    vendir = args.root / "vendir.yml"
+    if vendir.exists():
+        sources, problems = vendir_sources(vendir.read_text(encoding="utf-8"))
+        errors.extend(problems)
+        if not sources and not problems:
+            errors.append("[vendir] vendir.yml lists no bundled sources")
+        for lang, rel_root in PACKAGES.items():
+            if lang not in file_lists:
+                continue
+            for source, includes in sources:
+                for include in includes or []:
+                    if f"{UPSTREAM}{source}/{include}" not in file_lists[lang]:
+                        errors.append(f"[{lang}] bundled file missing: {UPSTREAM}{source}/{include} (listed in vendir.yml)")
+                if source.startswith("the source at line"):
+                    continue
+                # vendir copies a source's top-level legal files by default (legalPaths).
+                base = args.root / rel_root / UPSTREAM / source
+                if not (base.is_dir() and any(p.is_file() and LICENSE_FILE_RE.match(p.name) for p in base.iterdir())):
+                    errors.append(f"[{lang}] {UPSTREAM}{source}/ has no license file "
+                                  "(LICENSE*, LICENCE*, COPYING* or NOTICE*)")
+
     if len(file_lists) == 2:
         en, zh = file_lists["en"], file_lists["zh-CN"]
+        for rel in sorted(r for r in en & zh if r.startswith(UPSTREAM)):
+            a = (args.root / PACKAGES["en"] / rel).read_bytes().replace(b"\r\n", b"\n")
+            b = (args.root / PACKAGES["zh-CN"] / rel).read_bytes().replace(b"\r\n", b"\n")
+            if a != b:
+                errors.append(f"[parity] bundled copies differ: {rel}")
         for rel in sorted(en - zh):
             errors.append(f"[parity] only in English package: {rel}")
         for rel in sorted(zh - en):
