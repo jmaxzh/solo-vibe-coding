@@ -4,7 +4,7 @@
 
 | 需要了解什么 | 主维护文档 |
 | --- | --- |
-| Skill 定位、安装与使用 | [英文 README](../README.md)、[中文 README](../README.zh-CN.md) |
+| Skill 定位、安装、原则区块与使用 | [英文 README](../README.md)、[中文 README](../README.zh-CN.md) |
 | 官网本地开发、发布与回退 | [官网 README](../website/README.md) |
 | 当前模块、数据流与系统边界 | [架构](architecture.md) |
 | 官网目标、内容、交互与视觉规范 | [官网需求](specs/website.md) |

@@ -30,6 +30,18 @@ npx skills add /path/to/solo-vibe-coding --skill solo-vibe-coding
 
 For manual installation, download or clone the repository and copy the entire `skills/solo-vibe-coding/` directory into your agent's documented skill location, keeping its references, bundled upstream guidance in the hidden `.upstream/` folder, metadata, and licenses together. Follow your host's instructions for reloading skills.
 
+### Keep the principles on for every task
+
+Small tasks may not load the skill. Five working principles, such as reporting actual results and reusing existing work first, apply to them too once they are in your project's `AGENTS.md`. Ask your agent:
+
+```text
+Copy the block in references/principles.md of the installed solo-vibe-coding skill into AGENTS.md
+at the project root, unchanged and with its markers. Keep the existing content, and replace an older
+copy of the block instead of adding a second one. Show me the change before writing it.
+```
+
+Codex reads `AGENTS.md`. Claude Code 2.1.277 or later [reads it too](https://code.claude.com/docs/en/memory#agents-md) when the working directory and its parents have no `CLAUDE.md`, `.claude/CLAUDE.md`, or `CLAUDE.local.md`; otherwise add the line `@AGENTS.md` to your `CLAUDE.md`. If the block is missing, the skill reads the principles from its own files and offers once per session to add it.
+
 ## Use
 
 Select the skill through your agent's supported interface. For hosts with explicit `$skill-name` invocation, examples include:
