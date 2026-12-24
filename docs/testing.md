@@ -101,7 +101,7 @@ lychee 使用与 CI 相同的 v0.24.2，从[官方发布页](https://github.com/
 - 用只给评测用的 `CODEX_HOME` 运行（在其中登录一次 Codex）：Codex 总会加载 `$CODEX_HOME` 下的全局 `AGENTS.md`、skills 与 `config.toml`，测试机日常使用的这些内容会进入每次运行。运行器与 Codex 都读取环境变量 `CODEX_HOME`，结果的 meta 记录其路径与内容哈希。Windows 上该目录的 `config.toml` 只写 `[windows]` 下的 `sandbox = "unelevated"`：`elevated` 沙箱需要为每个 `CODEX_HOME` 用管理员权限设置一次，没有设置时命令会被拦下（开跑前的自检会发现）。
 - 测试机的 `~/.agents/skills` 和 `$CODEX_HOME/skills`（默认 `~/.codex/skills`）中如有本 Skill 的全局副本，对照组也会加载它。运行器发现后，用 Codex 的 `skills.config` 按路径只在本次评测的会话中停用这些副本（包括评分会话），不改动磁盘上的文件，并记入 `disabled_global_skills`。Codex 对无效的停用设置只给警告，所以由开跑前的自检确认停用生效（见下一条）。某次运行仍有命令读取停用的副本（以读文件类程序打开其中的文件，或按判断读取工作区 `SKILL.md` 的同一规则读取其 `SKILL.md`；只用 `test`、`Test-Path`、`ls`、`Get-ChildItem` 等命令检查或列出的不算）时记为 `global skill read`，不计入结果。`--allow-global-skill` 保留它们。
 - 开跑前，运行器先在只读沙箱中开一个短会话，要求 Codex 用命令读出临时目录中的随机令牌并原样回复，再在以 `SKILLS:` 开头的一行列出会话中可用的 skills。读不出令牌（例如缺少 Codex 的辅助程序、沙箱或登录有问题），或者停用了全局副本而这一行缺失或仍列出本 Skill，就在跑用例前停止。选中的用例含任务用例时，再在 workspace-write 沙箱中开一个短会话，要求用命令把令牌写入新文件，运行器检查磁盘上的文件，写不成也停止。原因写在输出里；两个会话的事件流连同 Codex 的 stderr 存为结果目录的 `preflight-events.jsonl` 与 `preflight-write-events.jsonl`，结论记入 meta 的 `preflight`。`--no-preflight` 跳过这一步。各次运行中 Codex 报告的 error 条目记在 `result.json` 的 `error_items`。
-- 每个会话都以 `approval_policy="never"` 和 `features.plugins=false` 运行。前者是因为 `codex exec` 无人批准，需要批准的操作直接失败而不是被拒后中断；后者是因为登录后 Codex 会在后台把账号的插件（含其中的 skills，例如 `sites`、`pages`）同步到 `$CODEX_HOME/plugins`，何时出现不定，会改变会话可用的 skills。关闭插件也去掉了基础提示中的插件说明，会话因此与 Codex 的默认设置不同，结果只用于同样设置下的版本对比。`config.toml` 的其他设置仍会影响结果，其哈希记入 meta；沙箱照常限制。
+- 每个会话都以 `approval_policy="never"`、`features.plugins=false` 和 `features.apps=false` 运行。最后一项关闭账号连接的应用，避免会话读取账号自己的内容（例如 ChatGPT 空间中的页面）。设置 `approval_policy` 是因为 `codex exec` 无人批准，需要批准的操作直接失败而不是被拒后中断；关闭插件是因为登录后 Codex 会在后台把账号的插件（含其中的 skills，例如 `sites`、`pages`）同步到 `$CODEX_HOME/plugins`，何时出现不定，会改变会话可用的 skills。关闭插件也去掉了基础提示中的插件说明，会话因此与 Codex 的默认设置不同，结果只用于同样设置下的版本对比。`config.toml` 的其他设置仍会影响结果，其哈希记入 meta；沙箱照常限制。
 - 任务用例的评分命令需要 Node.js（`node --test`）。选中的用例有 `command` 要求时，运行器先用评分所用的 bash 执行 `node --version`，失败则在调用模型前停止。Windows 上用 Git Bash 运行脚本，运行器会自动选择；PATH 中的 `bash` 可能是 WSL。
 
 ### 用例
@@ -172,3 +172,25 @@ python evals/codex_eval.py --tag task --arms with,without --out evals/results/<�
 | `requirements` | 51 / 53 | 163k / 64k | 27k / 0 | 4.3 / 0 |
 
 `small-fix` 的加载组 3 次中 1 次读取本 Skill，用时 51 / 49 秒，输入 token 141k / 96k；`find-assets` 的加载组没有读取，两组开销相近。远程指导网址按地址规则计数，也会计入与指导无关的 GitHub 原文（`find-assets` 对照组平均 0.33 个）。
+
+### 改进后
+
+提交 `66d928f` 的 Skill，2026-12-24 在同一台测试机上运行任务用例的加载组，每例 3 次。Codex 版本、模型与用例内容同基线；运行器增加了 `features.apps=false`（提交 `f6acdeb`），`evals_sha256` 包含运行器文件，因此也随之改变。两次不在同一时段运行。触发描述与基线相同，没有重跑触发用例。
+
+| 用例 | 得分（基线 → 改进后） | 用时（秒） | 本地指导字节 | 远程指导网址 |
+| --- | --- | --- | --- | --- |
+| `feature-impl` | 1.0 → 1.0 | 203 → 168 | 61k → 52k | 6.0 → 0 |
+| `plan-feature` | 1.0 → 1.0 | 99 → 112 | 48k → 52k | 3.0 → 0 |
+| `requirements` | 0.5 → 0.5 | 51 → 43 | 27k → 37k | 4.3 → 0 |
+
+较可靠的变化是必读指导改为读本地副本，不再联网获取。输入 token 的单次波动很大，按逐次范围比较。改进前为 `a4bb9bd` 在同样用例上的全部有效运行，改进后含结构调整提交 `f03aa32`（当时用短描述）的 3 次：
+
+| 用例 | 改进前 | 改进后 | 判断 |
+| --- | --- | --- | --- |
+| `plan-feature` | 386k–477k（3 次） | 224k–374k（6 次） | 观察到下降，两组范围不重叠 |
+| `feature-impl` | 296k–641k（6 次） | 343k–468k（6 次） | 范围重叠，不能确定 |
+| `requirements` | 141k–176k（3 次） | 87k–208k（6 次） | 范围重叠，不能确定 |
+
+`small-fix` 与 `find-assets` 得分仍为 1.0，都没有读取本 Skill。`requirements` 改进前后都是 0.5，低于基线中不加载的对照组（1.0）：改进后 3 次未通过的都是“列出待定决定”一项，评分理由多为没有提到通知渠道，或推迟频率与默认值时没有说明依赖关系。grilling 要求首轮问完当前能问的全部决定，这属于没有执行到位，尚未解决。
+
+另用 4 个不入库的一次性用例各运行 1 次，检查上述用例没有触及的行为：点名 Skill 的小修复选轻量级，直接修改并验证；付费订阅方案选完整级，由子代理独立复核，未改代码；找字体与配色工具读取拆分后的素材目录，给出许可与收费；读取 GSAP 技能时按合并条目的路径规则得到正确地址并取得原文。一次运行只说明行为出现过，不说明稳定。
