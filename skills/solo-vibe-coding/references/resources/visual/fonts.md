@@ -13,7 +13,7 @@ Choose by language coverage, weights, license, and file size, and inspect real t
 ### Fontshare
 - [Entry](https://www.fontshare.com/): Indian Type Foundry's catalog of text and display fonts with suggested pairings; use it for a distinctive Latin typeface. Do not assume Chinese coverage.
 - AI usage: the site needs JavaScript; use a browser and provide the downloaded files.
-- Access: free for commercial use, under the SIL OFL or the [ITF Free Font License](https://www.fontshare.com/licenses/itf-ffl), depending on the font. The latter allows self-hosting but prohibits modification, subsetting, format conversion, and redistribution, including through a public repository.
+- Access: free for commercial use, under the SIL OFL or the [ITF Free Font License](https://www.fontshare.com/licenses/itf-ffl), depending on the font. The latter allows self-hosting but prohibits modification, subsetting, format conversion, and redistribution, including through a public repository or as a selectable font in a SaaS or design tool.
 
 <!-- resource: https://fontsource.org/ -->
 ### Fontsource
@@ -40,8 +40,8 @@ Choose by language coverage, weights, license, and file size, and inspect real t
 - AI usage: releases contain OTF, TTF, and WOFF2 files.
 - Access: free, SIL OFL 1.1, commercial use allowed; modified versions cannot keep the reserved names.
 
-<!-- resource: https://fonts.alibabagroup.com/ -->
+<!-- resource: https://www.alibabafonts.com/ -->
 ### Alibaba PuHuiTi
-- [Entry](https://fonts.alibabagroup.com/): Alibaba's sans-serif family for body text and interfaces, covering Simplified and Traditional Chinese and many other scripts, plus separate display fonts.
+- [Entry](https://www.alibabafonts.com/): Alibaba's sans-serif family for body text and interfaces, covering Simplified and Traditional Chinese and many other scripts, plus separate display fonts.
 - AI usage: the site needs JavaScript; use a browser and provide the downloaded files.
 - Access: the site states it is free for commercial use; read the legal statement linked for the chosen font before embedding or redistributing it.

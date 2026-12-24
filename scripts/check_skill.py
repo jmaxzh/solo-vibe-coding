@@ -35,6 +35,7 @@ SKILL_MARK_RE = re.compile(r"<!--\s*skill:\s*([\w.-]+/[\w.-]+)@(\S+?)\s*-->")
 # One entry for several skills of a repository: dir is their path pattern, a table lists the skills.
 FAMILY_MARK_RE = re.compile(r"<!--\s*skills:\s*([\w.-]+/[\w.-]+)@(\S+)\s+dir=(\S+)\s*-->")
 FAMILY_ANY_RE = re.compile(r"<!--\s*skills:.*?-->", re.S)
+FAMILY_PATH_RE = re.compile(r"`[^`\n]*\{(?:name|path)\}[^`\n]*/SKILL\.md`")  # as shown to readers
 RESOURCE_MARK_RE = re.compile(r"<!--\s*resource:\s*(\S+?)\s*-->")
 # skills.sh links must be inline Markdown links; a skill page target is owner/repo/skill.
 SKILLS_SH_RE = re.compile(
@@ -268,11 +269,16 @@ def family_members(pattern: str, block: str) -> tuple[list[tuple[str, str]], lis
     kinds = [k for k in ("{name}", "{path}") if k in pattern]
     if len(kinds) != 1 or pattern.count(kinds[0]) != 1 or not pattern.endswith("/SKILL.md"):
         return [], [f"dir={pattern} needs one {{name}} or {{path}} and must end in /SKILL.md"]
+    block = re.split(r"^#{1,6}\s", block, maxsplit=1, flags=re.M)[0]
     table = re.search(r"(?:^\|.*\n?)+", block, re.M)
     rows = [[c.strip() for c in line.strip().strip("|").split("|")] for line in table.group(0).splitlines()] if table else []
     if len(rows) < 4 or not all(re.fullmatch(r":?-+:?", c) for c in rows[1]):
         return [], ["needs a table with a header and at least two skills"]
     members, problems = [], []
+    # Rows that the match above leaves out would silently drop their skills from the link check.
+    rest = block[table.end():]
+    if (rest and not rest.startswith("\n")) or re.search(r"^[ \t]*\|", rest, re.M):
+        problems.append("the table is interrupted; start every row with | and keep the rows together")
     for cells in rows[2:]:
         name, value = cells[0], cells[0]
         if len(cells) != len(rows[0]) or not re.fullmatch(r"[\w:.-]+", name):
@@ -292,6 +298,7 @@ def family_members(pattern: str, block: str) -> tuple[list[tuple[str, str]], lis
 
 def family_links(paths: list[Path]) -> int:
     """Print one Markdown link per skill file that the family entries in these files stand for."""
+    problems = [f"no such path: {p}" for p in paths if not p.exists()]
     files = sorted({f for p in paths for f in ([p] if p.is_file() else p.rglob("*.md"))})
     links = set()
     for path in files:
@@ -299,11 +306,15 @@ def family_links(paths: list[Path]) -> int:
             continue
         body = strip_code(path.read_text(encoding="utf-8").replace("\r\n", "\n"))
         for mark, block in blocks_after(body, FAMILY_MARK_RE):
-            for _, file in family_members(mark.group(3), block)[0]:
+            members, found = family_members(mark.group(3), block)
+            problems.extend(f"{path.as_posix()}: skills marker {mark.group(1)}: {problem}" for problem in found)
+            for _, file in members:
                 links.add(f"https://github.com/{mark.group(1)}/blob/{mark.group(2)}/{file}")
     for link in sorted(links):
         print(f"[link](<{link}>)")
-    return 0
+    for problem in problems:
+        print(f"error: {problem}", file=sys.stderr)
+    return 1 if problems else 0
 
 
 def check_package(lang: str, root: Path) -> dict[str, dict[str, set[str]]]:
@@ -400,7 +411,9 @@ def check_package(lang: str, root: Path) -> dict[str, dict[str, set[str]]]:
         families = set()
         if len(FAMILY_ANY_RE.findall(body)) != len(FAMILY_MARK_RE.findall(body)):
             errors.append(f"[{lang}] {rel}: malformed skills marker; write <!-- skills: owner/repo@ref dir=PATTERN -->")
+        introduced = set()
         for mark, block in blocks_after(body, FAMILY_MARK_RE):
+            introduced |= {mark.end() + m.start() for m in FAMILY_PATH_RE.finditer(block.split("|", 1)[0])}
             repo, ref, pattern = mark.groups()
             members, problems = family_members(pattern, block)
             errors.extend(f"[{lang}] {rel}: skills marker {repo}: {problem}" for problem in problems)
@@ -411,6 +424,10 @@ def check_package(lang: str, root: Path) -> dict[str, dict[str, set[str]]]:
                     errors.append(f"[{lang}] {rel}: skills marker {repo}: the text before the table lacks {part}")
             skills |= {f"{repo}@{name}" for name, _ in members}
             families |= {f"{repo}@{ref} {file}" for _, file in members}
+        for shown in FAMILY_PATH_RE.finditer(body):
+            if shown.start() not in introduced:
+                line = body.count("\n", 0, shown.start()) + 1
+                errors.append(f"[{lang}] {rel}:{line}: {shown.group(0)} has no skills marker above it")
         targets = []
         for link in TARGET_RE.finditer(body):
             targets.append((link.start(1), link.end(1)))

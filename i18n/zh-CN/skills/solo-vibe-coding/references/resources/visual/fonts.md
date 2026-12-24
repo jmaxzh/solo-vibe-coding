@@ -13,7 +13,7 @@
 ### Fontshare
 - [入口](https://www.fontshare.com/)：Indian Type Foundry 的正文与标题字体库，附搭配建议；适合寻找有特点的拉丁字体，不要假定覆盖中文。
 - AI 用法：站点依赖 JavaScript；使用浏览器，再提供下载好的文件。
-- 获取：可免费商用，按字体分别适用 SIL OFL 或 [ITF Free Font License](https://www.fontshare.com/licenses/itf-ffl)。后者允许自行托管，但禁止修改、子集化、转换格式和再分发，包括放进公开仓库。
+- 获取：可免费商用，按字体分别适用 SIL OFL 或 [ITF Free Font License](https://www.fontshare.com/licenses/itf-ffl)。后者允许自行托管，但禁止修改、子集化、转换格式和再分发，包括放进公开仓库，或在 SaaS、设计工具中作为可选字体提供给用户。
 
 <!-- resource: https://fontsource.org/ -->
 ### Fontsource
@@ -40,8 +40,8 @@
 - AI 用法：Releases 提供 OTF、TTF 与 WOFF2 文件。
 - 获取：免费，SIL OFL 1.1，可商用；修改版不得沿用保留名称。
 
-<!-- resource: https://fonts.alibabagroup.com/ -->
+<!-- resource: https://www.alibabafonts.com/ -->
 ### 阿里巴巴普惠体
-- [入口](https://fonts.alibabagroup.com/)：阿里巴巴的无衬线字体家族，适合正文与界面，覆盖简体、繁体中文及多种其他文字；另有多款标题字体。
+- [入口](https://www.alibabafonts.com/)：阿里巴巴的无衬线字体家族，适合正文与界面，覆盖简体、繁体中文及多种其他文字；另有多款标题字体。
 - AI 用法：站点依赖 JavaScript；使用浏览器，再提供下载好的文件。
 - 获取：官网说明可免费商用；嵌入或再分发前，阅读所选字体对应的法律声明。
