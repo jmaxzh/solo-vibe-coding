@@ -32,6 +32,27 @@
 - [Top Ads](https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en)：按行业、地区、目标等条件筛选的现成广告视频，含创意与相对表现信息。
 - 查看具体视频的开头、脚本、节奏和 CTA。未登录浏览范围有限；当前筛选与访问方式见[官方仪表盘说明](https://ads.tiktok.com/resources/help/article/how-to-use-the-top-ads-dashboard)。展示的指标结合其平台语境理解。
 
+## Meta 广告资料库
+
+<!-- resource: https://www.facebook.com/ads/library/ -->
+- [入口](https://www.facebook.com/ads/library/)：Facebook、Instagram 等 Meta 平台上的广告，可在指定国家内按广告主或关键词搜索；适合比较竞品的文案、创意与形式。
+- AI 用法：使用用户的浏览器；站点拒绝脚本请求。API 权限与收录范围以当前条款为准。
+- 广告出现在库中只说明投放过，不说明转化效果。
+
+## Product Hunt
+
+<!-- resource: https://www.producthunt.com/ -->
+- [入口](https://www.producthunt.com/)：产品发布页，含标语、介绍、制作者评论与用户评价；适合研究发布文案、寻找同类产品。
+- AI 用法：使用用户的浏览器；页面拒绝脚本请求，[llms.txt](https://www.producthunt.com/llms.txt) 说明了日榜至年榜、分类与替代品页面的网址规则。
+- 排名综合投票与互动，不代表收入或留存。发布与 API 使用以当前条款为准。
+
+## Indie Hackers
+
+<!-- resource: https://www.indiehackers.com/ -->
+- [入口](https://www.indiehackers.com/)：独立创业者关于发布、流量与首批客户的帖子和案例，另有带收入数据的[产品目录](https://www.indiehackers.com/products)；适合寻找渠道思路与发布复盘。
+- AI 用法：浏览器或普通网页请求；保留原帖链接。
+- 结果是创业者自述，不能推断另一产品的效果。哪些内容需要账号或 IH+ 订阅，以当前条款为准。
+
 ## 广告参考检索
 
 <!-- skill: ComposioHQ/awesome-claude-skills@competitive-ads-extractor -->

@@ -23,10 +23,12 @@
 <!-- skill: mattzcarey/everystate@formal-verification -->
 - **Everystate formal-verification** 用于 TLA+ 模型检查和反例追踪。 [原文](https://github.com/mattzcarey/everystate/blob/main/skills/formal-verification/SKILL.md) · [技能页](https://skills.sh/mattzcarey/everystate/formal-verification)
 
-<!-- skill: cursor/plugins@create-formal-verification-skill -->
-- **create-formal-verification-skill**：[原文](https://github.com/cursor/plugins/blob/main/pstack/skills/create-formal-verification-skill/SKILL.md)，[技能页](https://skills.sh/cursor/plugins/create-formal-verification-skill)。选择影响较大、难以测试的失败情形，建立一项有效检查，证明它能发现相关缺陷，并留下可复跑的项目入口。
+<!-- skills: cursor/plugins@main dir=pstack/skills/{name}/SKILL.md -->
+来自 [cursor/plugins](https://github.com/cursor/plugins)，位于 `main` 分支的 `pstack/skills/{name}/SKILL.md`：
 
-<!-- skill: cursor/plugins@maintain-formal-verification-skill -->
-- **maintain-formal-verification-skill**：[原文](https://github.com/cursor/plugins/blob/main/pstack/skills/maintain-formal-verification-skill/SKILL.md)，[技能页](https://skills.sh/cursor/plugins/maintain-formal-verification-skill)。代码变化后同步已有验证，覆盖跳过检查的合并或重构，区分模型漂移、预期行为变化与 bug。
+| Skill | 用途 |
+| --- | --- |
+| create-formal-verification-skill | 选择影响较大、难以测试的失败情形，建立一项有效检查，证明它能发现相关缺陷，并留下可复跑的项目入口。 |
+| maintain-formal-verification-skill | 代码变化后同步已有验证，覆盖跳过检查的合并或重构，区分模型漂移、预期行为变化与 bug。 |
 
 使用 Cursor 创建流程的 TLA+/TLC 路线时，读取同版本的 [statechart](https://github.com/cursor/plugins/blob/main/pstack/skills/statechart/SKILL.md)，并根据实际宿主核对 TypeScript 运行时、mise、Java/TLC，以及所需图片渲染的依赖。执行前检查脚本。原文指令不代表工具已可用，也不扩大任务授权。

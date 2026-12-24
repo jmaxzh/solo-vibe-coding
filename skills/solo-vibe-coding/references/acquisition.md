@@ -16,42 +16,33 @@ Page visuals, images, video, and templates: [visual design and interaction](visu
 
 ## Product positioning and copy
 
-The following skills come from [marketingskills](https://github.com/coreyhaines31/marketingskills).
+<!-- skills: coreyhaines31/marketingskills@main dir=skills/{name}/SKILL.md -->
+From [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills), at `skills/{name}/SKILL.md` on `main`:
 
-<!-- skill: coreyhaines31/marketingskills@product-marketing -->
-- **product-marketing**: [Source](https://github.com/coreyhaines31/marketingskills/blob/main/skills/product-marketing/SKILL.md), [Skill page](https://skills.sh/coreyhaines31/marketingskills/product-marketing). Product definition, audience, differentiation, objections, alternatives, brand voice, and evidence from existing code, copy, or an explicit idea; the upstream `.agents/product-marketing.md` format is optional for a maintained document.
-
-<!-- skill: coreyhaines31/marketingskills@copywriting -->
-- **copywriting**: [Source](https://github.com/coreyhaines31/marketingskills/blob/main/skills/copywriting/SKILL.md), [Skill page](https://skills.sh/coreyhaines31/marketingskills/copywriting). Page purpose, hero, selling points, CTAs, and objections for the audience the user specifies. Without reviews, customer counts, or revenue, support the message with real demonstrations and explanations.
-
-<!-- skill: coreyhaines31/marketingskills@copy-editing -->
-- **copy-editing**: [Source](https://github.com/coreyhaines31/marketingskills/blob/main/skills/copy-editing/SKILL.md), [Skill page](https://skills.sh/coreyhaines31/marketingskills/copy-editing). Improves clarity, tone, specificity, and evidence in existing copy, preserving required content and personal voice.
-
-<!-- skill: coreyhaines31/marketingskills@marketing-psychology -->
-- **marketing-psychology**: [Source](https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-psychology/SKILL.md), [Skill page](https://skills.sh/coreyhaines31/marketingskills/marketing-psychology). Explains decisions, perceived value, and page messaging; a psychological framework is not evidence that a message works.
-
-<!-- skill: coreyhaines31/marketingskills@marketing-ideas -->
-- **marketing-ideas**: [Source](https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-ideas/SKILL.md), [Skill page](https://skills.sh/coreyhaines31/marketingskills/marketing-ideas). Marketing approaches filtered by product stage, goals, audience, and resources.
-
-<!-- skill: coreyhaines31/marketingskills@offers -->
-- **offers**: [Source](https://github.com/coreyhaines31/marketingskills/blob/main/skills/offers/SKILL.md), [Skill page](https://skills.sh/coreyhaines31/marketingskills/offers). Deliverables, benefits, promises, and the structure of a commercial offer.
+| Skill | Use |
+| --- | --- |
+| product-marketing | Product definition, audience, differentiation, objections, alternatives, brand voice, and evidence from existing code, copy, or an explicit idea; the upstream `.agents/product-marketing.md` format is optional for a maintained document. |
+| copywriting | Page purpose, hero, selling points, CTAs, and objections for the audience the user specifies. Without reviews, customer counts, or revenue, support the message with real demonstrations and explanations. |
+| copy-editing | Improves clarity, tone, specificity, and evidence in existing copy, preserving required content and personal voice. |
+| marketing-psychology | Explains decisions, perceived value, and page messaging; a psychological framework is not evidence that a message works. |
+| marketing-ideas | Marketing approaches filtered by product stage, goals, audience, and resources. |
+| offers | Deliverables, benefits, promises, and the structure of a commercial offer. |
 
 ## Content distribution and building in public
 
 Build content from actual prototypes, visual experiments, implementation challenges, or usage evidence. Drafting, scheduling, and actual publication are separate outcomes; deliver the one the user asks for. Adapt Chinese platforms to their own context.
 
-<!-- skill: coreyhaines31/marketingskills@social -->
-- **social**: [Source](https://github.com/coreyhaines31/marketingskills/blob/main/skills/social/SKILL.md), [Skill page](https://skills.sh/coreyhaines31/marketingskills/social). Stories, openings, platform adaptation, reuse, and scheduling for X, LinkedIn, Instagram, TikTok, Facebook, and others.
-- Its [ship-post](https://github.com/coreyhaines31/marketingskills/blob/main/skills/social/references/ship-post.md) reference, readable directly, finds actual changes in commits and diffs, confirms the users' earlier difficulty and the change with the developer, then drafts separate X and subreddit versions. Without user reports, do not invent pain points, feedback, growth, revenue, or claims of being several times faster. When nothing new is visible, say so or suggest not posting this time; do not present dependency updates as user outcomes.
+<!-- skills: coreyhaines31/marketingskills@main dir=skills/{name}/SKILL.md -->
+From [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills), at `skills/{name}/SKILL.md` on `main`:
 
-<!-- skill: coreyhaines31/marketingskills@content-strategy -->
-- **content-strategy**: [Source](https://github.com/coreyhaines31/marketingskills/blob/main/skills/content-strategy/SKILL.md), [Skill page](https://skills.sh/coreyhaines31/marketingskills/content-strategy). Content pillars, topics, searchable and shareable assets, buying stages, and resources for product content and SEO.
+| Skill | Use |
+| --- | --- |
+| social | Stories, openings, platform adaptation, reuse, and scheduling for X, LinkedIn, Instagram, TikTok, Facebook, and others. |
+| content-strategy | Content pillars, topics, searchable and shareable assets, buying stages, and resources for product content and SEO. |
+| launch | Launches, early access, waitlists, and Product Hunt across owned, rented, and borrowed channels, including repeated announcements. |
+| free-tools | Engineering as Marketing: whether a small tool such as a checker or calculator has standalone value, serves the same audience, and leads to the main product, weighed against upkeep and distribution effort; judge by actual leads and trials. |
 
-<!-- skill: coreyhaines31/marketingskills@launch -->
-- **launch**: [Source](https://github.com/coreyhaines31/marketingskills/blob/main/skills/launch/SKILL.md), [Skill page](https://skills.sh/coreyhaines31/marketingskills/launch). Launches, early access, waitlists, and Product Hunt across owned, rented, and borrowed channels, including repeated announcements.
-
-<!-- skill: coreyhaines31/marketingskills@free-tools -->
-- **free-tools**: [Source](https://github.com/coreyhaines31/marketingskills/blob/main/skills/free-tools/SKILL.md), [Skill page](https://skills.sh/coreyhaines31/marketingskills/free-tools). Engineering as Marketing: whether a small tool such as a checker or calculator has standalone value, serves the same audience, and leads to the main product, weighed against upkeep and distribution effort; judge by actual leads and trials.
+The [ship-post](https://github.com/coreyhaines31/marketingskills/blob/main/skills/social/references/ship-post.md) reference of social, readable directly, finds actual changes in commits and diffs, confirms the users' earlier difficulty and the change with the developer, then drafts separate X and subreddit versions. Without user reports, do not invent pain points, feedback, growth, revenue, or claims of being several times faster. When nothing new is visible, say so or suggest not posting this time; do not present dependency updates as user outcomes.
 
 ### Channel selection
 
@@ -67,13 +58,15 @@ Reuse one update's facts and assets across channels, adapting audience, language
 
 ### WeChat Official Account and X operations
 
-Source: [JimLiu/baoyu-skills](https://github.com/JimLiu/baoyu-skills). Read only after drafting, when content must actually go to the platform; execution needs the account, tools, and runtime. Report saving, filling, uploading, and publication separately; publication and mass messaging need user authorization.
+Read only after drafting, when content must actually go to the platform; execution needs the account, tools, and runtime. Report saving, filling, uploading, and publication separately; publication and mass messaging need user authorization.
 
-<!-- skill: jimliu/baoyu-skills@baoyu-post-to-wechat -->
-- **baoyu-post-to-wechat**: [Source](https://github.com/JimLiu/baoyu-skills/blob/main/skills/baoyu-post-to-wechat/SKILL.md), [Skill page](https://skills.sh/jimliu/baoyu-skills/baoyu-post-to-wechat). Formats Markdown, HTML, or plain-text articles and multi-image posts into Official Account drafts. API: Official Account credentials and IP allowlisting; browser: Chrome and a signed-in session; scripts: Bun or another supported runtime.
+<!-- skills: JimLiu/baoyu-skills@main dir=skills/{name}/SKILL.md -->
+From [JimLiu/baoyu-skills](https://github.com/JimLiu/baoyu-skills), at `skills/{name}/SKILL.md` on `main`:
 
-<!-- skill: jimliu/baoyu-skills@baoyu-post-to-x -->
-- **baoyu-post-to-x**: [Source](https://github.com/JimLiu/baoyu-skills/blob/main/skills/baoyu-post-to-x/SKILL.md), [Skill page](https://skills.sh/jimliu/baoyu-skills/baoyu-post-to-x). Fills text, images, video, or long-form articles in real Chrome, with browser control chosen by user requirements and available tools. Needs X login (long-form articles need matching account privileges) and Bun or another supported runtime.
+| Skill | Use |
+| --- | --- |
+| baoyu-post-to-wechat | Formats Markdown, HTML, or plain-text articles and multi-image posts into Official Account drafts. API: Official Account credentials and IP allowlisting; browser: Chrome and a signed-in session; scripts: Bun or another supported runtime. |
+| baoyu-post-to-x | Fills text, images, video, or long-form articles in real Chrome, with browser control chosen by user requirements and available tools. Needs X login (long-form articles need matching account privileges) and Bun or another supported runtime. |
 
 ## Websites and landing pages
 
@@ -86,14 +79,14 @@ A website can have several messaging entry points; a landing page serves one exp
 
 Work from actual pages, traffic, events, and execution conditions; judge effects by sample size, observation window, and attribution definition. Tracking code: [development and quality](development.md).
 
-<!-- skill: coreyhaines31/marketingskills@cro -->
-- **cro**: [Source](https://github.com/coreyhaines31/marketingskills/blob/main/skills/cro/SKILL.md), [Skill page](https://skills.sh/coreyhaines31/marketingskills/cro). Value proposition, headlines, CTAs, hierarchy, evidence, objections, and process friction.
+<!-- skills: coreyhaines31/marketingskills@main dir=skills/{name}/SKILL.md -->
+From [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills), at `skills/{name}/SKILL.md` on `main`:
 
-<!-- skill: coreyhaines31/marketingskills@analytics -->
-- **analytics**: [Source](https://github.com/coreyhaines31/marketingskills/blob/main/skills/analytics/SKILL.md), [Skill page](https://skills.sh/coreyhaines31/marketingskills/analytics). Tracking plans, events, UTM, GA4/GTM/PostHog/Mixpanel, and data quality.
-
-<!-- skill: coreyhaines31/marketingskills@marketing-loops -->
-- **marketing-loops**: [Source](https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/SKILL.md), [Skill page](https://skills.sh/coreyhaines31/marketingskills/marketing-loops). Scheduled or event-triggered marketing tasks; needs an execution environment.
+| Skill | Use |
+| --- | --- |
+| cro | Value proposition, headlines, CTAs, hierarchy, evidence, objections, and process friction. |
+| analytics | Tracking plans, events, UTM, GA4/GTM/PostHog/Mixpanel, and data quality. |
+| marketing-loops | Scheduled or event-triggered marketing tasks; needs an execution environment. |
 
 ## Name compatibility
 

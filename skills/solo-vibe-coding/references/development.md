@@ -82,11 +82,13 @@ In the full workflow, code review runs inside the [post-acceptance loop](#post-a
 
 - **Project rules and code style**: Check the code under review against applicable `AGENTS.md`, project documentation, formatting/lint configuration, and conventions in surrounding code. Cite locations and the rule or convention for verified deviations, distinguishing them from personal preferences, and state the review scope. Default to terminal reports; GitHub comments require user authorization.
 
-<!-- skill: wshobson/agents@debugging-strategies -->
-- **debugging-strategies**: [Source](https://github.com/wshobson/agents/blob/main/plugins/developer-essentials/skills/debugging-strategies/SKILL.md). Choose methods from its four-stage framework according to fault evidence; read `references/tools-and-techniques.md` for tool selection and advanced techniques. Distinguish verified root causes from unverified hypotheses.
+<!-- skills: wshobson/agents@main dir=plugins/{path}/SKILL.md -->
+From [wshobson/agents](https://github.com/wshobson/agents), at `plugins/{path}/SKILL.md` on `main`:
 
-<!-- skill: wshobson/agents@parallel-debugging -->
-- **parallel-debugging**: [Source](https://github.com/wshobson/agents/blob/main/plugins/agent-teams/skills/parallel-debugging/SKILL.md). Suits faults that span modules or resist initial investigation. Use its Analysis of Competing Hypotheses to cross-check evidence and determine root causes, with debugging-strategies for investigation techniques.
+| Skill | Path | Use |
+| --- | --- | --- |
+| debugging-strategies | `developer-essentials/skills/debugging-strategies` | Choose methods from its four-stage framework according to fault evidence; read `references/tools-and-techniques.md` for tool selection and advanced techniques. Distinguish verified root causes from unverified hypotheses. |
+| parallel-debugging | `agent-teams/skills/parallel-debugging` | Suits faults that span modules or resist initial investigation. Use its Analysis of Competing Hypotheses to cross-check evidence and determine root causes, with debugging-strategies for investigation techniques. |
 
 ## Testing and verification
 
@@ -99,14 +101,16 @@ In the full workflow, code review runs inside the [post-acceptance loop](#post-a
 
   Stay within the project's test framework and execution budget; add dependencies only as project requirements and existing authorization allow. These tests add sampled evidence to example tests; [formal verification](formal-verification.md) has its own methods and guarantees.
 
-<!-- skill: wshobson/agents@javascript-testing-patterns -->
-- **javascript-testing-patterns**: [Source](https://github.com/wshobson/agents/blob/main/plugins/javascript-typescript/skills/javascript-testing-patterns/SKILL.md). Jest, Vitest, and Testing Library patterns; use only for that stack, adapting example framework configuration and data cleanup to the project.
+<!-- skills: wshobson/agents@main dir=plugins/{path}/SKILL.md -->
+From [wshobson/agents](https://github.com/wshobson/agents), at `plugins/{path}/SKILL.md` on `main`:
+
+| Skill | Path | Use |
+| --- | --- | --- |
+| javascript-testing-patterns | `javascript-typescript/skills/javascript-testing-patterns` | Jest, Vitest, and Testing Library patterns; use only for that stack, adapting example framework configuration and data cleanup to the project. |
+| e2e-testing-patterns | `developer-essentials/skills/e2e-testing-patterns` | Existing Cypress projects only: read its Cypress patterns and related debugging references. |
 
 <!-- skill: currents-dev/playwright-best-practices-skill@playwright-best-practices -->
 - **playwright-best-practices**: [Source](https://github.com/currents-dev/playwright-best-practices-skill/blob/main/playwright-best-practices/SKILL.md), [Skill page](https://skills.sh/currents-dev/playwright-best-practices-skill/playwright-best-practices). Primary guidance for Playwright tests; read the reference matching the concern: authoring, debugging, flaky tests, or infrastructure. Use its component/API portions only when the project has selected Playwright; existing Jest/Vitest tests remain under javascript-testing-patterns. For Go tests, see [technology-specific guidance](technology-stack.md#go-and-gin).
-
-<!-- skill: wshobson/agents@e2e-testing-patterns -->
-- **e2e-testing-patterns**: [Source](https://github.com/wshobson/agents/blob/main/plugins/developer-essentials/skills/e2e-testing-patterns/SKILL.md). Existing Cypress projects only: read its Cypress patterns and related debugging references.
 
 <!-- skill: microsoft/playwright-cli@playwright-cli -->
 - **playwright-cli**: [Source](https://github.com/microsoft/playwright-cli/blob/main/skills/playwright-cli/SKILL.md), [Skill page](https://skills.sh/microsoft/playwright-cli/playwright-cli). Needs a working CLI and browser; use suitable host browser tools when available. playwright-best-practices owns persistent test design and implementation; interaction alone does not establish regression tests. Web browser verification cannot replace Tauri Rust/IPC or React Native native-side verification.
