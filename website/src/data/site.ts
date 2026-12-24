@@ -68,6 +68,11 @@ const en = {
     claudeText: 'For Claude Code, run the command below in the project folder. Then enter /solo-vibe-coding followed by your request. For another assistant, use the general installation command and choose your assistant when prompted.',
     manualTitle: 'I prefer to install in the terminal',
     manualText: 'In your project folder, use Node.js 22.20+ and npm to run this command. Installation is for this project by default; add -g for use across projects.',
+    principlesTitle: 'Keep the principles on for every task',
+    principlesText: 'Small tasks may not load the skill. Its five working principles, such as reporting actual results and reusing existing work first, apply to them too once they are in your project’s AGENTS.md. Send this request to your assistant:',
+    principlesPrompt: 'Please add the Solo Vibe Coding principles to this project.\nCopy the block in references/principles.md of the installed solo-vibe-coding skill into AGENTS.md at the project root, unchanged and with its markers. Create the file if it is missing.\nKeep the existing content, and replace an older copy of the block instead of adding a second one.\nShow me the change before writing it.',
+    principlesNote: 'Codex reads AGENTS.md. Claude Code 2.1.277 or later reads it too when the project folder and its parents have no CLAUDE.md, .claude/CLAUDE.md or CLAUDE.local.md; your user-level ~/.claude/CLAUDE.md does not count. Otherwise, add the line @AGENTS.md to a CLAUDE.md next to AGENTS.md, creating it if needed.',
+    principlesDocs: 'How Claude Code reads AGENTS.md',
     updateTitle: 'Already installed? Update the existing copy',
     updateText: 'Open the project where you use the skill. Keep the original source, agent targets, project or global scope, and copy or symlink installation method. Back up any local edits and compare them before an update that could overwrite them. Send this request to your assistant:',
     updatePrompt: `Please update only Solo Vibe Coding, keeping my existing installation scope and agent setup.
@@ -161,6 +166,11 @@ const zh: typeof en = {
     claudeText: 'Claude Code 用户在项目文件夹运行下方命令，再输入 /solo-vibe-coding 并接上自己的需求。其他助手可以用通用安装命令，按提示选择正在使用的助手。',
     manualTitle: '我希望自己在终端安装',
     manualText: '准备好 Node.js 22.20+ 和 npm，在项目文件夹运行下方命令。默认安装到当前项目，添加 -g 可以跨项目使用。',
+    principlesTitle: '让原则在每个任务中生效',
+    principlesText: '小任务可能不会加载 Skill。把它的五条工作原则（例如按实际结果汇报、先复用已有成果）写进项目的 AGENTS.md，这些任务也会遵循。可以把这段话发给助手：',
+    principlesPrompt: '请把 Solo Vibe Coding 的长期原则加入当前项目。\n把已安装的 solo-vibe-coding 技能中 references/principles.md 的区块连同标记原样复制到项目根目录的 AGENTS.md；没有这个文件就新建。\n保留已有内容；已有旧版区块时替换它，不要再加一份。\n写入前先给我看改动。',
+    principlesNote: 'Codex 会读取 AGENTS.md。Claude Code 2.1.277 及以后版本在项目文件夹及其上级目录都没有 CLAUDE.md、.claude/CLAUDE.md 或 CLAUDE.local.md 时也会读取，用户级的 ~/.claude/CLAUDE.md 不算；否则在与 AGENTS.md 同级的 CLAUDE.md 中加一行 @AGENTS.md，没有就新建。',
+    principlesDocs: 'Claude Code 读取 AGENTS.md 的说明',
     updateTitle: '已经装过？更新现有安装',
     updateText: '在使用 Skill 的项目中操作，沿用原来源、目标助手、项目级或全局范围，以及复制或符号链接的安装方式。修改过本地文件时，先备份并对比，再处理可能覆盖的更新。可以把这段话发给助手：',
     updatePrompt: `请只更新 Solo Vibe Coding，保留已有安装范围和编程助手配置。
