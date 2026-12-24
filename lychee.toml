@@ -4,7 +4,8 @@ scheme = ["http", "https"]
 max_concurrency = 16
 max_retries = 2
 retry_wait_time = 2
-timeout = 20
+# Some catalog sites take over 10 seconds to answer even when they work.
+timeout = 45
 no_progress = true
 
 # Only 2xx counts as reachable; a rate-limited link must be retried, not accepted.
