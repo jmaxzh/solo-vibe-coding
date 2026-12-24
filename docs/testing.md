@@ -175,7 +175,7 @@ python evals/codex_eval.py --tag task --arms with,without --out evals/results/<�
 
 ### 改进后
 
-提交 `66d928f` 的 Skill，2026-12-24 在同一台测试机上运行任务用例的加载组，每例 3 次。Codex 版本与 `evals_sha256` 同基线；运行器增加了 `features.apps=false`（提交 `f6acdeb`），与基线不是同一时段，用时只作参考。触发描述与基线相同，没有重跑触发用例。
+提交 `66d928f` 的 Skill，2026-12-24 在同一台测试机上运行任务用例的加载组，每例 3 次。Codex 版本、模型与用例内容同基线；运行器增加了 `features.apps=false`（提交 `f6acdeb`），`evals_sha256` 包含运行器文件，因此也随之改变。两次不在同一时段运行。触发描述与基线相同，没有重跑触发用例。
 
 | 用例 | 得分（基线 → 改进后） | 输入 token | 远程指导网址 |
 | --- | --- | --- | --- |
@@ -183,6 +183,6 @@ python evals/codex_eval.py --tag task --arms with,without --out evals/results/<�
 | `plan-feature` | 1.0 → 1.0 | 418k → 282k | 3.0 → 0 |
 | `requirements` | 0.5 → 0.5 | 163k → 151k | 4.3 → 0 |
 
-`small-fix` 与 `find-assets` 得分仍为 1.0，都没有读取本 Skill。`requirements` 的评分要求首轮回复覆盖全部待定事项，本 Skill 按 grilling 每轮只问少数关键决定，因此得分低于不加载的对照组，改进前后相同。
+`small-fix` 与 `find-assets` 得分仍为 1.0，都没有读取本 Skill。`requirements` 改进前后得分相同，仍低于基线中不加载的对照组：本 Skill 按 grilling 逐轮提问，评分只看首轮回复，认为它漏掉了一些会影响功能的决定。
 
 另用 4 个不入库的一次性用例各运行 1 次，检查上述用例没有触及的行为：点名 Skill 的小修复选轻量级，直接修改并验证；付费订阅方案选完整级，由子代理独立复核，未改代码；找字体与配色工具读取拆分后的素材目录，给出许可与收费；读取 GSAP 技能时按合并条目的路径规则得到正确地址并取得原文。一次运行只说明行为出现过，不说明稳定。
