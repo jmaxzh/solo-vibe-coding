@@ -48,7 +48,7 @@
 | `python scripts/check_skill.py --family-links skills i18n/zh-CN/skills > family-links.md` | 把合并条目展开成各技能文件的链接，供下一条命令检查；路径不存在或表格读不出时以非零状态退出；`family-links.md` 不入库。 |
 | `lychee --config lychee.toml skills i18n/zh-CN/skills README.md README.zh-CN.md family-links.md` | 只检查 http/https 外链，返回 2xx 才算可访问，限流返回的 429 也算失败；本机地址视为示例，不检查；`.upstream/` 下的副本不检查：lychee 默认跳过以点开头的目录，副本的链接归上游维护，变化由每周更新报告审查。使用与 CI 相同的 lychee v0.24.2。 |
 
-8 KiB 是结构调整时为 `SKILL.md` 定下的体积目标。lychee 无法检查的 Pexels、Webflow、shadcnblocks、Unsplash、Lapa Ninja、recent.design、Flowbite、Uppbeat、Behance、Meta 广告资料库，以及 Pixabay 与 Product Hunt 的首页（返回 403、HTTP/2 错误、持续 429、从 GitHub 运行环境访问时返回反机器人页面，或对 lychee 间歇返回 500 而普通请求正常）不在自动检查内。
+8 KiB 是结构调整时为 `SKILL.md` 定下的体积目标。lychee 无法检查的 Pexels、Webflow、shadcnblocks、Unsplash、Lapa Ninja、recent.design、Flowbite、Coolors、Page Flows、Uppbeat、Behance、Meta 广告资料库，以及 Pixabay 与 Product Hunt 的首页（返回 403、HTTP/2 错误、持续 429、从 GitHub 运行环境访问时返回反机器人页面或间歇返回 403，或对 lychee 间歇返回 500 而普通请求正常）不在自动检查内。
 
 skills.sh 对不存在的技能页也返回 200，lychee 无法发现其失效；上述规则只保证技能页与标记一致。标记对应的 GitHub 链接按仓库归属检查：技能文件被移走时 GitHub 链接失效，lychee 会发现，此时须同时更新标记与技能页；技能只改名而文件路径不变，或仓库改名后旧地址重定向，检查都会通过，需要在上游更新时核对；打包的必读技能改名由 `check_skill.py` 发现。
 

@@ -28,6 +28,8 @@ exclude = [
   '^https://www\.lapa\.ninja/',
   '^https://recent\.design/',
   '^https://flowbite\.com/',
+  '^https://coolors\.co/',
+  '^https://pageflows\.com/',
   '^https://uppbeat\.io/',
   '^https://www\.behance\.net/',
   '^https://www\.facebook\.com/ads/library/',
