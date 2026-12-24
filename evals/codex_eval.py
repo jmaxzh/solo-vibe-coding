@@ -486,10 +486,12 @@ def run_codex(args, workspace, prompt, sandbox, timeout, stop_when=None, model=N
     status is not completed or, with keep_stderr, always (Codex reports bad config overrides there)."""
     # Nobody can approve anything in `codex exec`: with any other policy a command that asks for approval
     # is rejected. Plugins are off: Codex syncs the account's plugins (with their skills) into
-    # CODEX_HOME in the background, so the skills a session sees would change between runs. The rest
-    # of config.toml still applies, and so does the sandbox.
+    # CODEX_HOME in the background, so the skills a session sees would change between runs. Apps are
+    # off so that no session reads the account's own content. The rest of config.toml still applies,
+    # and so does the sandbox.
     cmd = [args.codex, "exec", "--json", "--ephemeral", "--skip-git-repo-check", "--sandbox", sandbox,
-           "--cd", str(workspace), "-c", 'approval_policy="never"', "-c", "features.plugins=false"]
+           "--cd", str(workspace), "-c", 'approval_policy="never"', "-c", "features.plugins=false",
+           "-c", "features.apps=false"]
     if model:
         cmd += ["-m", model]
     if effort:  # a config override: older Codex CLIs have no --effort flag
