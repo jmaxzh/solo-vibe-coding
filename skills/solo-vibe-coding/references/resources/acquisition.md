@@ -32,6 +32,27 @@ Find existing marketing copy, emails, ads, and product-journey case studies. Sel
 - [Top Ads](https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en): existing advertising videos filterable by industry, region, objective, and other criteria, with creative and relative-performance information.
 - Inspect a specific video's opening, script, pacing, and CTA. Logged-out browsing is limited; use the [official dashboard instructions](https://ads.tiktok.com/resources/help/article/how-to-use-the-top-ads-dashboard) for current filters and access. Treat displayed metrics within their platform context.
 
+## Meta Ad Library
+
+<!-- resource: https://www.facebook.com/ads/library/ -->
+- [Entry](https://www.facebook.com/ads/library/): ads on Meta platforms such as Facebook and Instagram, searchable by advertiser or keyword within a country; use it to compare competitors' copy, creative, and formats.
+- AI usage: the user's browser; the site refuses scripts. Check the current terms for API access and which ads it covers.
+- An ad's presence shows that it ran, not that it converted.
+
+## Product Hunt
+
+<!-- resource: https://www.producthunt.com/ -->
+- [Entry](https://www.producthunt.com/): product launches with taglines, descriptions, maker comments, and reviews; use it to study launch copy and find comparable products.
+- AI usage: the user's browser; pages refuse scripts, while [llms.txt](https://www.producthunt.com/llms.txt) explains the URL patterns for daily to yearly leaderboards, categories, and alternatives.
+- Ranking combines votes and engagement; it does not establish revenue or retention. Check the current terms for posting and API use.
+
+## Indie Hackers
+
+<!-- resource: https://www.indiehackers.com/ -->
+- [Entry](https://www.indiehackers.com/): independent founders' posts and case studies on launches, traffic, and first customers, plus a [product directory](https://www.indiehackers.com/products) with revenue figures; use it for channel ideas and launch retrospectives.
+- AI usage: browser or plain page requests; keep the original post's link.
+- Results are the founders' own accounts and do not predict another product's. Check the current terms for what needs an account or the IH+ subscription.
+
 ## Advertising reference discovery
 
 <!-- skill: ComposioHQ/awesome-claude-skills@competitive-ads-extractor -->

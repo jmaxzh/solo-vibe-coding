@@ -69,8 +69,10 @@ jobs:
           # Other manual runs, unknown bases, and changes to the link checks themselves cover every link.
           if { [ "$EVENT" = workflow_dispatch ] && [ "$LINKS" != changed ]; } \
             || ! git cat-file -e "${BASE}^{commit}" 2>/dev/null \
-            || ! git diff --quiet "$BASE" HEAD -- lychee.toml .github/workflows/skill-checks.yml .github/workflows/skill-links-monthly.yml; then
-            echo "inputs=skills i18n/zh-CN/skills README.md README.zh-CN.md" >> "$GITHUB_OUTPUT"
+            || ! git diff --quiet "$BASE" HEAD -- lychee.toml scripts/check_skill.py .github/workflows/skill-checks.yml .github/workflows/skill-links-monthly.yml; then
+            # Family entries name their skills in a table; list the files they stand for as links too.
+            python3 scripts/check_skill.py --family-links skills i18n/zh-CN/skills > family-links.md
+            echo "inputs=skills i18n/zh-CN/skills README.md README.zh-CN.md family-links.md" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           # Otherwise check only links that are new. Each changed Markdown file is parsed in full,
@@ -87,6 +89,11 @@ jobs:
                   git show "$BASE:$file" > "$old/$file"
                 fi
               done
+          # Errors in the old side are no reason to fail the change that fixes them.
+          python3 scripts/check_skill.py --family-links "$old" > "$RUNNER_TEMP/old-family.md" || true
+          python3 scripts/check_skill.py --family-links "$new" > "$RUNNER_TEMP/new-family.md"
+          mv "$RUNNER_TEMP/old-family.md" "$old/family-links.md"
+          mv "$RUNNER_TEMP/new-family.md" "$new/family-links.md"
           lychee --config lychee.toml --dump "$new" 2> "$RUNNER_TEMP/new-warnings" | sort -u > "$RUNNER_TEMP/new-links"
           lychee --config lychee.toml --dump "$old" 2> "$RUNNER_TEMP/old-warnings" | sort -u > "$RUNNER_TEMP/old-links"
           # A full run fails on a link lychee cannot even parse; --dump only warns, so compare those too.

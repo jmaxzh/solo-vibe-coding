@@ -28,11 +28,13 @@ Visual direction, component motion, and accessibility belong to [visual design a
 
 ## React and Next.js
 
-<!-- skill: vercel-labs/agent-skills@vercel-react-best-practices -->
-- **vercel-react-best-practices**: [Source](https://github.com/vercel-labs/agent-skills/blob/main/skills/react-best-practices/SKILL.md), [Skill page](https://skills.sh/vercel-labs/agent-skills/vercel-react-best-practices). Pick `rules/` files by the issue. React Native uses the mobile entries below; Tauri's React frontend takes only suitable client-side rules.
+<!-- skills: vercel-labs/agent-skills@main dir=skills/{path}/SKILL.md -->
+From [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills), at `skills/{path}/SKILL.md` on `main`:
 
-<!-- skill: vercel-labs/agent-skills@vercel-composition-patterns -->
-- **vercel-composition-patterns**: [Source](https://github.com/vercel-labs/agent-skills/blob/main/skills/composition-patterns/SKILL.md), [Skill page](https://skills.sh/vercel-labs/agent-skills/vercel-composition-patterns). Component-level composition only; cross-module structure belongs to [architecture guidance](architecture.md). Use React 19 APIs according to the project version.
+| Skill | Path | Use |
+| --- | --- | --- |
+| vercel-react-best-practices | `react-best-practices` | Pick `rules/` files by the issue. React Native uses the mobile entries below; Tauri's React frontend takes only suitable client-side rules. |
+| vercel-composition-patterns | `composition-patterns` | Component-level composition only; cross-module structure belongs to [architecture guidance](architecture.md). Use React 19 APIs according to the project version. |
 
 <!-- skill: wshobson/agents@nextjs-app-router-patterns -->
 - **nextjs-app-router-patterns**: [Source](https://github.com/wshobson/agents/blob/main/plugins/frontend-mobile-development/skills/nextjs-app-router-patterns/SKILL.md), [Skill page](https://skills.sh/wshobson/agents/nextjs-app-router-patterns). Details are in `references/details.md`. Check async parameters, cache defaults, and invalidation APIs against the project's Next.js version; Pages Router projects keep their router. Next.js examples do not move business APIs owned by Go + Gin.
@@ -55,34 +57,22 @@ Visual direction, component motion, and accessibility belong to [visual design a
 
 For existing Gin implementation samples, see [Gin Examples](resources/development.md#gin-examples).
 
-These specialists come from [samber/cc-skills-golang](https://github.com/samber/cc-skills-golang). Gin routing, middleware, binding, and response APIs follow the project version and [official documentation](https://gin-gonic.com/en/docs/); Go specialists own language and runtime foundations.
+Gin routing, middleware, binding, and response APIs follow the project version and [official documentation](https://gin-gonic.com/en/docs/); Go specialists own language and runtime foundations.
 
-<!-- skill: samber/cc-skills-golang@golang-code-style -->
-- **golang-code-style**: [Source](https://github.com/samber/cc-skills-golang/blob/main/skills/golang-code-style/SKILL.md). Declarations, control flow, readability, and comments; existing formatting and lint configuration prevail, and UB Mode and Ponytail keep engineering discipline.
+<!-- skills: samber/cc-skills-golang@main dir=skills/{name}/SKILL.md -->
+From [samber/cc-skills-golang](https://github.com/samber/cc-skills-golang), at `skills/{name}/SKILL.md` on `main`:
 
-<!-- skill: samber/cc-skills-golang@golang-error-handling -->
-- **golang-error-handling**: [Source](https://github.com/samber/cc-skills-golang/blob/main/skills/golang-error-handling/SKILL.md). Error wrapping, inspection, propagation, and handling boundaries; external business-error mapping keeps the interface contract.
-
-<!-- skill: samber/cc-skills-golang@golang-testing -->
-- **golang-testing**: [Source](https://github.com/samber/cc-skills-golang/blob/main/skills/golang-testing/SKILL.md). Table-driven tests, fixtures, mocks, integration isolation, fuzzing, races, and goroutine leaks. Engineering discipline and quality standards set test goals and investment; existing test naming, build tags, and frameworks come first.
-
-<!-- skill: samber/cc-skills-golang@golang-concurrency -->
-- **golang-concurrency**: [Source](https://github.com/samber/cc-skills-golang/blob/main/skills/golang-concurrency/SKILL.md). Goroutine lifecycles, channel ownership, synchronization, worker pools, `errgroup`, and `singleflight`; owns concurrency correctness.
-
-<!-- skill: samber/cc-skills-golang@golang-context -->
-- **golang-context**: [Source](https://github.com/samber/cc-skills-golang/blob/main/skills/golang-context/SKILL.md). Designing or troubleshooting context propagation, cancellation, timeout, deadline, and request-value contracts across API boundaries.
-
-<!-- skill: samber/cc-skills-golang@golang-performance -->
-- **golang-performance**: [Source](https://github.com/samber/cc-skills-golang/blob/main/skills/golang-performance/SKILL.md). Choose optimizations by measured bottlenecks; for measurement methods, read the same repository's `skills/golang-benchmark/SKILL.md`, comparing benchmarks in comparable environments without resource contention. Fault reproduction and root-cause verification follow [debugging guidance](development.md#code-review-and-debugging).
-
-<!-- skill: samber/cc-skills-golang@golang-security -->
-- **golang-security**: [Source](https://github.com/samber/cc-skills-golang/blob/main/skills/golang-security/SKILL.md). When the Go change involves input, authentication, files, networking, cryptography, or secrets, check the matching injection, SSRF, path, cookie, and log-privacy risks within the task scope; [Go CI](quality-and-ci.md#upstream-guidance) owns scanner integration.
-
-<!-- skill: samber/cc-skills-golang@golang-database -->
-- **golang-database**: [Source](https://github.com/samber/cc-skills-golang/blob/main/skills/golang-database/SKILL.md). Go-side parameterized queries, scanning and NULL, resource closure, transactions, connection pools, and batching. Keep the existing ORM or driver and adapt example placeholders to it; the mysql entry owns schema, indexes, query plans, and migration SQL.
-
-<!-- skill: samber/cc-skills-golang@golang-observability -->
-- **golang-observability**: [Source](https://github.com/samber/cc-skills-golang/blob/main/skills/golang-observability/SKILL.md). Logs, metrics, traces, profiling, alerts, and dashboards. Keep existing logging libraries and monitoring systems, choosing signals by runtime risk and cost. [analytics](acquisition.md#conversion-tracking-and-marketing-tasks) owns marketing events, funnels, and attribution; business events have one shared definition.
+| Skill | Use |
+| --- | --- |
+| golang-code-style | Declarations, control flow, readability, and comments; existing formatting and lint configuration prevail, and UB Mode and Ponytail keep engineering discipline. |
+| golang-error-handling | Error wrapping, inspection, propagation, and handling boundaries; external business-error mapping keeps the interface contract. |
+| golang-testing | Table-driven tests, fixtures, mocks, integration isolation, fuzzing, races, and goroutine leaks. Engineering discipline and quality standards set test goals and investment; existing test naming, build tags, and frameworks come first. |
+| golang-concurrency | Goroutine lifecycles, channel ownership, synchronization, worker pools, `errgroup`, and `singleflight`; owns concurrency correctness. |
+| golang-context | Designing or troubleshooting context propagation, cancellation, timeout, deadline, and request-value contracts across API boundaries. |
+| golang-performance | Choose optimizations by measured bottlenecks; for measurement methods, read the same repository's `skills/golang-benchmark/SKILL.md`, comparing benchmarks in comparable environments without resource contention. Fault reproduction and root-cause verification follow [debugging guidance](development.md#code-review-and-debugging). |
+| golang-security | When the Go change involves input, authentication, files, networking, cryptography, or secrets, check the matching injection, SSRF, path, cookie, and log-privacy risks within the task scope; [Go CI](quality-and-ci.md#upstream-guidance) owns scanner integration. |
+| golang-database | Go-side parameterized queries, scanning and NULL, resource closure, transactions, connection pools, and batching. Keep the existing ORM or driver and adapt example placeholders to it; the mysql entry owns schema, indexes, query plans, and migration SQL. |
+| golang-observability | Logs, metrics, traces, profiling, alerts, and dashboards. Keep existing logging libraries and monitoring systems, choosing signals by runtime risk and cost. [analytics](acquisition.md#conversion-tracking-and-marketing-tasks) owns marketing events, funnels, and attribution; business events have one shared definition. |
 
 ## MySQL
 
@@ -96,11 +86,13 @@ For existing application schemas, see [DrawSQL Templates](resources/architecture
 <!-- skill: vercel-labs/agent-skills@vercel-react-native-skills -->
 - **vercel-react-native-skills**: [Source](https://github.com/vercel-labs/agent-skills/blob/main/skills/react-native-skills/SKILL.md), [Skill page](https://skills.sh/vercel-labs/agent-skills/vercel-react-native-skills). Primary mobile implementation entry; read `rules/` as needed. Adapt Expo, FlashList, image, animation, and navigation libraries to the existing project. Reference React Web rules only when separate Web code actually needs them.
 
-<!-- skill: callstackincubator/agent-skills@react-native-best-practices -->
-- **react-native-best-practices**: [Source](https://github.com/callstackincubator/agent-skills/blob/main/skills/react-native-best-practices/SKILL.md), [Skill page](https://skills.sh/callstackincubator/agent-skills/react-native-best-practices). Only for observed or measurable performance problems, reading references by the measurements. Ordinary component, list, and animation work stays with the Vercel entry; do not apply both generic rule sets at once.
+<!-- skills: callstackincubator/agent-skills@main dir=skills/{name}/SKILL.md -->
+From [callstackincubator/agent-skills](https://github.com/callstackincubator/agent-skills), at `skills/{name}/SKILL.md` on `main`:
 
-<!-- skill: callstackincubator/agent-skills@upgrading-react-native -->
-- **upgrading-react-native**: [Source](https://github.com/callstackincubator/agent-skills/blob/main/skills/upgrading-react-native/SKILL.md), [Skill page](https://skills.sh/callstackincubator/agent-skills/upgrading-react-native). Version upgrades only, including Expo SDK compatibility. The task sets the target version; report actual iOS and Android build and runtime results separately.
+| Skill | Use |
+| --- | --- |
+| react-native-best-practices | Only for observed or measurable performance problems, reading references by the measurements. Ordinary component, list, and animation work stays with the Vercel entry; do not apply both generic rule sets at once. |
+| upgrading-react-native | Version upgrades only, including Expo SDK compatibility. The task sets the target version; report actual iOS and Android build and runtime results separately. |
 
 ## Container builds
 

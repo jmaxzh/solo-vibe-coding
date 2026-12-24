@@ -23,10 +23,12 @@ Generate a project-local verify skill only when a reusable skill entry is needed
 <!-- skill: mattzcarey/everystate@formal-verification -->
 - **Everystate formal-verification** for TLA+ model checking and counterexample traces. [Source](https://github.com/mattzcarey/everystate/blob/main/skills/formal-verification/SKILL.md) · [Skill page](https://skills.sh/mattzcarey/everystate/formal-verification)
 
-<!-- skill: cursor/plugins@create-formal-verification-skill -->
-- **create-formal-verification-skill**: [Source](https://github.com/cursor/plugins/blob/main/pstack/skills/create-formal-verification-skill/SKILL.md), [Skill page](https://skills.sh/cursor/plugins/create-formal-verification-skill). Select a costly, hard-to-test failure, establish one useful check, demonstrate that it detects a relevant defect, and leave a reproducible project entry.
+<!-- skills: cursor/plugins@main dir=pstack/skills/{name}/SKILL.md -->
+From [cursor/plugins](https://github.com/cursor/plugins), at `pstack/skills/{name}/SKILL.md` on `main`:
 
-<!-- skill: cursor/plugins@maintain-formal-verification-skill -->
-- **maintain-formal-verification-skill**: [Source](https://github.com/cursor/plugins/blob/main/pstack/skills/maintain-formal-verification-skill/SKILL.md), [Skill page](https://skills.sh/cursor/plugins/maintain-formal-verification-skill). Bring existing verification back in line after changes, including merges or refactors that skipped checks; distinguish drift, intended behavior changes, and bugs.
+| Skill | Use |
+| --- | --- |
+| create-formal-verification-skill | Select a costly, hard-to-test failure, establish one useful check, demonstrate that it detects a relevant defect, and leave a reproducible project entry. |
+| maintain-formal-verification-skill | Bring existing verification back in line after changes, including merges or refactors that skipped checks; distinguish drift, intended behavior changes, and bugs. |
 
 For the Cursor creation workflow's TLA+/TLC route, read [statechart](https://github.com/cursor/plugins/blob/main/pstack/skills/statechart/SKILL.md) from the same version and check its TypeScript runtime, mise, Java/TLC, and any requested image-rendering dependencies against the actual host. Inspect scripts before execution. Source instructions do not establish tool availability or expand task authorization.

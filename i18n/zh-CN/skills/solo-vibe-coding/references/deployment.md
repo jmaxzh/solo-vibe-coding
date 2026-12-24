@@ -14,17 +14,15 @@
 
 ### Cloudflare 前端
 
-<!-- skill: cloudflare/skills@cloudflare -->
-- **cloudflare**：[原文](https://github.com/cloudflare/skills/blob/main/skills/cloudflare/SKILL.md)，[技能页](https://skills.sh/cloudflare/skills/cloudflare)。官方产品选择与工具入口；产品选择限定于上述部署目标下的前端需求。
+<!-- skills: cloudflare/skills@main dir=skills/{name}/SKILL.md -->
+来自 [cloudflare/skills](https://github.com/cloudflare/skills)，位于 `main` 分支的 `skills/{name}/SKILL.md`：
 
-<!-- skill: cloudflare/skills@frameworks-on-cloudflare -->
-- **frameworks-on-cloudflare**：[原文](https://github.com/cloudflare/skills/blob/main/skills/frameworks-on-cloudflare/SKILL.md)，[技能页](https://skills.sh/cloudflare/skills/frameworks-on-cloudflare)。用于框架初始化与部署，先识别渲染模式、适配器及已有配置，再读取对应框架指导，Next.js 按其专用入口处理。保留项目框架选择，验证前端渲染及对 VPS API 的访问。
-
-<!-- skill: cloudflare/skills@wrangler -->
-- **wrangler**：[原文](https://github.com/cloudflare/skills/blob/main/skills/wrangler/SKILL.md)，[技能页](https://skills.sh/cloudflare/skills/wrangler)。使用 Wrangler 的项目：按已安装版本读取配置、CI 认证、部署、版本管理与回滚指导。
-
-<!-- skill: cloudflare/skills@cf-cli -->
-- **cf-cli**：[原文](https://github.com/cloudflare/skills/blob/main/skills/cf-cli/SKILL.md)，[技能页](https://skills.sh/cloudflare/skills/cf-cli)。使用 Cloudflare CLI（`cf`）的项目：读取当前命令与 CI 非交互认证指导。CLI 选择遵循官方产品或框架指导及已有配置；采用或迁移前核对发布成熟度与项目兼容性。
+| Skill | 用途 |
+| --- | --- |
+| cloudflare | 官方产品选择与工具入口；产品选择限定于上述部署目标下的前端需求。 |
+| frameworks-on-cloudflare | 用于框架初始化与部署，先识别渲染模式、适配器及已有配置，再读取对应框架指导，Next.js 按其专用入口处理。保留项目框架选择，验证前端渲染及对 VPS API 的访问。 |
+| wrangler | 使用 Wrangler 的项目：按已安装版本读取配置、CI 认证、部署、版本管理与回滚指导。 |
+| cf-cli | 使用 Cloudflare CLI（`cf`）的项目：读取当前命令与 CI 非交互认证指导。CLI 选择遵循官方产品或框架指导及已有配置；采用或迁移前核对发布成熟度与项目兼容性。 |
 
 ### VPS 后端与发布操作
 

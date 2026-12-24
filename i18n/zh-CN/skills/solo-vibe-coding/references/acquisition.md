@@ -16,42 +16,33 @@
 
 ## 产品表达与文案
 
-以下技能来自 [marketingskills](https://github.com/coreyhaines31/marketingskills)。
+<!-- skills: coreyhaines31/marketingskills@main dir=skills/{name}/SKILL.md -->
+来自 [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills)，位于 `main` 分支的 `skills/{name}/SKILL.md`：
 
-<!-- skill: coreyhaines31/marketingskills@product-marketing -->
-- **product-marketing**：[原文](https://github.com/coreyhaines31/marketingskills/blob/main/skills/product-marketing/SKILL.md)，[技能页](https://skills.sh/coreyhaines31/marketingskills/product-marketing)。从已有代码、文案或明确想法整理产品定义、受众、差异、顾虑、替代方案、品牌语气和证据；需要可维护文档时可选用上游的 `.agents/product-marketing.md` 格式。
-
-<!-- skill: coreyhaines31/marketingskills@copywriting -->
-- **copywriting**：[原文](https://github.com/coreyhaines31/marketingskills/blob/main/skills/copywriting/SKILL.md)，[技能页](https://skills.sh/coreyhaines31/marketingskills/copywriting)。面向用户指定的受众处理页面目的、首屏、卖点、CTA 和顾虑。没有评价、客户数或收益数据时，用实际演示与说明支撑。
-
-<!-- skill: coreyhaines31/marketingskills@copy-editing -->
-- **copy-editing**：[原文](https://github.com/coreyhaines31/marketingskills/blob/main/skills/copy-editing/SKILL.md)，[技能页](https://skills.sh/coreyhaines31/marketingskills/copy-editing)。改善既有文案的清晰度、语气、具体性与证据，保留所需内容与个人表达。
-
-<!-- skill: coreyhaines31/marketingskills@marketing-psychology -->
-- **marketing-psychology**：[原文](https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-psychology/SKILL.md)，[技能页](https://skills.sh/coreyhaines31/marketingskills/marketing-psychology)。解释决策、价值认知与页面表达；心理框架不能证明表达有效。
-
-<!-- skill: coreyhaines31/marketingskills@marketing-ideas -->
-- **marketing-ideas**：[原文](https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-ideas/SKILL.md)，[技能页](https://skills.sh/coreyhaines31/marketingskills/marketing-ideas)。营销方法库，按产品阶段、传播目标、受众和资源筛选。
-
-<!-- skill: coreyhaines31/marketingskills@offers -->
-- **offers**：[原文](https://github.com/coreyhaines31/marketingskills/blob/main/skills/offers/SKILL.md)，[技能页](https://skills.sh/coreyhaines31/marketingskills/offers)。交付内容、权益、承诺和交易结构。
+| Skill | 用途 |
+| --- | --- |
+| product-marketing | 从已有代码、文案或明确想法整理产品定义、受众、差异、顾虑、替代方案、品牌语气和证据；需要可维护文档时可选用上游的 `.agents/product-marketing.md` 格式。 |
+| copywriting | 面向用户指定的受众处理页面目的、首屏、卖点、CTA 和顾虑。没有评价、客户数或收益数据时，用实际演示与说明支撑。 |
+| copy-editing | 改善既有文案的清晰度、语气、具体性与证据，保留所需内容与个人表达。 |
+| marketing-psychology | 解释决策、价值认知与页面表达；心理框架不能证明表达有效。 |
+| marketing-ideas | 营销方法库，按产品阶段、传播目标、受众和资源筛选。 |
+| offers | 交付内容、权益、承诺和交易结构。 |
 
 ## 内容传播与公开开发
 
 根据实际原型、视觉实验、实现难点或使用证据选择内容。起草、排期与实际发布是不同结果，按用户要求交付。中文平台结合具体语境适配。
 
-<!-- skill: coreyhaines31/marketingskills@social -->
-- **social**：[原文](https://github.com/coreyhaines31/marketingskills/blob/main/skills/social/SKILL.md)，[技能页](https://skills.sh/coreyhaines31/marketingskills/social)。故事、开头、平台适配、内容复用与日程，覆盖 X、LinkedIn、Instagram、TikTok、Facebook 等。
-- 其 [ship-post](https://github.com/coreyhaines31/marketingskills/blob/main/skills/social/references/ship-post.md) 参考可直接读取：从提交和 diff 中找真实变化，向开发者确认用户之前的困难和现在的改变，再分别起草 X 与 subreddit 版本。没有用户报告时不编造痛点、反馈、增长、营收或“快了几倍”。无可见新功能时如实说明或建议本次不发，不能把依赖升级说成用户成果。
+<!-- skills: coreyhaines31/marketingskills@main dir=skills/{name}/SKILL.md -->
+来自 [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills)，位于 `main` 分支的 `skills/{name}/SKILL.md`：
 
-<!-- skill: coreyhaines31/marketingskills@content-strategy -->
-- **content-strategy**：[原文](https://github.com/coreyhaines31/marketingskills/blob/main/skills/content-strategy/SKILL.md)，[技能页](https://skills.sh/coreyhaines31/marketingskills/content-strategy)。内容支柱、话题、可搜索/可分享素材、购买阶段和资源，用于产品内容与 SEO。
+| Skill | 用途 |
+| --- | --- |
+| social | 故事、开头、平台适配、内容复用与日程，覆盖 X、LinkedIn、Instagram、TikTok、Facebook 等。 |
+| content-strategy | 内容支柱、话题、可搜索/可分享素材、购买阶段和资源，用于产品内容与 SEO。 |
+| launch | 发布、早期访问、候补名单和 Product Hunt，涵盖自有、租用、借用渠道及多次发布。 |
+| free-tools | Engineering as Marketing：评估检查器、计算器等小工具是否有独立价值、服务同一受众并引向主产品，同时权衡维护与传播投入；效果以实际线索和试用判断。 |
 
-<!-- skill: coreyhaines31/marketingskills@launch -->
-- **launch**：[原文](https://github.com/coreyhaines31/marketingskills/blob/main/skills/launch/SKILL.md)，[技能页](https://skills.sh/coreyhaines31/marketingskills/launch)。发布、早期访问、候补名单和 Product Hunt，涵盖自有、租用、借用渠道及多次发布。
-
-<!-- skill: coreyhaines31/marketingskills@free-tools -->
-- **free-tools**：[原文](https://github.com/coreyhaines31/marketingskills/blob/main/skills/free-tools/SKILL.md)，[技能页](https://skills.sh/coreyhaines31/marketingskills/free-tools)。Engineering as Marketing：评估检查器、计算器等小工具是否有独立价值、服务同一受众并引向主产品，同时权衡维护与传播投入；效果以实际线索和试用判断。
+social 的 [ship-post](https://github.com/coreyhaines31/marketingskills/blob/main/skills/social/references/ship-post.md) 参考可直接读取：从提交和 diff 中找真实变化，向开发者确认用户之前的困难和现在的改变，再分别起草 X 与 subreddit 版本。没有用户报告时不编造痛点、反馈、增长、营收或“快了几倍”。无可见新功能时如实说明或建议本次不发，不能把依赖升级说成用户成果。
 
 ### 渠道选择
 
@@ -67,13 +58,15 @@
 
 ### 公众号与 X 操作
 
-来源：[JimLiu/baoyu-skills](https://github.com/JimLiu/baoyu-skills)。起草完成后、确需写入平台时才读取；执行需要对应账号、工具和运行环境。草稿写入、填稿、上传与实际发布分别报告；发布与群发按用户授权执行。
+起草完成后、确需写入平台时才读取；执行需要对应账号、工具和运行环境。草稿写入、填稿、上传与实际发布分别报告；发布与群发按用户授权执行。
 
-<!-- skill: jimliu/baoyu-skills@baoyu-post-to-wechat -->
-- **baoyu-post-to-wechat**：[原文](https://github.com/JimLiu/baoyu-skills/blob/main/skills/baoyu-post-to-wechat/SKILL.md)，[技能页](https://skills.sh/jimliu/baoyu-skills/baoyu-post-to-wechat)。将 Markdown、HTML、纯文本文章及多图片贴图排版并写入公众号草稿。API 方式需要公众号凭据与 IP 白名单；浏览器方式需要 Chrome 与已登录会话；脚本需要 Bun 或原文支持的运行方式。
+<!-- skills: JimLiu/baoyu-skills@main dir=skills/{name}/SKILL.md -->
+来自 [JimLiu/baoyu-skills](https://github.com/JimLiu/baoyu-skills)，位于 `main` 分支的 `skills/{name}/SKILL.md`：
 
-<!-- skill: jimliu/baoyu-skills@baoyu-post-to-x -->
-- **baoyu-post-to-x**：[原文](https://github.com/JimLiu/baoyu-skills/blob/main/skills/baoyu-post-to-x/SKILL.md)，[技能页](https://skills.sh/jimliu/baoyu-skills/baoyu-post-to-x)。通过真实 Chrome 填入文字、图片、视频或长文章，浏览器控制方式按用户要求和可用工具选择。需要 X 登录（长文章需要相应账号权益），以及 Bun 或原文支持的运行方式。
+| Skill | 用途 |
+| --- | --- |
+| baoyu-post-to-wechat | 将 Markdown、HTML、纯文本文章及多图片贴图排版并写入公众号草稿。API 方式需要公众号凭据与 IP 白名单；浏览器方式需要 Chrome 与已登录会话；脚本需要 Bun 或原文支持的运行方式。 |
+| baoyu-post-to-x | 通过真实 Chrome 填入文字、图片、视频或长文章，浏览器控制方式按用户要求和可用工具选择。需要 X 登录（长文章需要相应账号权益），以及 Bun 或原文支持的运行方式。 |
 
 ## 官网与落地页
 
@@ -86,14 +79,14 @@
 
 使用真实页面、流量、事件和执行条件；效果判断关注样本、观察窗口和归因口径。埋点代码见[开发与质量](development.md)。
 
-<!-- skill: coreyhaines31/marketingskills@cro -->
-- **cro**：[原文](https://github.com/coreyhaines31/marketingskills/blob/main/skills/cro/SKILL.md)，[技能页](https://skills.sh/coreyhaines31/marketingskills/cro)。价值表达、标题、CTA、层级、证据、顾虑和流程摩擦。
+<!-- skills: coreyhaines31/marketingskills@main dir=skills/{name}/SKILL.md -->
+来自 [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills)，位于 `main` 分支的 `skills/{name}/SKILL.md`：
 
-<!-- skill: coreyhaines31/marketingskills@analytics -->
-- **analytics**：[原文](https://github.com/coreyhaines31/marketingskills/blob/main/skills/analytics/SKILL.md)，[技能页](https://skills.sh/coreyhaines31/marketingskills/analytics)。追踪计划、事件、UTM、GA4/GTM/PostHog/Mixpanel 等及数据质量。
-
-<!-- skill: coreyhaines31/marketingskills@marketing-loops -->
-- **marketing-loops**：[原文](https://github.com/coreyhaines31/marketingskills/blob/main/skills/marketing-loops/SKILL.md)，[技能页](https://skills.sh/coreyhaines31/marketingskills/marketing-loops)。定时或事件触发的营销任务；需要对应的执行环境。
+| Skill | 用途 |
+| --- | --- |
+| cro | 价值表达、标题、CTA、层级、证据、顾虑和流程摩擦。 |
+| analytics | 追踪计划、事件、UTM、GA4/GTM/PostHog/Mixpanel 等及数据质量。 |
+| marketing-loops | 定时或事件触发的营销任务；需要对应的执行环境。 |
 
 ## 名称兼容
 
