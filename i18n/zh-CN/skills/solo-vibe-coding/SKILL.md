@@ -5,58 +5,55 @@ description: "为已有明确产品方向的独立开发者，按需求澄清、
 
 # Solo Vibe Coding
 
-为已有明确产品方向的独立开发者，按当前目标独立选择或组合专业指导，复用项目事实与已有实现，遵循项目约束完成交付并维护可复用知识。不探索创业方向。
+按当前目标选择专业指导，在项目约束内完成交付。
+
+## 开始前
+
+- **原则**：遵循[长期原则](references/principles.md)。项目的 `AGENTS.md` 已包含其 `solo-vibe-coding:principles v1` 区块时，跳过该文件；否则读取它，并在每个会话中提议一次将该区块加入项目的 `AGENTS.md`，经用户同意后才写入。
+- **默认选择**：用户和项目未选定技术栈、部署目标或 CI 配置时，使用[个人默认选择](references/preferences.md)。
+- **级别**：会改代码或配置的任务以及技术方案，开始时按下表选定级别并说明理由，用户可以调整。
+
+| 级别 | 适用情形 | 流程 |
+| --- | --- | --- |
+| **轻量** | 恢复预期行为的修复，以及文案、样式或配置改动，都不改变公开接口、数据结构、用户流程或已确定的视觉设计 | 直接修改，不读取上游 Skill；运行项目的检查，并确认原问题已消失。 |
+| **标准** | 在单个模块内新增或改变预期的用户可见行为、接口或数据结构 | 只调研项目内已有实现。按[最终方案结构](references/technical-planning.md#最终方案结构)撰写方案，交由一个独立子代理验证。在任务授权范围内按[开发与质量](references/development.md)测试先行地实施，再进行[真实验收](references/development.md#真实验收)。 |
+| **完整** | 新模块、跨模块重构、技术选型，或涉及支付、权限、数据迁移的工作 | 执行[完整流程](#完整流程)。 |
 
 ## 选择任务入口
 
 | 任务入口与范围 | 专业指导 | 现成参考 |
 | --- | --- | --- |
-| **需求澄清**：问题与解法、反馈、业务术语、MVP 切分、功能范围、验收条件、需求文档 | [需求与沟通](references/requirements.md) | [模板](references/resources/requirements.md) |
-| **视觉与交互**：界面审美、设计系统、交互与动效、功能页与静态页、自媒体图片与视频、视觉案例与素材 | [视觉与交互](references/visual-interaction.md) | [素材](references/resources/visual.md) |
-| **项目初始化**：新建或接手项目、本地环境与依赖服务、质量基线与自动检查 | [项目初始化](references/project-initialization.md) | [源码与环境](references/resources/development.md) |
-| **技术方案、实施与验收**：技术选型、系统结构与边界、容量扩展、实现与重构、排障、评审、测试、验收、使用说明 | [技术方案流程](references/technical-planning.md)、[架构](references/architecture.md)、[开发与质量](references/development.md) | [架构案例](references/resources/architecture.md)、[源码](references/resources/development.md) |
-| **生产部署与发布**：生产配置、打包、Cloudflare 前端与单台 VPS 后端部署、发布验证、回滚 | [生产部署与发布](references/deployment.md) | [部署与运行素材](references/resources/deployment.md) |
-| **获客与转化**：价值表达、营销文案、内容传播、Build in public、官网、落地页、转化分析 | [获客与转化](references/acquisition.md) | [案例](references/resources/acquisition.md) |
+| **需求**：问题、反馈、业务术语、MVP 切分、范围、验收条件、需求文档 | [需求与沟通](references/requirements.md) | [模板](references/resources/requirements.md) |
+| **视觉设计**：界面审美、设计系统、动效、页面、自媒体图片与视频、视觉素材 | [视觉与交互](references/visual-interaction.md) | [素材](references/resources/visual.md) |
+| **项目初始化**：新建或接手项目、本地环境、质量基线 | [项目初始化](references/project-initialization.md) | [源码与环境](references/resources/development.md) |
+| **工程**：技术选型、系统设计、容量扩展、实现、重构、排障、评审、测试、验收、使用说明 | [技术方案流程](references/technical-planning.md)、[架构](references/architecture.md)、[开发与质量](references/development.md) | [架构案例](references/resources/architecture.md)、[源码](references/resources/development.md) |
+| **部署**：生产配置、打包、发布验证、回滚 | [生产部署与发布](references/deployment.md) | [部署与运行素材](references/resources/deployment.md) |
+| **获客**：定位、营销文案、内容传播、Build in public、官网、落地页、转化 | [获客与转化](references/acquisition.md) | [案例](references/resources/acquisition.md) |
 
-单独调研、选型、系统设计或架构诊断使用架构指导；排障、评审、测试或验收使用开发指导。按请求范围交付，复用有效成果。
+单独调研、选型、系统设计或架构诊断使用架构指导；排障、评审、测试或验收使用开发指导。这类单独请求不选级别。涉及 React、Next.js、Tauri/Rust、Go/Gin、MySQL、React Native 时补充[技术栈专项](references/technology-stack.md)，涉及质量指标、检查与 CI 时补充[质量指标与自动检查](references/quality-and-ci.md)。
 
-技术栈指导补充实现方法，质量指导落实工程基线；两者按需组合，框架或质量设施问题也可直接使用对应指导。
+仅按当前任务读取相关指导与资源。只找参考时直接进入右侧资源页，交付现成来源；其他请求读取专业指导。
 
-| 当前问题 | 参考文档 |
-| --- | --- |
-| React、Next.js、Tauri/Rust、Go/Gin、MySQL、React Native 的实现、性能与运行问题 | [技术栈专项](references/technology-stack.md) |
-| 确定项目质量指标、建立检查工具与使用指定自托管 Runner 的 GitHub Actions，或配置本地自动检查 | [质量指标与自动检查](references/quality-and-ci.md) |
+## 完整流程
 
-仅按当前任务读取相关指导与资源。只找参考时直接进入右侧资源页，交付现成来源；需要建议、评审、实现或制作时读取专业指导。
+实施以已确认的需求为输入，沿用其验收条件与项目约束；需求澄清属于独立任务。
+
+1. **制定、验证并实施方案。** 由主代理按[技术方案流程](references/technical-planning.md)生成方案（含验收场景），再交由独立子代理验证。在任务授权内按[开发与质量](references/development.md)实施，保持项目的自动检查通过。
+2. **验收并完善。** 对实际运行的实现进行[真实验收](references/development.md#真实验收)，再按其中的审查重构循环推进，直至满足停止条件。
 
 ## 结合项目条件应用指导
 
-- 根据当前要求提供建议、评审或实现，沿用已知产品事实、品牌、审美、技术栈和代码，只补充影响本次任务的缺失信息。
-- 视觉制作或外观调整前，先取得可查看的具体参考；复用已有认可的页面、组件或作品，缺少时先帮助查找。通过[视觉与交互](references/visual-interaction.md)选择对应的上游工作流。
-- 处理任何需求，先复用已有成果；新增实现优先采用适用的成熟开源基座、框架、组件或模板，仅自行实现无法合理覆盖的部分。需要调研时使用 [search-first](.upstream/affaan-m-ecc/skills/search-first/SKILL.md)，按适配性、维护情况、许可证、兼容性和总体成本判断；调研深度与任务规模相称，复用仍有效的结论。
-- 上游的默认步骤、模板与数量要求结合用户要求和项目条件使用；专业判断、方法和组合由模型依据实际任务决定。风格偏好服从用户和项目已有选择。
-- 官网或多语言文案按目标语言、地区与受众习惯撰写，调整措辞、语气和行动提示，避免逐句直译。保持产品事实、能力边界、承诺与操作含义一致；先独立通读自然度，再对照核验信息。
+- 沿用已知产品事实、品牌、审美、技术栈和代码，只补充影响本次任务的缺失信息。
+- 视觉制作或外观调整前，先取得可查看的具体参考：复用已认可的页面、组件或作品，或通过[视觉与交互](references/visual-interaction.md)帮助查找。
+- 新增实现优先采用适用的成熟开源基座、框架、组件或模板，仅自行实现它们无法合理覆盖的部分。需要调研时使用 [search-first](.upstream/affaan-m-ecc/skills/search-first/SKILL.md)，按适配性、维护情况、许可证、兼容性和总体成本判断。
+- 上游的默认步骤、模板与数量要求结合用户要求和项目条件使用；风格服从用户和项目已有选择。
+- 官网与多语言文案按各自的语言、地区与受众撰写，避免逐句直译。保持产品事实、能力边界、承诺与操作含义一致；先逐个版本独立通读自然度，再对照核验信息一致。
+- 单独开展需求确认时，执行 [grilling 与 domain-modeling](references/requirements.md#必选指导)，经用户确认未决事项后再推进实现。
+- 涉及用户使用流程的需求与方案，说清用户旅程：谁在什么场景下、从何开始、经过哪些关键操作与系统响应、获得什么结果，以及影响目标的分支、异常与衔接。
 
-技术实施以已确认的需求为输入，沿用其验收条件与项目约束。需求讨论与澄清属于独立任务，本流程承接其已确认结果。
+## 指导、证据与知识
 
-1. **生成、验证并实施技术方案。** 由主代理生成方案，再交由独立子代理验证；遵循必选的[技术方案流程与输出结构](references/technical-planning.md)，明确验收场景与预期结果。在任务授权内按[开发与质量](references/development.md)的工程纪律实施，期间继续执行项目已有的自动检查。
-2. **对实际运行的实现进行真实验收。** 按[真实验收](references/development.md#真实验收)模拟用户完成任务，验证实际结果。通过后按其中的审查重构循环，依次进行非 bug 代码评审、行为保持的重构、每次重构后的针对性复验和再次评审，直至满足停止条件。
-
-- 单独开展需求确认时，必须执行[需求与沟通中的 grilling 与 domain-modeling](references/requirements.md#必选指导)；复用已有上下文与已确认结论，经用户确认未决事项后再推进实现。
-- 涉及用户使用流程的需求与方案，必须说清用户旅程：谁在什么场景下，从何开始，经过哪些关键操作与系统响应，最终获得什么结果；交代影响完成目标的分支、异常与衔接。
-- 其他问题与细节结合所用 Skill 和项目约定组织，表达清楚、连贯，详略与任务复杂度相称；在有助于理解时使用标题、段落、列表或表格，呈现重点及内容之间的关系。
-- 实现方案（含缺陷修复、新增功能）对每个独立工作项说明工作量、风险及依据、假设与未知。工作量考虑改动、复用、联调与验证成本；风险考虑可能性、后果及必要应对。可用小／中／大工作量、低／中／高风险；简单任务简述，复杂任务按需分组或列表。
-
-任何工程项目在启动或接手时，优先确定质量指标并建立自动检查，再推进功能实现和结构性重构。先读取已有标准、工具配置、测试与流水线，能够满足要求时直接沿用；缺少时按[质量指标与自动检查](references/quality-and-ci.md)补齐适合项目规模的可执行基线。托管平台或仓库条件不支持 CI 时，采用本地可重复运行的自动检查。后续任务遵守既有标准，只补充本次变更暴露的缺口，不重复建设。
-
-首次读取选中的 Skill 前，读取并遵循[指导读取与发现](references/guidance-access.md)：必读指导从 `.upstream/` 下的打包副本读取，其他上游 Skill 作为参考读取，均按该文档的原文、路径、版本、依赖和授权规则处理。无须另行安装技能，复用已读的同版本内容。
-
-本指南未覆盖当前需求、候选失效或用户要求继续查找时，使用该文档中的[补充技能发现方法](references/guidance-access.md#发现补充技能)。工具或来源不可用时说明具体缺口，标明依据后完成仍可交付的部分。
-
-## 依据实际结果交付并维护知识
-
-内容依据真实产品与证据。只找网站时提供现成站点与适用用途；寻找具体案例时定位到原始页面、截图、组件源码或素材文件，动态效果提供可播放示例。交付状态以实际取得的文件、运行和验证结果为准。
-
-工程任务按需定位项目知识，结合代码与测试理解事实和约束。涉及知识库读写时，读取并遵循[项目知识库规范](references/project-knowledge.md)，沿用项目已有约定，多技能共用主要文档；按任务范围维护稳定知识。
-
-任务进行中，用户纠正设计判断或规范，或问题暴露了持久指导的缺失或错误时，主动提出应修改的持久规则及其归属位置（项目文档或 Skill）：先读取该文档或 Skill，只提出其中尚未写清的持久规则，修改任何内容前先询问用户；仅在用户要求反思时执行完整的 [Reflect](references/project-knowledge.md#纠正触发的反思) 流程。普通实现疏漏无需触发反思。
+- 首次读取选中的 Skill 前，读取并遵循[指导读取与发现](references/guidance-access.md)：必读指导取自 `.upstream/` 下的打包副本，其他上游 Skill 按该文档的规则作为参考。
+- 本指南未覆盖当前需求、候选失效或用户要求继续查找时，使用该文档中的[补充技能发现](references/guidance-access.md#发现补充技能)。工具或来源不可用时，说明缺口与继续的依据，完成仍可交付的部分。
+- 内容依据真实产品与证据：现成站点及其用途；原始页面、截图、组件源码或素材文件作为案例；动态效果提供可播放示例。
+- 涉及项目知识读写时，遵循[项目知识库规范](references/project-knowledge.md)。仅在用户要求反思时执行完整的 [Reflect](references/project-knowledge.md#纠正触发的反思) 流程。

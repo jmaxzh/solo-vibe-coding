@@ -21,8 +21,8 @@ PACKAGES = {
     "zh-CN": Path("i18n/zh-CN/skills/solo-vibe-coding"),
 }
 DESCRIPTION_MAX_CHARS = 1024  # Agent Skills specification limit
-SKILL_MD_MAX_BYTES = 12 * 1024  # headroom over the current ~10.6 KiB (LF); tightened after restructuring
-REFERENCE_WARN_BYTES = 25 * 1024  # warning only; two reference files exceed it until they are split
+SKILL_MD_MAX_BYTES = 8 * 1024  # SKILL.md size target set when the guidance was restructured (LF)
+REFERENCE_WARN_BYTES = 25 * 1024  # warning only
 UPSTREAM = ".upstream/"  # bundled third-party copies inside each package
 VENDIR_DIRECTORY = f"{PACKAGES['en'].as_posix()}/{UPSTREAM.rstrip('/')}"  # the Chinese copy is made from it
 LICENSE_FILE_RE = re.compile(r"^(LICENSE|LICENCE|COPYING|NOTICE)", re.I)

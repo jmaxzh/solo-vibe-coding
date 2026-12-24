@@ -112,7 +112,7 @@ lychee 使用与 CI 相同的 v0.24.2，从[官方发布页](https://github.com/
 
 每条要求是用例 `graders/` 下的一个文件，前置字段 `type` 决定评分方式，`weight` 为权重（默认 1）。`arm: with-only` 只报告不计分，用于只反映本 Skill 自身格式的要求（如每项的工作量与风险）；`arm: both` 两组都计分。
 
-- `skill_read`：读取工作区中本 Skill `SKILL.md` 的次数在 `min`（默认 1）与 `max`（默认不限）之间。对照组不可能读到，所以不加 `arm: both` 时只作指示。
+- `skill_read`：读取工作区中本 Skill `SKILL.md` 的次数在 `min`（默认 1）与 `max`（默认不限）之间。对照组不可能读到，所以不加 `arm: both` 时只作指示。打包在 `.upstream/` 下的上游 `SKILL.md` 也计入次数；它们要在读过本 Skill 的 `SKILL.md` 之后才会被读到，所以读取率和触发判定不受影响。
 - `command`：Codex 结束后在工作区用 bash 执行 `run`，退出码为 0 即通过；环境变量 `CASE_DIR` 为用例目录，`SCAFFOLD_REV` 为准备好项目时的提交（空仓库为空树），助手自己提交了改动也能比较，限时 300 秒。它在其他要求之后执行，以免改动其他要求读取的文件。退出码 126 或 127 表示评分机缺少命令，不是智能体失败，该次运行记为 `grader error`。
 - `regex`：在最终回复或 `target` 指定的工作区文件中匹配 `pattern`，`match` 为 `contains`、`not_contains` 或 `count:N`。
 - `llm`：正文是评分标准。`focus` 默认看最终回复和运行中新建或修改的文本文件，`last_message` 只看最终回复。
