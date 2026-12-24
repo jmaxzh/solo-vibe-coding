@@ -7,6 +7,8 @@ External URLs are checked separately by lychee (see lychee.toml). Bundled upstre
 package, for identical copies in both packages, and against vendir.yml.
 
 Usage: python scripts/check_skill.py [--root PATH]
+       python scripts/check_skill.py --family-links PATH...  (print the files that the family entries
+       below these paths stand for, as Markdown links for lychee)
 """
 import argparse
 import os
@@ -30,6 +32,10 @@ GLOB_CHARS = set("*?[]{}")
 
 LINK_RE = re.compile(r"\[([^\]]*)\]\(<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\)")
 SKILL_MARK_RE = re.compile(r"<!--\s*skill:\s*([\w.-]+/[\w.-]+)@(\S+?)\s*-->")
+# One entry for several skills of a repository: dir is their path pattern, a table lists the skills.
+FAMILY_MARK_RE = re.compile(r"<!--\s*skills:\s*([\w.-]+/[\w.-]+)@(\S+)\s+dir=(\S+)\s*-->")
+FAMILY_ANY_RE = re.compile(r"<!--\s*skills:.*?-->", re.S)
+FAMILY_PATH_RE = re.compile(r"`[^`\n]*\{(?:name|path)\}[^`\n]*/SKILL\.md`")  # as shown to readers
 RESOURCE_MARK_RE = re.compile(r"<!--\s*resource:\s*(\S+?)\s*-->")
 # skills.sh links must be inline Markdown links; a skill page target is owner/repo/skill.
 SKILLS_SH_RE = re.compile(
@@ -245,6 +251,7 @@ def blocks_after(text: str, pattern: re.Pattern) -> list[tuple[re.Match, str]]:
     """
     marks = list(pattern.finditer(text))
     stops = [m.start() for m in SKILL_MARK_RE.finditer(text)]
+    stops += [m.start() for m in FAMILY_ANY_RE.finditer(text)]
     stops += [m.start() for m in RESOURCE_MARK_RE.finditer(text)]
     stops += [m.start() for m in re.finditer(r"^#{1,2}\s", text, re.M)]
     result = []
@@ -252,6 +259,62 @@ def blocks_after(text: str, pattern: re.Pattern) -> list[tuple[re.Match, str]]:
         end = min([s for s in stops if s > mark.start()], default=len(text))
         result.append((mark, text[mark.end():end]))
     return result
+
+
+def family_members(pattern: str, block: str) -> tuple[list[tuple[str, str]], list[str]]:
+    """(skill name, file path) for each row of a family entry's table, and problems.
+
+    The pattern holds {name}, or {path} for skills whose directory differs from their name; the
+    path then comes from the table's second column, written as inline code."""
+    kinds = [k for k in ("{name}", "{path}") if k in pattern]
+    if len(kinds) != 1 or pattern.count(kinds[0]) != 1 or not pattern.endswith("/SKILL.md"):
+        return [], [f"dir={pattern} needs one {{name}} or {{path}} and must end in /SKILL.md"]
+    block = re.split(r"^#{1,6}\s", block, maxsplit=1, flags=re.M)[0]
+    table = re.search(r"(?:^\|.*\n?)+", block, re.M)
+    rows = [[c.strip() for c in line.strip().strip("|").split("|")] for line in table.group(0).splitlines()] if table else []
+    if len(rows) < 4 or not all(re.fullmatch(r":?-+:?", c) for c in rows[1]):
+        return [], ["needs a table with a header and at least two skills"]
+    members, problems = [], []
+    # Rows that the match above leaves out would silently drop their skills from the link check.
+    rest = block[table.end():]
+    if (rest and not rest.startswith("\n")) or re.search(r"^[ \t]*\|", rest, re.M):
+        problems.append("the table is interrupted; start every row with | and keep the rows together")
+    for cells in rows[2:]:
+        name, value = cells[0], cells[0]
+        if len(cells) != len(rows[0]) or not re.fullmatch(r"[\w:.-]+", name):
+            problems.append(f"cannot read the table row of {name!r}")
+            continue
+        if kinds[0] == "{path}":
+            path = re.fullmatch(r"`([\w./-]+)`", cells[1])
+            if not path:
+                problems.append(f"{name} has no `path` in the second column")
+                continue
+            value = path.group(1)
+        members.append((name, pattern.replace(kinds[0], value)))
+    for name in sorted({n for n, _ in members if [m for m, _ in members].count(n) > 1}):
+        problems.append(f"{name} is listed twice")
+    return members, problems
+
+
+def family_links(paths: list[Path]) -> int:
+    """Print one Markdown link per skill file that the family entries in these files stand for."""
+    problems = [f"no such path: {p}" for p in paths if not p.exists()]
+    files = sorted({f for p in paths for f in ([p] if p.is_file() else p.rglob("*.md"))})
+    links = set()
+    for path in files:
+        if UPSTREAM.rstrip("/") in path.parts:
+            continue
+        body = strip_code(path.read_text(encoding="utf-8").replace("\r\n", "\n"))
+        for mark, block in blocks_after(body, FAMILY_MARK_RE):
+            members, found = family_members(mark.group(3), block)
+            problems.extend(f"{path.as_posix()}: skills marker {mark.group(1)}: {problem}" for problem in found)
+            for _, file in members:
+                links.add(f"https://github.com/{mark.group(1)}/blob/{mark.group(2)}/{file}")
+    for link in sorted(links):
+        print(f"[link](<{link}>)")
+    for problem in problems:
+        print(f"error: {problem}", file=sys.stderr)
+    return 1 if problems else 0
 
 
 def check_package(lang: str, root: Path) -> dict[str, dict[str, set[str]]]:
@@ -345,6 +408,26 @@ def check_package(lang: str, root: Path) -> dict[str, dict[str, set[str]]]:
                     found = frontmatter(texts[root / own[0]], comments=True)[0].get("name")
                     if found != name:
                         errors.append(f"[{lang}] {rel}: bundled {own[0]} is named {found!r}, marker says {name!r}")
+        families = set()
+        if len(FAMILY_ANY_RE.findall(body)) != len(FAMILY_MARK_RE.findall(body)):
+            errors.append(f"[{lang}] {rel}: malformed skills marker; write <!-- skills: owner/repo@ref dir=PATTERN -->")
+        introduced = set()
+        for mark, block in blocks_after(body, FAMILY_MARK_RE):
+            introduced |= {mark.end() + m.start() for m in FAMILY_PATH_RE.finditer(block.split("|", 1)[0])}
+            repo, ref, pattern = mark.groups()
+            members, problems = family_members(pattern, block)
+            errors.extend(f"[{lang}] {rel}: skills marker {repo}: {problem}" for problem in problems)
+            # Readers see the table's introduction, not the marker, so both must say the same.
+            intro = block.split("|", 1)[0]
+            for part in (f"](https://github.com/{repo})", f"`{pattern}`", f"`{ref}`"):
+                if part not in intro:
+                    errors.append(f"[{lang}] {rel}: skills marker {repo}: the text before the table lacks {part}")
+            skills |= {f"{repo}@{name}" for name, _ in members}
+            families |= {f"{repo}@{ref} {file}" for _, file in members}
+        for shown in FAMILY_PATH_RE.finditer(body):
+            if shown.start() not in introduced:
+                line = body.count("\n", 0, shown.start()) + 1
+                errors.append(f"[{lang}] {rel}:{line}: {shown.group(0)} has no skills marker above it")
         targets = []
         for link in TARGET_RE.finditer(body):
             targets.append((link.start(1), link.end(1)))
@@ -368,7 +451,8 @@ def check_package(lang: str, root: Path) -> dict[str, dict[str, set[str]]]:
             resources.add(url)
             if f"]({url})" not in block:
                 errors.append(f"[{lang}] {rel}: resource marker {url} has no matching link")
-        summary[rel] = {"skills": skills, "resources": resources, "urls": urls}
+        summary[rel] = {"skills": skills, "resources": resources, "urls": urls,
+                        "families": families}
     return summary
 
 
@@ -458,7 +542,10 @@ def vendir_sources(text: str) -> tuple[list[tuple[str, list[str] | None]], list[
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
+    parser.add_argument("--family-links", type=Path, nargs="+", metavar="PATH")
     args = parser.parse_args()
+    if args.family_links:
+        return family_links(args.family_links)
 
     summaries = {}
     file_lists = {}
@@ -503,7 +590,7 @@ def main() -> int:
         for rel in sorted(zh - en):
             errors.append(f"[parity] only in Chinese package: {rel}")
         for rel in sorted(set(summaries["en"]) & set(summaries["zh-CN"])):
-            for kind in ("skills", "resources", "urls"):
+            for kind in ("skills", "families", "resources", "urls"):
                 a, b = summaries["en"][rel][kind], summaries["zh-CN"][rel][kind]
                 for item in sorted(a - b):
                     errors.append(f"[parity] {rel}: {kind} only in English: {item}")
@@ -515,7 +602,7 @@ def main() -> int:
     for line in errors:
         print(f"error: {line}")
     marks = sum(len(f["skills"]) for f in summaries.get("en", {}).values())
-    print(f"checked {len(summaries)} packages, {marks} skill markers: "
+    print(f"checked {len(summaries)} packages, {marks} marked skills: "
           f"{len(errors)} errors, {len(warnings)} warnings")
     return 1 if errors else 0
 

@@ -82,11 +82,13 @@ UB Mode 的 `crapper`、`dryer`、`mutator` 工具不真实可用时，按[质�
 
 - **项目规则与代码风格**：对照适用的 `AGENTS.md`、项目文档、格式化/lint 配置及周边代码的约定检查被审代码。对查实的偏离定位代码并给出规则或约定依据，区分项目要求与个人偏好，并说明审查范围。默认终端报告，GitHub 评论需用户授权。
 
-<!-- skill: wshobson/agents@debugging-strategies -->
-- **debugging-strategies**：[原文](https://github.com/wshobson/agents/blob/main/plugins/developer-essentials/skills/debugging-strategies/SKILL.md)。按故障证据从其四阶段框架中选择方法；工具选择与高级技巧读其 `references/tools-and-techniques.md`。区分已经验证的根因和待验证推测。
+<!-- skills: wshobson/agents@main dir=plugins/{path}/SKILL.md -->
+来自 [wshobson/agents](https://github.com/wshobson/agents)，位于 `main` 分支的 `plugins/{path}/SKILL.md`：
 
-<!-- skill: wshobson/agents@parallel-debugging -->
-- **parallel-debugging**：[原文](https://github.com/wshobson/agents/blob/main/plugins/agent-teams/skills/parallel-debugging/SKILL.md)。适合跨模块、初步排查未能定位的故障。按其竞争假设分析核查证据并判断根因，具体排查技巧配合 debugging-strategies 使用。
+| Skill | 路径 | 用途 |
+| --- | --- | --- |
+| debugging-strategies | `developer-essentials/skills/debugging-strategies` | 按故障证据从其四阶段框架中选择方法；工具选择与高级技巧读其 `references/tools-and-techniques.md`。区分已经验证的根因和待验证推测。 |
+| parallel-debugging | `agent-teams/skills/parallel-debugging` | 适合跨模块、初步排查未能定位的故障。按其竞争假设分析核查证据并判断根因，具体排查技巧配合 debugging-strategies 使用。 |
 
 ## 测试与验证
 
@@ -99,14 +101,16 @@ UB Mode 的 `crapper`、`dryer`、`mutator` 工具不真实可用时，按[质�
 
   在项目已有测试框架和运行预算内执行；新增依赖按项目要求与已有授权决定。这些测试为示例测试补充抽样证据；[形式化验证](formal-verification.md)另有其方法与保证。
 
-<!-- skill: wshobson/agents@javascript-testing-patterns -->
-- **javascript-testing-patterns**：[原文](https://github.com/wshobson/agents/blob/main/plugins/javascript-typescript/skills/javascript-testing-patterns/SKILL.md)。Jest、Vitest 与 Testing Library 测试模式；仅在相关技术栈下使用，示例中的框架配置和数据清理方式按项目适配。
+<!-- skills: wshobson/agents@main dir=plugins/{path}/SKILL.md -->
+来自 [wshobson/agents](https://github.com/wshobson/agents)，位于 `main` 分支的 `plugins/{path}/SKILL.md`：
+
+| Skill | 路径 | 用途 |
+| --- | --- | --- |
+| javascript-testing-patterns | `javascript-typescript/skills/javascript-testing-patterns` | Jest、Vitest 与 Testing Library 测试模式；仅在相关技术栈下使用，示例中的框架配置和数据清理方式按项目适配。 |
+| e2e-testing-patterns | `developer-essentials/skills/e2e-testing-patterns` | 仅用于已有 Cypress 项目：读取其 Cypress 模式与相关调试参考。 |
 
 <!-- skill: currents-dev/playwright-best-practices-skill@playwright-best-practices -->
 - **playwright-best-practices**：[原文](https://github.com/currents-dev/playwright-best-practices-skill/blob/main/playwright-best-practices/SKILL.md)，[技能页](https://skills.sh/currents-dev/playwright-best-practices-skill/playwright-best-practices)。Playwright 测试的主要指导；按编写、调试、不稳定测试或基础设施问题读取对应引用。组件/API 测试只有项目已选 Playwright 时才采用其对应部分，已有 Jest/Vitest 测试仍由 javascript-testing-patterns 指导；Go 测试见[技术栈专项](technology-stack.md#go-与-gin)。
-
-<!-- skill: wshobson/agents@e2e-testing-patterns -->
-- **e2e-testing-patterns**：[原文](https://github.com/wshobson/agents/blob/main/plugins/developer-essentials/skills/e2e-testing-patterns/SKILL.md)。仅用于已有 Cypress 项目：读取其 Cypress 模式与相关调试参考。
 
 <!-- skill: microsoft/playwright-cli@playwright-cli -->
 - **playwright-cli**：[原文](https://github.com/microsoft/playwright-cli/blob/main/skills/playwright-cli/SKILL.md)，[技能页](https://skills.sh/microsoft/playwright-cli/playwright-cli)。需要实际可用的 CLI 与浏览器；宿主已有适用浏览器工具时沿用。持久测试的设计与实现由 playwright-best-practices 负责，交互操作本身不等于已建立回归测试。Web 浏览器验证不能代替 Tauri 的 Rust/IPC 或 React Native 原生端验证。

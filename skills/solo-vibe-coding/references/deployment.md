@@ -14,17 +14,15 @@ Before selecting a configuration, check current [static asset billing and limits
 
 ### Cloudflare frontend
 
-<!-- skill: cloudflare/skills@cloudflare -->
-- **cloudflare**: [Source](https://github.com/cloudflare/skills/blob/main/skills/cloudflare/SKILL.md), [Skill page](https://skills.sh/cloudflare/skills/cloudflare). Official product-selection and tooling entry; product choices serve only frontend needs under the targets above.
+<!-- skills: cloudflare/skills@main dir=skills/{name}/SKILL.md -->
+From [cloudflare/skills](https://github.com/cloudflare/skills), at `skills/{name}/SKILL.md` on `main`:
 
-<!-- skill: cloudflare/skills@frameworks-on-cloudflare -->
-- **frameworks-on-cloudflare**: [Source](https://github.com/cloudflare/skills/blob/main/skills/frameworks-on-cloudflare/SKILL.md), [Skill page](https://skills.sh/cloudflare/skills/frameworks-on-cloudflare). For framework setup and deployment, inspect rendering mode, adapter, and existing configuration before reading the matching framework guide, for Next.js its dedicated entry. Keep the project's framework; verify frontend rendering and access to VPS APIs.
-
-<!-- skill: cloudflare/skills@wrangler -->
-- **wrangler**: [Source](https://github.com/cloudflare/skills/blob/main/skills/wrangler/SKILL.md), [Skill page](https://skills.sh/cloudflare/skills/wrangler). For projects using Wrangler: the installed version's configuration, CI authentication, deployment, versioning, and rollback guidance.
-
-<!-- skill: cloudflare/skills@cf-cli -->
-- **cf-cli**: [Source](https://github.com/cloudflare/skills/blob/main/skills/cf-cli/SKILL.md), [Skill page](https://skills.sh/cloudflare/skills/cf-cli). For projects using Cloudflare CLI (`cf`): current commands and unattended CI authentication. Choose the CLI through the official product or framework guidance and existing configuration; check release maturity and project compatibility before adoption or migration.
+| Skill | Use |
+| --- | --- |
+| cloudflare | Official product-selection and tooling entry; product choices serve only frontend needs under the targets above. |
+| frameworks-on-cloudflare | For framework setup and deployment, inspect rendering mode, adapter, and existing configuration before reading the matching framework guide, for Next.js its dedicated entry. Keep the project's framework; verify frontend rendering and access to VPS APIs. |
+| wrangler | For projects using Wrangler: the installed version's configuration, CI authentication, deployment, versioning, and rollback guidance. |
+| cf-cli | For projects using Cloudflare CLI (`cf`): current commands and unattended CI authentication. Choose the CLI through the official product or framework guidance and existing configuration; check release maturity and project compatibility before adoption or migration. |
 
 ### VPS backend and release operations
 
