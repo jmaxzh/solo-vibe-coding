@@ -112,6 +112,19 @@ for (const locale of ['en', 'zh-CN'] as const) {
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('npx skills add jmaxzh/solo-vibe-coding --skill solo-vibe-coding --agent codex --yes');
   });
 
+  test(`${locale}: the principles step can be reached and copied`, async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.goto(path + 'getting-started/');
+    await page.locator('.on-this-page a[href="#principles"]').click();
+    await expect(page.locator('#principles h2')).toBeInViewport();
+    await expect(page.locator('#principles')).toContainText('@AGENTS.md');
+    await expect(page.locator('#principles')).toContainText('~/.claude/CLAUDE.md');
+    await page.locator('#principles [data-copy]').click();
+    const request = await page.evaluate(() => navigator.clipboard.readText());
+    expect(request).toContain('references/principles.md');
+    expect(request).toContain(locale === 'en' ? 'before writing it' : '写入前');
+  });
+
   test(`${locale}: each page keeps its topic when switching language`, async ({ page }) => {
     for (const route of ['', 'getting-started/', 'guides/']) {
       await page.goto(path + route);
