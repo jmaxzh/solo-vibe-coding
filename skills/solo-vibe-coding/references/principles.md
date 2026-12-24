@@ -1,6 +1,6 @@
 # Lasting principles
 
-These principles apply to every task, including small ones that do not load this skill. A project can keep them in its `AGENTS.md` by copying the block below unchanged, markers included; the version in the markers tells the skill whether the copy is current.
+These principles apply to every task that loads this skill. Users who want them in other tasks too can copy the block below, unchanged and with its markers, into their user-level or project instruction file; the version in its heading tells the skill whether the copy is current.
 
 <!-- solo-vibe-coding:principles v1 -->
 ## Working principles (solo-vibe-coding v1)
