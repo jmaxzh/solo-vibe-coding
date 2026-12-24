@@ -9,7 +9,7 @@ Select specialist guidance by the requested result and deliver within project co
 
 ## Before starting
 
-- **Principles**: follow the [lasting principles](references/principles.md). If the project's `AGENTS.md` already contains its `solo-vibe-coding:principles v1` block, skip the file. Otherwise read it and, once per session, offer to add the block to `AGENTS.md`; write it only after the user agrees.
+- **Principles**: read and follow the [lasting principles](references/principles.md). Skip the file when its block, headed `(solo-vibe-coding v1)`, is already in context, for example from a user-level or project instruction file.
 - **Defaults**: where the user and project have not chosen a technology stack, deployment target, or CI setup, use the [personal defaults](references/preferences.md).
 - **Tier**: for tasks that change code or configuration and for technical plans, choose a tier and state it with the reason at the start; the user can change it.
 

@@ -9,7 +9,7 @@ description: "为已有明确产品方向的独立开发者，按需求澄清、
 
 ## 开始前
 
-- **原则**：遵循[长期原则](references/principles.md)。项目的 `AGENTS.md` 已包含其 `solo-vibe-coding:principles v1` 区块时，跳过该文件；否则读取它，并在每个会话中提议一次将该区块加入项目的 `AGENTS.md`，经用户同意后才写入。
+- **原则**：读取并遵循[长期原则](references/principles.md)。上下文中已有其标题带 `（solo-vibe-coding v1）` 的区块时（例如来自用户级或项目的指令文件），跳过该文件。
 - **默认选择**：用户和项目未选定技术栈、部署目标或 CI 配置时，使用[个人默认选择](references/preferences.md)。
 - **级别**：会改代码或配置的任务以及技术方案，开始时按下表选定级别并说明理由，用户可以调整。
 

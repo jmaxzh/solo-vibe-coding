@@ -30,17 +30,6 @@ npx skills add /path/to/solo-vibe-coding --skill solo-vibe-coding
 
 手动安装时，下载或克隆仓库，将完整的 `skills/solo-vibe-coding/` 目录复制到助手规定的技能位置，保留参考文件、隐藏目录 `.upstream/` 中打包的上游指导、元数据与许可证。重载技能的方式按宿主说明执行。
 
-### 让原则在每个任务中生效
-
-小任务可能不会加载 Skill。把五条工作原则（例如按实际结果汇报、先复用已有成果）写进项目的 `AGENTS.md`，这些任务也会遵循。可以把这段话发给助手：
-
-```text
-把已安装的 solo-vibe-coding 技能中 references/principles.md 的区块连同标记原样复制到
-项目根目录的 AGENTS.md。保留已有内容；已有旧版区块时替换它，不要再加一份。写入前先给我看改动。
-```
-
-Codex 会读取 `AGENTS.md`。Claude Code 2.1.277 及以后版本在工作目录及其上级目录都没有 `CLAUDE.md`、`.claude/CLAUDE.md` 或 `CLAUDE.local.md` 时[也会读取](https://code.claude.com/docs/en/memory#agents-md)（用户级的 `~/.claude/CLAUDE.md` 不算）；否则在与 `AGENTS.md` 同级的 `CLAUDE.md` 中加一行 `@AGENTS.md`，没有就新建。没有这个区块时，Skill 从自带文件读取原则，并在每个会话中提议一次加入。
-
 ## 使用
 
 通过编程助手支持的界面选择技能。支持 `$技能名` 显式调用的宿主可使用以下示例：
