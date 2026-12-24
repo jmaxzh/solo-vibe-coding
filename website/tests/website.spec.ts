@@ -118,6 +118,7 @@ for (const locale of ['en', 'zh-CN'] as const) {
     await page.locator('.on-this-page a[href="#principles"]').click();
     await expect(page.locator('#principles h2')).toBeInViewport();
     await expect(page.locator('#principles')).toContainText('@AGENTS.md');
+    await expect(page.locator('#principles')).toContainText('~/.claude/CLAUDE.md');
     await page.locator('#principles [data-copy]').click();
     const request = await page.evaluate(() => navigator.clipboard.readText());
     expect(request).toContain('references/principles.md');

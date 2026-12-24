@@ -39,7 +39,7 @@ npx skills add /path/to/solo-vibe-coding --skill solo-vibe-coding
 项目根目录的 AGENTS.md。保留已有内容；已有旧版区块时替换它，不要再加一份。写入前先给我看改动。
 ```
 
-Codex 会读取 `AGENTS.md`。Claude Code 2.1.277 及以后版本在工作目录及其上级目录都没有 `CLAUDE.md`、`.claude/CLAUDE.md` 或 `CLAUDE.local.md` 时[也会读取](https://code.claude.com/docs/en/memory#agents-md)；否则在 `CLAUDE.md` 中加一行 `@AGENTS.md`。没有这个区块时，Skill 从自带文件读取原则，并在每个会话中提议一次加入。
+Codex 会读取 `AGENTS.md`。Claude Code 2.1.277 及以后版本在工作目录及其上级目录都没有 `CLAUDE.md`、`.claude/CLAUDE.md` 或 `CLAUDE.local.md` 时[也会读取](https://code.claude.com/docs/en/memory#agents-md)（用户级的 `~/.claude/CLAUDE.md` 不算）；否则在与 `AGENTS.md` 同级的 `CLAUDE.md` 中加一行 `@AGENTS.md`，没有就新建。没有这个区块时，Skill 从自带文件读取原则，并在每个会话中提议一次加入。
 
 ## 使用
 

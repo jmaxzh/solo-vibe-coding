@@ -40,7 +40,7 @@ at the project root, unchanged and with its markers. Keep the existing content, 
 copy of the block instead of adding a second one. Show me the change before writing it.
 ```
 
-Codex reads `AGENTS.md`. Claude Code 2.1.277 or later [reads it too](https://code.claude.com/docs/en/memory#agents-md) when the working directory and its parents have no `CLAUDE.md`, `.claude/CLAUDE.md`, or `CLAUDE.local.md`; otherwise add the line `@AGENTS.md` to your `CLAUDE.md`. If the block is missing, the skill reads the principles from its own files and offers once per session to add it.
+Codex reads `AGENTS.md`. Claude Code 2.1.277 or later [reads it too](https://code.claude.com/docs/en/memory#agents-md) when the working directory and its parents have no `CLAUDE.md`, `.claude/CLAUDE.md`, or `CLAUDE.local.md` (your user-level `~/.claude/CLAUDE.md` does not count); otherwise add the line `@AGENTS.md` to a `CLAUDE.md` next to `AGENTS.md`, creating it if needed. If the block is missing, the skill reads the principles from its own files and offers once per session to add it.
 
 ## Use
 
