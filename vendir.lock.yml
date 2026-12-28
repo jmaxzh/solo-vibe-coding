@@ -2,10 +2,10 @@ apiVersion: vendir.k14s.io/v1alpha1
 directories:
 - contents:
   - git:
-      commitTitle: 'Merge pull request #4457 from affaan-m/maintainer/python-origin-console...'
-      sha: 40de59afeb0e345d880c9847ee7e4abaf77a918e
+      commitTitle: 'build(deps): bump softprops/action-gh-release (#4578)...'
+      sha: 7959e91ab49718f7e82f63915193404b93ea316a
       tags:
-      - v2.2.3-2922-g40de59af
+      - v2.2.3-2930-g7959e91a
     path: affaan-m-ecc
   - git:
       commitTitle: Bump security-guidance pin to 2.0.27 (#1506)...
@@ -22,10 +22,10 @@ directories:
       - v5.4.0-4-gc018488
     path: dietrichgebert-ponytail
   - git:
-      commitTitle: 'GitLab template: glab mr note create (#1629)...'
-      sha: 6634aff3416b6cd9cc6ac825ab68349096ff35eb
+      commitTitle: 'implement: call tdd before changing behaviour (#1654)...'
+      sha: a4351dd7ce7ab86cc94a183efb05abaccbae2470
       tags:
-      - v1.3.2-70-g6634aff
+      - v1.3.2-77-ga4351dd
     path: mattpocock-skills
   - git:
       commitTitle: 'chore(release): bump plugin manifests to 0.6.21'
@@ -34,8 +34,8 @@ directories:
       - 0.6.21
     path: addyosmani-agent-skills
   - git:
-      commitTitle: 'Sync log: 2026-12-21, no upstream change'
-      sha: 8dc8b6a4d148e04599f0f09ea5043e7a8f87a343
+      commitTitle: 'Sync log: 2026-12-24, no upstream change'
+      sha: 8b6f0a1f7f2bb11009816b76701f03ed5ebb56c7
     path: backnotprop-pstack
   path: skills/solo-vibe-coding/.upstream
 kind: LockConfig
