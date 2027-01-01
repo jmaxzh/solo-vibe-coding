@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Shared workspace for every trigger case and the requirements task: a small personal-finance
+# Shared workspace for every trigger case and both requirements tasks: a small personal-finance
 # web product with a React frontend, a landing page, a Go API and a recent commit to review.
 set -euo pipefail
 # Commit without the machine's git templates, hooks or signing, so global git config cannot change the fixture.

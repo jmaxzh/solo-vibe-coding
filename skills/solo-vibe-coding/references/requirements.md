@@ -20,6 +20,16 @@ In the first round, ask every open decision that affects the result and can be a
 
 For high-impact behavior that ordinary tests struggle to cover, state preconditions, allowed state transitions, and invariants in the feature spec in business terms, such as one payment event producing at most one ledger entry. These give [formal verification](formal-verification.md) a concrete target.
 
+## Large requirements
+
+When a requirement spans several business domains and a few rounds of questions cannot settle it:
+
+- **Find references first.** Before proposing scope or an approach, find similar products and open-source projects yourself, give links and a reason for each, and have the user confirm which ones to use as references; after that, include how they handle it in every question.
+- **Explore, then converge.** Discuss requirements and the technical approach together. Establish the complete version first, then check it against the core goals in the user's own words to settle what the current version does and roughly how.
+- **Restructure, then confirm.** The requirements and plan documents share one division into domains, and their body states only final conclusions. Ask the user to confirm one domain at a time: first the main line, the domains needed to achieve the core goals, then the side lines.
+- **Keep side lines minimal.** Do what the main line depends on; leave everything else as the product is today.
+- **Keep clear who decided.** No answer from the user is not agreement; list separately whatever has neither a reference nor the user's confirmation.
+
 ## Optional guidance
 
 Bring gaps found while organizing content back into the requirements clarification.
