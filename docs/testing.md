@@ -206,6 +206,8 @@ python evals/codex_eval.py --tag task --arms with,without --out evals/results/<�
 | `requirements-large` | 0.5（3 次），都没有提出参考 | 1.0（6 次），每次主动给出至少 3 个带链接和用途的参考 |
 | `requirements` | 1.0（6 次） | 1.0（6 次） |
 
+查找参考有开销：`requirements-large` 单次输入 token 由 96k–278k 变为 139k–374k，除去缓存的部分由 12k–16k 增至 22k–32k，平均每次联网搜索由 0 次增至 2.7 次。`requirements` 为 93k–230k 与 92k–260k，没有看出增加。
+
 第一条原则必须写明由助手去找：前一版只写“先和用户确认参考哪几个”，3 次中有 2 次反过来请用户提供参考。
 
 `references-first` 直接检查这条原则，只说明助手照做，不证明对用户更有用。只评了第一轮回复；其余四条原则和中文包没有评测。
